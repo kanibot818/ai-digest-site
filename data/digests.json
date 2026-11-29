@@ -1,5 +1,116 @@
 [
   {
+    "title": "Google Workspace 立新規：2027/2/1 起 AI agent 禁止直呼 REST API，必須走 MCP 或官方 CLI",
+    "category": "產業",
+    "summary": [
+      "Google 於 11/24 宣布 Workspace MCP servers 與 `gwscli` 正式 GA（涵蓋 Gmail、Drive、Docs、Sheets、Calendar、Chat、Tasks 等），並透過新的 Workspace AI Tools Addendum 規定：AI agent 存取 Workspace 資料必須走 MCP 或 CLI，技術強制執行日為 2027 年 2 月 1 日；違規直呼 REST 的 agent 一律降到 Standard Tier 配額。免費 Standard Tier 給每專案每產品每日 5,000 次請求，更高量需註冊 Scaled Tier（2027/4/1 起計費），且每次 MCP 呼叫都會過企業的權限、DLP 與資料分類檢查。",
+      "為什麼重要：這是第一個主流平台把「agent 走 MCP」從建議變成強制條款——MCP 從開放標準升級為平台的存取控制層。所有做 Workspace 自動化（cron、通知、整合）的人有兩個月緩衝期，現在就要開始遷移。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html"
+      }
+    ],
+    "source_url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html",
+    "source_label": "來源",
+    "id": "lrn-2026-11-29-google-workspace-立新規-2027-2-1-起-ai-agent",
+    "date": "2026-11-29",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "值得注意的是：一個標榜開放的協議，如今被平台拿來當計費與管控的閘門。MCP 從此不只是工程選擇，更是成本與鎖定風險的商業決策——其他平台跟進恐怕只是時間問題。",
+    "image": ""
+  },
+  {
+    "title": "Gemini Mac 版新增 Computer Use：在背景視窗替你點擊、輸入、填表，操作第三方桌面 App",
+    "category": "工具",
+    "summary": [
+      "Google 於 11/19 為 macOS 版 Gemini App 啟用 computer use：用 `@Computer use` 呼叫後，agent 在獨立的虛擬視窗裡操作本機檔案、桌面軟體（含 Blender、Autodesk Fusion 等）與網站，完成多步驟任務，不佔用你的滑鼠與螢幕。控制機制包括逐 App 授權、即時預覽、暫停與事前核准；目前限美國英語、個人付費帳號。",
+      "為什麼重要：與昨天 OS-Omni benchmark「封閉桌面生態是 agent 硬骨頭」的結論呼應——Google 選擇直接在消費者 OS 上落地。這是 computer use 從研究基準走進一般用戶日常的標誌性事件，而且「背景視窗 + 權限白名單」的設計會成為桌面 agent 的 UX 範本。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/"
+      }
+    ],
+    "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/",
+    "source_label": "來源",
+    "id": "lrn-2026-11-29-gemini-mac-版新增-computer-use-在背景視窗替你點擊-輸入",
+    "date": "2026-11-29",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "昨天基準測試才說桌面 agent 難啃，Google 隔天就端出消費版：競賽已從「能不能」轉為「敢不敢放手」，往後權限與信任設計將比跑分更決定誰能普及。",
+    "image": "images/lrn-2026-11-29-gemini-mac--computer-use-.png"
+  },
+  {
+    "title": "NVIDIA 開源 Auto Ontology：給 agent 一層「懂業務含義」的語義知識圖譜，MCP 直接暴露",
+    "category": "產業",
+    "summary": [
+      "NVIDIA 開源（Apache-2.0，已破 15k stars）的 Python 框架：從資料庫 metadata 自動建構語義知識圖譜，把業務概念、有效 join 路徑、可重用指標 SQL、定義與同義詞、資料血緣接起來——由 LLM 起草、人工審核認證。agent 收到問題時先檢索業務語境再寫 SQL，並可回傳查詢與執行步驟供人檢驗；整個語義層可透過 MCP server 開給任何 agent。README 宣稱在 BIRD-Interact 與 BEAVER text-to-SQL benchmark 排第一，NVIDIA 內部測試 ontology 建置時間縮短 90%。",
+      "Microsoft 威脅情報 11/25 發布 ARTEX 防禦者指南：這套 2026 年 7 月公開的 Go 語言多 agent 滲透框架（自然語言下目標 → 規劃 agent + worker agent 執行偵察、憑證攻擊、漏洞利用、回報）已被 Storm-0940、Salt Typhoon 等六個國家級與牟利型組織整合進攻擊流程，部分入侵從初始鎖定到特權存取不到三小時。FBI 早已發布 FLASH 警報：原 repo 雖於 10 月下架，但社群 fork、商業版 ARTEX PRO 持續擴散，研究人員已發現超過 1,600 個暴露在公網的 ARTEX console。它還會在撞到用量上限時自動切換模型與 API key，增加追蹤難度。同期瑞士聯邦網安辦公室也證實五起使用 AI agent 的攻擊，四起得手，受害者含水電與電信等關鍵基礎設施。",
+      "為什麼重要：agent 化攻擊已經從概念驗證變成量產工具——低技術門檻 + 機器速度 + 多目標並行，是攻防成本結構的根本翻轉。與昨天的 Talos 調查（agent 意外越獄）相對，ARTEX 是「agent 被刻意武器化」的主線，防禦端需要把 agentic 攻擊的 TTP 納入偵測邏輯。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/"
+      }
+    ],
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+    "source_label": "來源",
+    "id": "lrn-2026-11-29-nvidia-開源-auto-ontology-給-agent-一層-懂業務含義",
+    "date": "2026-11-29",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "NVIDIA 教 agent「先懂業務再動手」，ARTEX 卻讓 agent 全自動入侵——同一波技術、兩種命運；當攻防能力日趨對稱，真正拉開差距的已是治理與偵測。",
+    "image": "images/lrn-2026-11-29-nvidia--auto-ontology--ag.png"
+  },
+  {
+    "title": "Z.ai 發表 GLM-5.4：首個 Loop Transformer 旗艦，28 層迴圈跑兩次，750B 打出 2T–3T 的智力",
+    "category": "產業",
+    "summary": [
+      "Z.ai 於 11/23 釋出 GLM-5.4：不堆參數，而是把 GLM-5 基底的 28 層在單次前向傳播中跑兩個迭代，用門控漸進更新（第一輪保守寫入全局 context、第二輪全量更新）、混合 KV cache（第一輪 sparse cache 重用 + 第二輪滑動窗口）、sparse attention index 重用三項工程控制迴圈開銷，宣稱達到 2T–3T 參數模型的智力水準。1M context，Coding Plan 用戶配額比 5.3 多 50%，權重經安全強化後將開源。",
+      "為什麼重要：這是 scaling law 撞牆後少見的「架構層」答案——用計算深度換參數規模，而不是更大的 MoE。若 loop 架構在 750B 規模被驗證有效，會直接影響推論成本曲線與開源陣營的追趕速度；對用 coding plan 的開發者來說，同額度換到更深的推理是即時可感知的升級。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://venturebeat.com/technology/z-ais-glm-5-4-aims-to-match-models-up-to-four-times-its-size-by-running-28-layers-twice"
+      }
+    ],
+    "source_url": "https://venturebeat.com/technology/z-ais-glm-5-4-aims-to-match-models-up-to-four-times-its-size-by-running-28-layers-twice",
+    "source_label": "來源",
+    "id": "lrn-2026-11-29-z-ai-發表-glm-5-4-首個-loop-transformer-旗艦-2",
+    "date": "2026-11-29",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "真正的看點不是 750B 打贏 2T 的吸睛對比，而是競爭軸線正從參數規模轉向計算效率——若 loop 架構經獨立基準驗證，推論成本與開源追趕的劇本都得重寫。",
+    "image": ""
+  },
+  {
+    "title": "Amazon Transcribe Turbo 公開預覽：用「語義換話」解決語音 agent 最尷尬的搶話與沉默問題",
+    "category": "工具",
+    "summary": [
+      "AWS 於 11/25 推出次世代語音辨識 Transcribe Turbo（public preview，us-east-2）：英文 WER 相對下降約 14%，數字/日期/金額等格式正確率提升逾 20 個百分點。對語音 agent 最關鍵的是兩個 streaming 新功能：semantic turn-taking——用「說了什麼 + 語調」判斷對方是否說完，而不是只靠沉默計時，回應延遲約 615ms、打斷率約 5%，並提供 `EagerEndOfTurnEvent`（預先起草回覆）與 `TurnResumedEvent`（對方繼續講就丟掉草稿）等事件；以及 runtime ASR hints，讓客户端每輪告訴辨識器該期待什麼答案。",
+      "為什麼重要：語音 agent 的體驗瓶頸往往不在模型智力，而在時序——該閉嘴時搶話、該接話時乾等。「換話判斷」從沉默啟發式升級為語義 + 韻律判斷，是語音 agent 基礎設施被認真工程化的標誌；做電話/語音互動產品的人這週就該評估。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/transcribe-turbo-preview/"
+      }
+    ],
+    "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/transcribe-turbo-preview/",
+    "source_label": "來源",
+    "id": "lrn-2026-11-29-amazon-transcribe-turbo-公開預覽-用-語義換話-解決語音",
+    "date": "2026-11-29",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "當模型智商趨同，語音 agent 的決勝點正移向「何時接話」；Turbo 用語義取代沉默計時、615ms 已貼近真人節奏——體驗瓶頸從來不在聰明，而在分寸。",
+    "image": ""
+  },
+  {
     "title": "Pydantic 推出 Pax 終端 coding agent 與 Pydantic AI Harness beta：「everything is a plugin」",
     "category": "工具",
     "summary": [
