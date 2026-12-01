@@ -1,5 +1,115 @@
 [
   {
+    "title": "Cursor 正式更名 Grok Build：底層全面重寫，AI Coding 競爭進入全棧整合時代",
+    "category": "產業",
+    "summary": [
+      "11/30 官方宣布 Cursor 與 Grok Build 整合為單一品牌，新版 Agents Window 不再依賴 VS Code 架構、速度提升 3-10 倍、專為同時管理數十到數百個 agent 優化；終端工具整合 Cursor 的 agent harness，新增 agent 間直接通訊、跨會話 Dynamic Memory、/resume-claude 恢復 Claude Code 與 Codex 會話，支援 Anthropic、Google 與開放權重模型。",
+      "為什麼重要：競爭軸線已經改變——比的不是 IDE 好用或補全準確，而是「模型＋算力＋agent harness＋多 agent 協作」的完整工作流。原 IDE、會話與第三方模型支援保留，但 12/7 起 @Cursor 改為 @Build，生態位置洗牌的速度比多數人預期快。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/build/status/2127470300136964424"
+      }
+    ],
+    "source_url": "https://x.com/build/status/2127470300136964424",
+    "source_label": "來源",
+    "id": "lrn-2026-12-01-cursor-正式更名-grok-build-底層全面重寫-ai-coding-",
+    "date": "2026-12-01",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "改名容易，改架構難：拔掉 VS Code 依賴，等於承認 IDE 體驗已非護城河。當勝負移向「模型＋多 agent 整合」，開發者押注的將不只是工具，而是整個陣營。",
+    "image": "images/lrn-2026-12-01-cursor--grok-build--ai-co.png"
+  },
+  {
+    "title": "Google GTIG：首次發現「全自動」AI 漏洞發現與利用管線，無人類在環",
+    "category": "產業",
+    "summary": [
+      "Google 威脅情報團隊在一台暴露的 staging 伺服器上發現名為 exploit_agent 的多 agent 框架：自動監看熱門 Web 應用的修補公告、比對修補前後的程式碼定位漏洞、自動撰寫並發動 exploit，全程串接多個前沿與本地 LLM，現場還繳獲受害資料與俄文註解的 API key 設定。Google 尚未將其歸因給特定組織。",
+      "為什麼重要：這是「LLM 框架被用於全自動漏洞發現與利用、無人類在環」的首例記錄——每個安全更新本身就在告訴世界洞在哪裡，這種管線讀地圖的速度比多數團隊裝修補還快。防禦者從此是在跟機器賽跑，patch SLA 成了新的安全底線。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/Kisalay_/status/2127575912145097118"
+      }
+    ],
+    "source_url": "https://x.com/Kisalay_/status/2127575912145097118",
+    "source_label": "來源",
+    "id": "lrn-2026-12-01-google-gtig-首次發現-全自動-ai-漏洞發現與利用管線-無人類在環",
+    "date": "2026-12-01",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "重點不是 AI 會找漏洞，而是沒人盯著也能全速運轉——當攻擊成本壓到近零，過去「不值得駭」的長尾目標也會被掃進來，修補慢一步的代價從此被指數放大。",
+    "image": "images/lrn-2026-12-01-google-gtig---ai--.png"
+  },
+  {
+    "title": "Anthropic：agent 記憶「記得少才是記得對」——當場記筆記＋空閒做夢整理的雙系統",
+    "category": "研究",
+    "summary": [
+      "Anthropic 11/6 的《The components of agent memory》提出兩套分工：會話中即時記筆記（像海馬體），空閒時用 transcript 當標準答案回看、糾錯、建立新表征（像睡眠）。實驗對比很殘酷：寶可夢 Red 裡濫記的 Sonnet 3.7 寫了 413 個檔案只得 1 枚徽章，只記 9 個檔案的模型拿 4 枚——大量步數都耗在整理過期檔案上。35 萬檔案的 wiki 語料經 128 輪 dreaming 後，達標率從 13% 升到 48%。",
+      "為什麼重要：對照自己越寫越長的 MEMORY.md 就知道問題所在——過期條目佔索引、新規則進不來。指導原則也反直覺：對強模型，只說記憶是幹什麼的、不規定怎麼寫，比「只記失敗」這類硬規則效果好。驗收標準是「下次能不能直接拿出上次驗證過的規則」，不是寫了多少。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/LBaoheng24070/status/2127565542043296074"
+      }
+    ],
+    "source_url": "https://x.com/LBaoheng24070/status/2127565542043296074",
+    "source_label": "來源",
+    "id": "lrn-2026-12-01-anthropic-agent-記憶-記得少才是記得對-當場記筆記-空閒做夢整理",
+    "date": "2026-12-01",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "又一次向人腦取經——連做夢都成了記憶架構。最值得記住的結論是「遺忘即能力」：當記得越多反而表現越差，記憶管理就從工程細節升級為 agent 的核心競爭力。",
+    "image": "images/lrn-2026-12-01-anthropic-agent----.png"
+  },
+  {
+    "title": "Prompt injection 免費學習路線：從 Gandalf 遊戲到 OWASP LLM01，七站打通 agent 安全觀",
+    "category": "教程",
+    "summary": [
+      "一位每天跑 coding agent 的開發者整理了理解 prompt injection 的免費資源順序：Lakera 的駭客遊戲（Gandalf 團隊出品，逐關繞過 AI 自己的規則）→ PortSwigger 的 Web LLM attacks 實驗室（模型可觸及 API 與資料的真實場景）→ Simon Willison 的 160+ 篇經典文 → Johann Rehberger 的 Embrace The Red（今年對 VS Code Copilot、M365 Copilot、Claude Code auto mode 的實際攻擊）→ HackAPrompt 紅隊資料集 → OWASP LLM01:2025 → Google 安全 AI 框架。",
+      "為什麼重要：agent 會讀你沒讀過的網頁、GitHub issue、工具輸出，其中任何文字都可能是指令——這已從派對把戲變成「agent 能寄信、推 repo、花錢」的實際攻擊面。作者的自守原則簡單可靠：假設 agent 讀到的一切都是攻擊者寫的，把它的權限縮到任務所需，不可逆動作前必經人工審批、憑證短時效、context 不放 secrets。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/iCarossio/status/2127107215949533354"
+      }
+    ],
+    "source_url": "https://x.com/iCarossio/status/2127107215949533354",
+    "source_label": "來源",
+    "id": "lrn-2026-12-01-prompt-injection-免費學習路線-從-gandalf-遊戲到-ow",
+    "date": "2026-12-01",
+    "source": "learning",
+    "original_url": "https://play.lakera.ai/",
+    "editor_note": "教人打造 agent 的教程滿天飛，教你防範攻擊的卻少之又少。這份路線用破關遊戲取代枯燥文件，把安全素養變成練得出來的技能——正是 agent 開發者最缺的基本功。",
+    "image": "images/lrn-2026-12-01-prompt-injection---gandal.png"
+  },
+  {
+    "title": "Computer-use agent 的雲端沙盒價格表：17 家服務從每小時 $0.10 到 $10.20，差距百倍",
+    "category": "工具",
+    "summary": [
+      "Camilo Corzo 整理了給 computer-use agent 與行動測試用的雲端環境定價：Windows 端 Orgo 每小時 $0.10 最便宜，AWS WorkSpaces for AI agents $0.15、Daytona $0.236（按秒計費）、微軟 Windows 365 for Agents $0.40；Android/iOS 端從 Mobilebox 雲手機 $0.60/時到 AWS Device Farm 真機 $10.20/時，另有 Autosana 的按動作計價（每月 1,000 次免費後 $0.10/動作）。",
+      "為什麼重要：computer use 昨天才由 Gemini 落地到消費者 Mac，但真正跑無人值守 agent 時，沙盒成本才是規模化的決勝點——同樣跑一小時，最貴真機是最便宜 Windows VM 的 100 倍。做桌面/行動 agent 自動化前，先按「VM、真機、按時、按動作」四個維度對表選型，能把 agent 商業模式的單位經濟算清楚。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/Jccorzot/status/2127213828169482460"
+      }
+    ],
+    "source_url": "https://x.com/Jccorzot/status/2127213828169482460",
+    "source_label": "來源",
+    "id": "lrn-2026-12-01-computer-use-agent-的雲端沙盒價格表-17-家服務從每小時-0",
+    "date": "2026-12-01",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "模型競賽搶盡鋒頭，這份價表卻點出 agent 的隱形戰場在沙盒成本——百倍價差足以左右產品生死。計費還在按時與按動作間摸索，恰恰說明單位經濟至今沒有標準答案。",
+    "image": "images/lrn-2026-12-01-computer-use-agent--17--0.png"
+  },
+  {
     "title": "Anthropic 把 Messages API 從 Python 遷到 Rust：難的不是寫程式，是驗證",
     "category": "產業",
     "summary": [
