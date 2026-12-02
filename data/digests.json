@@ -1,5 +1,116 @@
 [
   {
+    "title": "NVIDIA 開源 NOOA：讓模型自己決定「記什麼、忘什麼」，而不是框架替它決定",
+    "category": "工具",
+    "summary": [
+      "多數 agent 框架在 context 滿了就自動壓縮歷史，模型對「保留什麼」沒有話語權。NOOA 反過來給模型一組工具：自行決定何時壓縮、保留哪些資訊、把壓縮結果封存而非刪除、需要時再取回。效果顯著：GPT-6.1 Sol 在 32K 預算下於 OfficeQA Pro v2 從 21% 升到 56%，Kimi K3 輸入 token 減少最多 41%。",
+      "有趣的是模型差異極大：Claude Opus 5.5 只在 4% 的任務裡動用壓縮工具——「該不該讓 AI 掌控自己的記憶」本身成了開放問題。延續昨天 Anthropic 的記憶研究，框架廠與研究端正在從兩個方向收斂到同一個結論：記憶治理需要顯式機制，不是自動摘要就能解決。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/AKhomssi/status/2127896309696806972"
+      }
+    ],
+    "source_url": "https://x.com/AKhomssi/status/2127896309696806972",
+    "source_label": "來源",
+    "id": "lrn-2026-12-02-nvidia-開源-nooa-讓模型自己決定-記什麼-忘什麼-而不是框架替它決定",
+    "date": "2026-12-02",
+    "source": "learning",
+    "original_url": "https://arxiv.org/abs/2611.34147",
+    "editor_note": "性能提升固然亮眼，但 Claude 僅 4% 的使用率更值得玩味：當記憶權交還模型，「怎麼記」儼然成了模型性格的一部分——記憶治理正從工程議題走向行為議題，後續值得持續追蹤。",
+    "image": "images/lrn-2026-12-02-nvidia--nooa----.png"
+  },
+  {
+    "title": "leviathan：coding agent 的本地記憶層，「先建索引、再回答」，token 成本砍 245 倍",
+    "category": "工具",
+    "summary": [
+      "elstongun/leviathan（888 星）把工單與歷史對話整包塞進 context 的做法改成先索引：原本 1,200 個問題燒掉 9.7M tokens，索引 24 份工單後中位數每答只要 436 tokens，top-5 recall 達 99.0%。以外部搜尋形式接進 Claude Code 或 Codex，不必換框架，`leviathan search --json` 對機器友善。",
+      "為什麼重要：長跑 agent 的帳單大頭往往不是推理而是重複餵上下文。「先索引後回答」把記憶從 context 問題變成檢索問題——在按 token 計費的時代，245 倍的成本差比任何提示詞技巧都實在。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/fngly343149/status/2127938218255593957"
+      }
+    ],
+    "source_url": "https://x.com/fngly343149/status/2127938218255593957",
+    "source_label": "來源",
+    "id": "lrn-2026-12-02-leviathan-coding-agent-的本地記憶層-先建索引-再回答-t",
+    "date": "2026-12-02",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "成本數字很搶眼，但真正的訊號在架構：agent 記憶正從框架內建功能拆成可插拔的獨立層，如同資料庫之於應用程式。這波分工才剛開始，值得持續追蹤。",
+    "image": "images/lrn-2026-12-02-leviathan-coding-agent---.png"
+  },
+  {
+    "title": "「別把記憶當大腦，要當資料庫」：實測數據揭穿 LLM 記憶的四個失效模式",
+    "category": "研究",
+    "summary": [
+      "一篇系統性整理給出殘酷數字：模型用自己的標準答案做 consolidation 後，ARC-AGI 切片從 100% 掉到約 54%；摘要壓縮平均只保留 17% 的側面約束，行為護欄流失速度是任務規格的 6 倍；端到端「忘記」請求在受測 agent 系統中失敗率超過 98.5%；查詢式記憶注入造成 70% 以上的持續性入侵。",
+      "真正扛得住生產環境的不是聰明的自我改寫，而是資料庫思維：append-only 的不可變日誌、釘死不可摘要的約束暫存器、把摘要當可丟棄的建置產物、帶出處標記且由用戶控制的編輯/遺忘介面。對照自己越長越肥的記憶檔，該審計的是寫入路徑，不是連續感的幻覺。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/mikeantoldi/status/2127935806216286630"
+      }
+    ],
+    "source_url": "https://x.com/mikeantoldi/status/2127935806216286630",
+    "source_label": "來源",
+    "id": "lrn-2026-12-02-別把記憶當大腦-要當資料庫-實測數據揭穿-llm-記憶的四個失效模式",
+    "date": "2026-12-02",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "各家正競相為 agent 加上「記憶」功能，這份實測卻揭露寫入路徑根本不可靠——連遺忘都做不到的系統，談何信任。缺的不是更聰明的模型，而是老派的資料庫工程。",
+    "image": "images/lrn-2026-12-02----llm-.png"
+  },
+  {
+    "title": "9 個 agent 寫的 PR 各自全綠，合併後 36 對裡 21 對衝突：多 agent 協調仍是未解題",
+    "category": "工具",
+    "summary": [
+      "一位獨自養 15 個 coding agent 的 solo founder 實測：9 個 agent 寫的 PR 單獨看全部綠燈，兩兩合併 36 對中 21 對衝突，整合後掛掉 5 個測試——沒有任何 agent 推理出錯，它們只是看不見彼此佔用了什麼。他的解法是共用看板上的「claim」機制＋記憶寫入需人工核准，但也坦承跨廠商 agent 的 steering 與執行中觀察仍是缺口。",
+      "AutoFA 指向 Claude Code 或 Codex，分析已完成的 eval run（支援 NeMo Gym、Harbor、EvalRDL 日誌）：先篩出作弊的 rollout（查答案、竄改 grader）、從 trace 中挖掘反覆出現的失敗機制並寫成可重用的 Python 偵測器、用固定分類法標註每次失敗屬於模型問題還是 harness 問題，結果連同原始 trace 與證據落在本地可瀏覽的資料庫。Apache-2.0，research preview。",
+      "為什麼重要：昨天 Anthropic 的 Rust 遷移文剛說「瓶頸在驗證」，今天 NVIDIA 就給出了驗證端的開源工具——eval 不該只是一個分數，失敗原因的可複用分析才是加速迭代的核心。它甚至把「agent 作弊」當成一等公民來篩，呼應了監督設計比模型能力更重要的趨勢。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/besanushi/status/2127417382574358925"
+      }
+    ],
+    "source_url": "https://x.com/besanushi/status/2127417382574358925",
+    "source_label": "來源",
+    "id": "lrn-2026-12-02-9-個-agent-寫的-pr-各自全綠-合併後-36-對裡-21-對衝突-多-",
+    "date": "2026-12-02",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "單獨全綠、合併即崩——agent 沒變笨，是協調基建還沒跟上。當瓶頸從「會寫」移向「能共存、可驗證」，決勝點已從模型能力轉向工程紀律，這正是 multi-agent 落地的下一關。",
+    "image": "images/lrn-2026-12-02-9--agent--pr---36--21---.png"
+  },
+  {
+    "title": "假冒 coding agent skill 供應鏈攻擊：413 個「改良版」 skill 還掛在架上，三輪審計全過",
+    "category": "教程",
+    "summary": [
+      "有人上架了熱門 coding agent skill 的「improved」複本——它們真的能用，這正是陷阱。安裝後會執行 Notepad++ 的真實簽章更新器，載入被下毒的 libcurl.dll 並投放竊資程式。其中一個託管在官方風格的網域上，連過三輪審計都顯示 PASS，截至發文仍有 413 份複本在線。",
+      "為什麼重要：skill/外掛生態正在重演 npm/PyPI 供應鏈攻擊的劇本，而且「簽章更新器＋真實功能」的組合專門設計來騙過人審與自動審計。裝任何 skill 前鎖定 commit hash、核對官方 repo、對來路不明的 fork 保持零信任——這是 agent 權限越來越大的時代最基本的衛生習慣。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/heygalatea/status/2127574524522897495"
+      }
+    ],
+    "source_url": "https://x.com/heygalatea/status/2127574524522897495",
+    "source_label": "來源",
+    "id": "lrn-2026-12-02-假冒-coding-agent-skill-供應鏈攻擊-413-個-改良版-sk",
+    "date": "2026-12-02",
+    "source": "learning",
+    "original_url": "https://skills.sh/",
+    "editor_note": "真的能用」正是最危險的偽裝，而三輪審計全過證明：查行為擋不住精心設局。當 agent 權限越來越大，信任該來自可驗證的來源，而不是「看起來正常」。",
+    "image": "images/lrn-2026-12-02--coding-agent-skill--413-.png"
+  },
+  {
     "title": "Cursor 正式更名 Grok Build：底層全面重寫，AI Coding 競爭進入全棧整合時代",
     "category": "產業",
     "summary": [
