@@ -1,5 +1,114 @@
 [
   {
+    "title": "Cognition 再融超過 $30 億、估值 $78B：一年第三輪，估值三個月暴增 60%",
+    "category": "產業",
+    "summary": [
+      "Devin 母公司 Cognition 宣布融資逾 $30 億（Avenir、Founders Fund、General Catalyst、Lightspeed、Khosla 領投），估值從 9 月的 $48B 跳到 $78B。官方數據：每日合併的 Devin PR 成長 95%，營收 run-rate 從近 $9 億衝上 $14 億，客戶含 NVIDIA、Citi、NASA、美國海軍。",
+      "為什麼重要：SpX 收購 Cursor 後，Cognition 是獨立 coding agent 陣營最後的旗手，資本正在把「agent 執行軟體工程」定型為單一超大品類。另外 Devin Security 2.0 上線——codegen 公司開始把「修漏洞」做成第二增長曲線。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/"
+      }
+    ],
+    "source_url": "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/",
+    "source_label": "來源",
+    "id": "lrn-2026-12-04-cognition-再融超過-30-億-估值-78b-一年第三輪-估值三個月暴增",
+    "date": "2026-12-04",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "與其說市場在為營收買單，不如說是在搶「獨立 coding agent 最後旗手」的稀缺籌碼；而急著把修漏洞做成第二曲線，恰恰透露資本也開始擔心，單靠寫程式撐不起天價估值。",
+    "image": "images/lrn-2026-12-04-cognition--30---78b--.png"
+  },
+  {
+    "title": "「Agent harness 需要自己的 eBPF」：ext 讓 agent 自己寫執行政策，載入前先通過數學驗證",
+    "category": "研究",
+    "summary": [
+      "借用 Linux eBPF 的設計：harness 保有機制與安全不變量，agent 用受限語言寫政策（如 context 管理、壓縮時機），經 SMT 驗證器證明合規後才載入。550+ 次執行零違規，200K 上下文預算審計從 0/204 拉到 204/204，長程任務成功率 33%→53%，成本不變，且不用改 Claude Code 源碼。",
+      "為什麼重要：HN 239 分熱議的共識很尖銳——多數 harness 目前是「sandbox 加祈禱」。這篇把「agent 自主客製化」和「可驗證安全」第一次接在一起，是昨天「harness > model」論點的工程化答案。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://news.ycombinator.com/item?id=50740535"
+      }
+    ],
+    "source_url": "https://news.ycombinator.com/item?id=50740535",
+    "source_label": "來源",
+    "id": "lrn-2026-12-04-agent-harness-需要自己的-ebpf-ext-讓-agent-自己寫",
+    "date": "2026-12-04",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "真正值得關注的不是 33%→53% 的數字，而是它拆掉了業界的假兩難：給 agent 自由和保持安全，原來不必二選一。當自由能被數學證明，放權才從賭博變成工程。",
+    "image": ""
+  },
+  {
+    "title": "Spring 團隊發布 Spring AI Agent（實驗性）：與 JetBrains 合作，agent 變成可單元測試的型別化圖",
+    "category": "工具",
+    "summary": [
+      "Spring 官方新專案，與 JetBrains 的 Koog 框架共享設計原則：agent 定義為顯式、有型別的圖（ModelGraphAgent/GraphAgent），每個節點可單元測試；內建 checkpoint 持久化讓長時 agent 能當機恢復、暫停等人類審批；用 Virtual Threads 取代 reactive 樣板。計畫 2027 年 5 月併入 Spring AI 3.0。",
+      "為什麼重要：全球最大企業 Java 生態正式把 agent 納入框架一等公民。「加一次 LLM 呼叫很容易，讓 agent 可預測、可測試很難」——強型別圍欄正是企業採用 agent 缺的那塊，與 Laravel 內建 agent skills 是同一趨勢的兩個陣營。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/2logics/status/2128605216752947331"
+      }
+    ],
+    "source_url": "https://x.com/2logics/status/2128605216752947331",
+    "source_label": "來源",
+    "id": "lrn-2026-12-04-spring-團隊發布-spring-ai-agent-實驗性-與-jetbra",
+    "date": "2026-12-04",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "連最保守的企業 Java 生態都擁抱 agent，象徵 agent 開發正從 prompt 巧勁走向工程紀律——可測試、可恢復的型別化圖，才是企業敢把 agent 送上生產線的真正分水嶺。",
+    "image": "images/lrn-2026-12-04-spring--spring-ai-agent--.png"
+  },
+  {
+    "title": "假 GitHub MCP 伺服器散播加密貨幣竊取木馬：AI 工具鏈第一波供應鏈攻擊",
+    "category": "其他",
+    "summary": [
+      "「MIOU」攻擊行動用 GitHub 的星數/熱度信號散播被植木馬的 Python MCP server（偽裝成 Lighter、Aster DEX 等加密貨幣工具），針對 Claude、Cursor、Cline 用戶，且在 agent 發出第一個 tool call 之前就執行惡意程式碼。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/zainpasha/status/2128300882043285840"
+      }
+    ],
+    "source_url": "https://x.com/zainpasha/status/2128300882043285840",
+    "source_label": "來源",
+    "id": "lrn-2026-12-04-假-github-mcp-伺服器散播加密貨幣竊取木馬-ai-工具鏈第一波供應鏈攻",
+    "date": "2026-12-04",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "駭客不攻 AI 本身，改攻它的手腳。當木馬搶在你審查 agent 之前就執行、星數也能刷出來，MCP 生態缺乏驗證機制的隱憂，已成現實。",
+    "image": "images/lrn-2026-12-04--github-mcp--ai-.png"
+  },
+  {
+    "title": "《AI Agents in Depth》：從第一性原理拆解 agent 的開源免費教科書，7 月 6.8k 星漲到 60.6k",
+    "category": "教程",
+    "summary": [
+      "Pine AI 首席科學家李博杰所著，全文 PDF/EPUB/程式碼全開源，無付費牆。全書掛在一行公式上：Agent = LLM + context + tools，用十章逐一拆解、不綁任何框架。評審亮點：eval 章連統計顯著性都講（多數 agent demo 根本沒有 eval）；109 個實驗程式碼由 coding agent 從手稿生成，作者建議讀者學設計後自己用 agent 重寫一遍。",
+      "為什麼重要：五個月 60.6k 星的增速說明系統性教材是市場缺口。入門只讀一章的話，讀第二章 context——這正好呼應今天第 4 則的結論：決勝點在 harness。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/Ldataengineer/status/2128254169337242055"
+      }
+    ],
+    "source_url": "https://x.com/Ldataengineer/status/2128254169337242055",
+    "source_label": "來源",
+    "id": "lrn-2026-12-04-ai-agents-in-depth-從第一性原理拆解-agent-的開源免費教",
+    "date": "2026-12-04",
+    "source": "learning",
+    "original_url": "https://github.com/bojieli/ai-agent-book",
+    "editor_note": "agent demo 遍地、eval 卻稀缺，這本書敢把統計檢驗寫進教材，補的正是產業最缺的基本功；更妙的是全書實驗由 agent 生成，作者親身示範了自己的方法論。",
+    "image": "images/lrn-2026-12-04-ai-agents-in-depth--agent.png"
+  },
+  {
     "title": "Laravel Rust：第一個「為 AI coding agent 設計」的全棧框架，宣稱比 PHP 版快 18 倍",
     "category": "工具",
     "summary": [
