@@ -110,6 +110,78 @@
     "image": "images/lrn-2026-12-05-slackbench-neurips---agen.png"
   },
   {
+    "id": "lauren-poteto-把-repo-裡的-agent-說明文字全部換成可執行程式碼",
+    "title": "Lauren（poteto）：把 repo 裡的 Agent 說明文字全部換成可執行程式碼",
+    "date": "2026-12-05",
+    "category": "開發工具",
+    "source": "digest",
+    "summary": [
+      "核心主張：repo 裡所有給 AI Agent 看的非結構化文字（AGENTS.md、skills、cursor rules、架構/規格文件）應盡量替換成可執行的程式碼、型別、linter 和測試，然後用實驗證明哪些文字「配得上」佔用的 context window。",
+      "步驟①盤點：列出每個文件的大小，並把每條主張分三類——複述程式碼的（直接刪）、可機械化強制的（轉成 linter / 編譯檢查 / typed API / 測試後刪掉原文）、不可化約的判斷題（唯一值得保留的，且要精簡）。",
+      "步驟②修剪與強制：可強制的規則先進 CI / lints / 測試，刪掉死文字，根層指令只留自動化檢查抓不到的東西。",
+      "步驟③盲測消融實驗（ablation eval）：選 1-2 個真實任務 + 客觀評分標準，預先註冊修剪規則（如：大集合中位數至少贏小集合 2 分才保留），在只差受測文字的乾淨 commit 上跑 3 次隔離重複，對照「完整指令 / 只有領域指令 / 最小根指令」三組，用獨立 judge 模型盲評 diff 和產物。",
+      "步驟④報告與淘汰：公佈分數、哪些文件從沒被打開過、哪些文字反而有害，未通過預註冊修剪規則的全部刪除；反覆出現的失敗模式做成測試或 linter，而不是寫成新的說明文字。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/poteto/status/2128595523787431957"
+      }
+    ],
+    "source_url": "https://x.com/poteto/status/2128595523787431957",
+    "source_label": "原文",
+    "editor_note": "這篇最啟發人的不是「刪文件」本身，而是把 context window 當稀缺資源來審計：規則若能交給 linter、型別與測試執行，就不必靠文字拜託 AI 照做。用確定性取代模糊指令，正是 Agent 工程化目前最缺的一塊。",
+    "image": "images/lauren-poteto--repo--agent-.png"
+  },
+  {
+    "id": "ghostty-作者新作-rex-手機絲滑遠控-ai-agent-的終端機",
+    "title": "Ghostty 作者新作 Rex：手機絲滑遠控 AI Agent 的終端機",
+    "date": "2026-12-05",
+    "category": "AI 圖像",
+    "source": "digest",
+    "summary": [
+      "Ghostty 作者 Mitchell Hashimoto 新公司 Superlogical 推出 Rex（12/3 全面開放，永久免費、無帳號、零遙測）：底層復用 libghostty 渲染內核，架構改為 Client-Server 分離——關掉 App、合上 Mac、甚至重啟電腦，session 與 AI Agent 都活著並可自動恢復原對話（Program Resume Protocol）。",
+      "定位差異：iTerm2 是單體全能型（高吞吐易掉帧、關窗即殺進程）；Ghostty 是極致性能的純終端模擬器但不管保活；Rex 則是「持久化復用器 + Agent 控制台」。文章附 iTerm2 / Ghostty / Rex 三方完整對比表與選型建議。",
+      "多 Agent 監管是殺手鐧：OSC 7501 狀態協議讓終端內程式回報 working / blocked（權限、提問、登入）/ done / error，Activity Mode 匯總到側邊欄徽章與系統通知；`rex skill setup` 一鍵裝好 Claude Code / Codex 等整合，Agent 可用 rex run / wait / capture / send 自己開分屏跑測試、讀報錯、自動修。",
+      "手機遠控取代 UU 遠程/ToDesk：傳的是終端狀態流而非螢幕影片，iPhone 原生 App 重新排版文字，內建 Tailscale 掃碼即連（文章含國內代理環境三連坑的完整排坑紀錄：TUN 模式截胡、HTTPS 證書未啟用、Let's Encrypt 簽發卡住，附小火箭分流規則）。",
+      "冷水：閉源商業軟體；目前僅 macOS 15+ 與 iOS 18+ 成熟（Linux/Android 還在路上）；視覺配置在 GUI、init.lua 只管鍵位與自動化尚未統一；Session Restore 以明文保存恢復命令，別在命令列參數傳 API Key。附完整 init.lua 模板（tmux 鍵位遷移、Resume 安全策略如自動剝離 --dangerously-skip-permissions）。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/boss_leo_liu/status/2129081598176096670"
+      }
+    ],
+    "source_url": "https://x.com/boss_leo_liu/status/2129081598176096670",
+    "source_label": "原文",
+    "editor_note": "終端機向來為「人」設計，Rex 卻把它改造成 AI Agent 的持久化駕駛艙：session 永生、狀態可回報，開發者從埋頭打字變成離席監管。若 OSC 7501 成為產業慣例，Hashimoto 定義的將不只一款 App，而是全新類別。",
+    "image": "images/ghostty--rex--ai-agent-.png"
+  },
+  {
+    "id": "greg-isenberg-ai-agent-進階使用完整指南",
+    "title": "Greg Isenberg：AI Agent 進階使用完整指南",
+    "date": "2026-12-05",
+    "category": "AI 語音",
+    "source": "digest",
+    "summary": [
+      "核心觀點：多數人只用模型，厲害的人是「在模型外圍建一套系統」——簡報方式、記憶、技能檔、eval 測試。全文七大部分，附可複製的 prompt。",
+      "①像帶新人一樣下 brief：Goal / Context / Done looks like / Avoid / Check your work 五段式模板，結尾加「開始前先問我最多五個問題」。用講的比打字更容易給足上下文。",
+      "②建記憶資料夾（brain/）：AGENTS.md + me.md / voice.md / facts.md 等純文字檔，只加不刪、標日期；常重複解釋的事代表腦裡缺了什麼。長 session 會 context rot，勤開新 session + handoff.md 交接。",
+      "③自己寫 skills：做完一次任務後請 agent 把流程寫成一頁 SKILL.md，每次糾正都變成一條規則。④用 evals 驗證：收集 20 個真實案例、pass/fail 制、用不同模型的 judge 打分，甚至讓 agent 自己跑「改 skill → 跑 eval → 分數升就留」的迴圈。",
+      "⑤培養品味與主動性（taste.md + 厭煩清單）；⑥多 agent 並行（worktree + 不同模型的 reviewer）；⑦接上工具（MCP）+ 排程：晨間簡報只 draft 不發送、夜間回顧提議記憶/技能修改。最後附一條「讓 agent 幫你全部建好」的懶人 prompt。若只做一件事：今天就建記憶資料夾。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/gregisenberg/status/2128546860163879229"
+      }
+    ],
+    "source_url": "https://x.com/gregisenberg/status/2128546860163879229",
+    "source_label": "原文",
+    "editor_note": "與其追逐新模型，不如學會「管理」AI——像帶新人一樣下 brief、幫它建記憶與交接。這份指南把高手的隱性心法攤成可複製步驟，難得的是能邊讀邊做。",
+    "image": "images/greg-isenberg-ai-agent-.png"
+  },
+  {
     "title": "Cognition 再融超過 $30 億、估值 $78B：一年第三輪，估值三個月暴增 60%",
     "category": "產業",
     "summary": [
