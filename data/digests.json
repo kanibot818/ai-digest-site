@@ -1,5 +1,115 @@
 [
   {
+    "title": "mattpocock/skills 衝上 GitHub 日榜第一：339K star 的「真工程」agent skill 庫",
+    "category": "工具",
+    "summary": [
+      "TypeScript 名人 Matt Pocock 把自己每天真的在用的 coding agent skills 全部開源（MIT），主打「real engineering, not vibe coding」：/grill-me 先反向追問把需求問清楚、/grill-with-docs 邊問邊建專案術語表、/tdd 先寫失敗測試、/improve-codebase-architecture 掃出重構點。每個 skill 都刻意做得很小、可自行修改，Claude Code、Codex、Copilot、Gemini CLI、Cursor 都有對應安裝指令。",
+      "為什麼重要：skills 層已經成為獨立生態——不再是「模型寫得好不好」，而是「你有沒有把工程紀律固化成可組合、可攜帶的檔案」。一個 skill 庫三天內衝到 339K star，說明大家缺的不是模型，是工作流。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://github.com/mattpocock/skills"
+      }
+    ],
+    "source_url": "https://github.com/mattpocock/skills",
+    "source_label": "來源",
+    "id": "lrn-2026-12-05-mattpocock-skills-衝上-github-日榜第一-339k-st",
+    "date": "2026-12-05",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "star 數會退燒，但訊號很真實：當模型日趨同質，護城河轉向可攜帶的工程紀律。/grill-me 之所以打動人，是把瓶頸從「寫程式」拉回「問對問題」——這正是多數人忽略的一步。",
+    "image": "images/lrn-2026-12-05-mattpocock-skills--github.png"
+  },
+  {
+    "title": "「我離開大廠用 AI 做產品」：5 個月寫 30 萬行，上線第二週刪掉 10 萬行",
+    "category": "研究",
+    "summary": [
+      "23 年資歷的前蘋果工程師在 HN 發表長文（836 分、461 則討論）：為壓制早期模型幻覺，他設計了 89 步無狀態管線，結果新模型上市兩週就被一個自由 agent 步驟取代，重構砍到 15 步、刪掉 10 萬行碼。關鍵結論：AI 抽掉了枯燥工作後，人類變成全天候做高密度硬決策；LLM 在原創核心邏輯上極易漂移，所以他把邊界鎖死——LLM 只負責把需求轉成方程式 R(x)=0，數學全交給確定性求解器。",
+      "為什麼重要：「為模型缺點設計的多步提示詞管線，預設半年後會被新模型整層吃掉」——這是對所有在做 agent workflow 的人最實用的一記提醒。護城河要押在工具邊界契約、確定性內核與自動化測試。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://news.ycombinator.com/item?id=50754860"
+      }
+    ],
+    "source_url": "https://news.ycombinator.com/item?id=50754860",
+    "source_label": "來源",
+    "id": "lrn-2026-12-05-我離開大廠用-ai-做產品-5-個月寫-30-萬行-上線第二週刪掉-10-萬行",
+    "date": "2026-12-05",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "寫 30 萬行靠衝勁，刪 10 萬行靠判斷——後者才是 AI 時代更稀缺的能力。這篇長文最值得記住的，不是管線怎麼設計，而是敢讓新模型推翻自己舊補丁的誠實。",
+    "image": ""
+  },
+  {
+    "title": "3 個人 + agent 艦隊：7 個月從 0 到 $80M 年化營收且盈利",
+    "category": "產業",
+    "summary": [
+      "AI 娛樂新創創辦人公開數據：7 個月做到 $80M run rate、已盈利，團隊只有 3 人。做法是「agent 艦隊」——各部門 agent 獨立運行、帶持久 memory、能自我改進，人類只做編排與決策。",
+      "為什麼重要：昨天是 Cognition 的 $78B 資本面訊號，今天是收入面的具體案例。「一人公司」的現實版本不是一個人開聊天框，而是少數人編排一支有記憶、可自我改進的 agent 軍隊——組織形態開始跟上 agent 能力。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/arasakik/status/2128980687449702489"
+      }
+    ],
+    "source_url": "https://x.com/arasakik/status/2128980687449702489",
+    "source_label": "來源",
+    "id": "lrn-2026-12-05-3-個人-agent-艦隊-7-個月從-0-到-80m-年化營收且盈利",
+    "date": "2026-12-05",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "昨天是 Cognition 的估值故事，今天有了損益表驗證。3 人 + agent 艦隊的啟示不在人少，而在「記憶 + 自我改進」讓規模擺脫人數——唯一懸念是，這種爆發速度能否撐過下一個流量週期。",
+    "image": "images/lrn-2026-12-05-3--agent--7--0--80m-.png"
+  },
+  {
+    "title": "Microsoft 官方 AI Agents 免費課程：18 課、81K+ star、50+ 語言翻譯",
+    "category": "產業",
+    "summary": [
+      "microsoft/ai-agents-for-beginners（81,757 star）：從 agent 設計模式、tool use、agentic RAG、規劃、多 agent 協作、metacognition，一路到 MCP/A2A 協定、context engineering、跨 session 的 agent memory、computer use、本地部署與 prompt injection 防禦。每課附文字指南＋可執行 Python 範例＋短片。",
+      "為什麼重要：MCP 從「方便的協定」變成「新的攻擊面」。agent 自動安裝、自動信任第三方工具的模式，等於把供應鏈攻擊自動化接進開發機。實務教訓：只裝釘住版本（pinned）的 MCP 來源，定期審計已設定的 server。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/TheHackersNews/status/2128539157706523113"
+      }
+    ],
+    "source_url": "https://x.com/TheHackersNews/status/2128539157706523113",
+    "source_label": "來源",
+    "id": "lrn-2026-12-05-microsoft-官方-ai-agents-免費課程-18-課-81k-sta",
+    "date": "2026-12-05",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "微軟把安全列為入門必修而非進階選修，是這份教材最值得玩味的訊號——當 agent 教學從第一天就正視攻擊面，意味著這技術已被視為生產級工程，而非酷炫 demo。",
+    "image": "images/lrn-2026-12-05-microsoft--ai-agents--18-.png"
+  },
+  {
+    "title": "SlackBench：NeurIPS 新基準，考 agent 在 Slack＋GitHub＋Google Docs 裡做協作專案",
+    "category": "研究",
+    "summary": [
+      "學界推出 140 個任務的基準，環境是真實系統加真實用戶的跨工具協作（Slong、GitHub、Google Docs），下週 NeurIPS 發表。一個直接打臉的發現：在匯出的工作區檔案上，用 MCP 反而比用 CLI 表現更差。",
+      "為什麼重要：現有 benchmark 幾乎都在測單一 agent 對單一 repo，真實工作卻是「多工具、多人、多輪溝通」。MCP 輸給 CLI 這個結果尤其值得工具鏈作者反思——結構化協定不等於 agent 更好用，資訊密度和往返成本才是關鍵。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/AlexGDimakis/status/2128631039019057620"
+      }
+    ],
+    "source_url": "https://x.com/AlexGDimakis/status/2128631039019057620",
+    "source_label": "來源",
+    "id": "lrn-2026-12-05-slackbench-neurips-新基準-考-agent-在-slack-g",
+    "date": "2026-12-05",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "MCP 輸給 CLI」堪稱近期最發人深省的打臉：當產業一面倒押注結構化協定，這個基準提醒我們，決定 agent 表現的是資訊密度與往返成本，而非協定本身的優雅。",
+    "image": "images/lrn-2026-12-05-slackbench-neurips---agen.png"
+  },
+  {
     "title": "Cognition 再融超過 $30 億、估值 $78B：一年第三輪，估值三個月暴增 60%",
     "category": "產業",
     "summary": [
