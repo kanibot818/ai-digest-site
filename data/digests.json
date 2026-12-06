@@ -1,5 +1,115 @@
 [
   {
+    "title": "OpenAI Codex Cloud 新增 Browser Use + Computer Use：寫碼代理開始「自己驗收」",
+    "category": "工具",
+    "summary": [
+      "Codex Cloud 現在能在雲端開瀏覽器、操作桌面：功能寫完直接把 App 跑起來點一遍、重整頁面確認設定存住了，壞了接著修；側欄出現 Desktop 可觀看操作，Take over 隨時接手滑鼠鍵盤，還能開私人 HTTPS 預覽連結或 SSH 連進雲端機器。",
+      "為什麼重要：雲端寫碼代理的競爭已從「誰寫得快」變成「誰能自己驗收」。這一步把 Devin 類產品的差異化又吃掉一塊。但官方文件明講不是每個任務、每個方案都有此功能，雲端狀態最多保留 7 天，未 commit 的改動要自己顧。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/OpenAIDevs/status/2127535412822659537"
+      }
+    ],
+    "source_url": "https://x.com/OpenAIDevs/status/2127535412822659537",
+    "source_label": "來源",
+    "id": "lrn-2026-12-06-openai-codex-cloud-新增-browser-use-comput",
+    "date": "2026-12-06",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "亮點不在會開瀏覽器，而是「寫完→驗證→修復」迴圈閉合——代理開始自己定義「完成」。驗收自動化後，人類該守的是判斷；7天即逝的狀態，正提醒我們別急著全放手。",
+    "image": "images/lrn-2026-12-06-openai-codex-cloud--brows.png"
+  },
+  {
+    "title": "Salt Labs：三大服務的 MCP OAuth 漏洞，一個惡意連結就能接管帳號",
+    "category": "研究",
+    "summary": [
+      "Salt Labs 在雲協作平台、社群媒體廣告平台、支付平台（合計數億用戶，名稱應要求匿名）各找到一條一鍵接管鏈：開放的 OAuth Dynamic Client Registration 讓攻擊者註冊合法 client，再各靠一個第二弱點收尾——redirect URI 驗證可繞過、consent 頁可被跨站 POST、或「你核准過官方 MCP 整合」的同意被錯誤套用到攻擊者的 client。",
+      "為什麼重要：MCP 沒發明新漏洞，但改變了誰能參與 OAuth 流程。「貼上網址即可連線」的便利性讓開放註冊變成標配，而伺服器的 redirect 驗證、consent 防護責任沒跟上。所有自架或使用 MCP server 的人都該照 Salt 的檢查清單測一遍。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://salt.security/blog/registered-is-not-trusted-one-click-account-takeovers-through-mcp-oauth"
+      }
+    ],
+    "source_url": "https://salt.security/blog/registered-is-not-trusted-one-click-account-takeovers-through-mcp-oauth",
+    "source_label": "來源",
+    "id": "lrn-2026-12-06-salt-labs-三大服務的-mcp-oauth-漏洞-一個惡意連結就能接管帳",
+    "date": "2026-12-06",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "最發人深省的是：三條接管鏈用的全是經典 OAuth 弱點，卻在「貼網址即連線」的 MCP 文化中輕鬆得手。這是生態系層級的信任設計債，而非三家平台的個別疏失。",
+    "image": "images/lrn-2026-12-06-salt-labs--mcp-oauth--.png"
+  },
+  {
+    "title": "The Bitter Lesson for Agent Memory：讓 agent 搜自己的事件日誌，勝過專用記憶系統",
+    "category": "研究",
+    "summary": [
+      "hatchery.build 這篇文章（HN 70 分）把 Sutton 的 Bitter Lesson 套到 agent memory：與其設計壓縮、摘要、分層的專用記憶系統，不如讓 agent 直接用 SQL 之類的方法查詢一份不可變的完整事件日誌——模型強到一定程度後，笨的通用檢索會打敗聰明的客製管線。",
+      "為什麼重要：這呼應了昨天「管線會被新模型整層吃掉」的主題，這次落到 memory 層：現在滿地的 memory 框架（編碼、摘要、遺忘曲線）可能正是那層會被吃掉的東西。AWS 同期也有論文在量化 agent memory 的 scaling laws，值得對照讀。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://news.ycombinator.com/item?id=50779419"
+      }
+    ],
+    "source_url": "https://news.ycombinator.com/item?id=50779419",
+    "source_label": "來源",
+    "id": "lrn-2026-12-06-the-bitter-lesson-for-agent-memory-讓-age",
+    "date": "2026-12-06",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "Bitter Lesson 逐層應驗：遍地開花的記憶框架，正是下一代模型會整層吞掉的技術債。與其急著部署，不如把完整原始日誌保存好——最便宜，也最耐得住換代。",
+    "image": ""
+  },
+  {
+    "title": "ARTEX 開源滲透框架的實戰戰績：從初始入侵到雲端管理員不到 3 小時",
+    "category": "教程",
+    "summary": [
+      "昨天報過 NYT 的中國 AI 駭客報導，今天有了更具體的拼圖：攻擊用的開源多 agent 滲透框架 ARTEX（Go 寫成）已被多個單位實戰使用——Storm-0940 透過 ConnectWise 供應鏈入口對 2,250+ 個下游 Microsoft 365 租戶跑自動密碼噴灑（峰值每分鐘 2,900 次）、歐盟執委會遭入侵、瑞士 NCSC 確認 5 起自主 agent 攻擊其中 2 起針對關鍵基礎設施。",
+      "為什麼重要：這是目前覆蓋面最完整的免費 agent 系統化教材，特別適合查漏補缺——大多數實作者強在 tool use，弱在 memory 持久化與資安防禦這幾課。每天一課，三週讀完。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://github.com/microsoft/ai-agents-for-beginners"
+      }
+    ],
+    "source_url": "https://github.com/microsoft/ai-agents-for-beginners",
+    "source_label": "來源",
+    "id": "lrn-2026-12-06-artex-開源滲透框架的實戰戰績-從初始入侵到雲端管理員不到-3-小時",
+    "date": "2026-12-06",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "值得關注的不是駭客又用 AI，而是攻擊能力已被開源拉到人人可用：三小時攻陷雲端管理員的速度說明，防禦的勝負如今取決於自動化程度，而非人力多寡。",
+    "image": "images/lrn-2026-12-06-artex---3-.png"
+  },
+  {
+    "title": "紐約時報：中國利用 AI 入侵多個美國政府機構",
+    "category": "產業",
+    "summary": [
+      "NYT 報導（12/4），調查機構與官員指出多個美國聯邦機構遭駭，AI 在攻擊鏈中扮演實質角色——從偵察、釣魚信件生成到漏洞利用加速。同日 HN 上也出現多個 agent 資安工具（prompt injection 偵測器 ArsGuard、egress firewall Airlock）。",
+      "為什麼重要：AI 增強攻擊從「理論風險」變成「已發生的事件」；昨天是 MCP 供應鏈攻擊，今天是國家級行動。防守端工具（偵測、隔離、可審計日誌）正在變成一個快速成型的品類。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://www.nytimes.com/2026/12/04/us/politics/ai-china-computer-security.html"
+      }
+    ],
+    "source_url": "https://www.nytimes.com/2026/12/04/us/politics/ai-china-computer-security.html",
+    "source_label": "來源",
+    "id": "lrn-2026-12-06-紐約時報-中國利用-ai-入侵多個美國政府機構",
+    "date": "2026-12-06",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "值得關注的不是又一起國家級駭侵，而是 AI 首次被證實嵌入完整攻擊鏈。當攻防兩端同步 AI 化，agent 資安工具將從週末專案躍升為一級品類——防守端的黃金窗口正在打開。",
+    "image": ""
+  },
+  {
     "title": "mattpocock/skills 衝上 GitHub 日榜第一：339K star 的「真工程」agent skill 庫",
     "category": "工具",
     "summary": [
