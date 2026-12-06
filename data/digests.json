@@ -110,6 +110,54 @@
     "image": ""
   },
   {
+    "id": "rex-終端機-ghostty-作者新作出爐-手機直接接管-ai-agent",
+    "title": "Rex 終端機 — Ghostty 作者新作出爐，手機直接接管 AI Agent",
+    "date": "2026-12-06",
+    "category": "AI 圖像",
+    "source": "digest",
+    "summary": [
+      "Ghostty 作者 Mitchell Hashimoto 的新公司 Superlogical 於 2026/12/3 全面開放 Rex 終端機：永久免費、無帳號、零遙測。底層直接用 libghostty 當渲染核心，架構上是 Client-Server 分離的「持久化復用器」——關掉 App、重啟電腦，所有 session 和 AI Agent 對話都活著。",
+      "殺手級功能是 Agent 管控：自創 OSC 7501 狀態協議，跑在終端機裡的 Claude Code / Codex 會主動回報 working / blocked（等權限確認）/ done / error，哪個 Agent 卡住等你點頭，側邊欄徽章和系統通知直接提醒，`rex skill setup` 一行命令自動接好所有 Harness。另有 Program Resume 協議，重啟後自動 `claude --resume` 回到原對話。",
+      "手機遠控體驗質變：iOS 原生 App 收到的是終端機狀態流而非螢幕畫面流，字體按手機排版重排、銳利如聊天軟體；內建 Tailscale 掃碼配對，外出用手機就能盯 Agent、點確認、推代碼上線。",
+      "`rex run / wait / capture / send / events` CLI 五連招 + `rex do` 跑 Lua，可串出全自動流水線（測試掛了→喚 Agent 修→重跑測試），天生適合腳本和 CI 驅動。",
+      "冷水：Rex 本體是閉源商業軟體；macOS 需 15+、iOS 需 18+，Linux 桌面端和 Android 還在開發中；視覺設定在 GUI、init.lua 管鍵位尚未統一；Session Restore 的恢復命令目前明文存在本地，別在命令列參數直接傳 API key。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/boss_leo_liu/status/2129081598176096670"
+      }
+    ],
+    "source_url": "https://x.com/boss_leo_liu/status/2129081598176096670",
+    "source_label": "原文",
+    "editor_note": "終端機被重新發明為 Agent 監控駕駛艙，才是最值得玩味的訊號——當人人同跑多個 Agent，狀態協議就是新的入口之爭；免費零遙測的本地路線，更是對雲端平台的一次表態。",
+    "image": "images/rex--ghostty---ai-agent.png"
+  },
+  {
+    "id": "claude-bughunter-claude-code-漏洞獵殺技能包",
+    "title": "Claude-BugHunter — Claude Code 漏洞獵殺技能包",
+    "date": "2026-12-06",
+    "category": "開發工具",
+    "source": "digest",
+    "summary": [
+      "一套給 Claude Code / Hermes Agent 等 agent 用的「bug hunting + 外部紅隊」技能包：85 個 skills、16 個 slash commands、整理自 681 份已公開 HackerOne 報告的攻擊模式，涵蓋 24 大漏洞類別（XSS、SQLi、SSRF、IDOR、OAuth、GraphQL 等），MIT 授權，34k+ stars。",
+      "四層架構：方法論思維（5 階段流程 + 紅隊心態）、58 個網站漏洞獵殺技能、企業外圍攻擊鏈（M365/Entra、Okta、vCenter、SSL-VPN 的 2024–2026 CVE）、以及回報驗證層（7-Question Gate、VRT 嚴重度、證據衛生）。",
+      "技能是標準 Agent Skills 格式（SKILL.md），一支安裝腳本可同時裝到 Claude Code、Codex CLI、OpenCode、Hermes Agent、Google AntiGravity 五種 harness；描述目標就會自動載入對應技能，不需手動指定。",
+      "明確劃定範圍：只做「外部攻擊面」——不做內網 AD 攻擊（BloodHound/Kerberoasting）、C2 框架、橫向移動、EDR 繞過，這些留給未來另一個 bundle。",
+      "安裝：Claude Code 內 `/plugin marketplace add elementalsouls/Claude-BugHunter` 即可；HackerOne API token 選填，不填也能用全部公開功能。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://github.com/elementalsouls/Claude-BugHunter"
+      }
+    ],
+    "source_url": "https://github.com/elementalsouls/Claude-BugHunter",
+    "source_label": "GitHub",
+    "editor_note": "真正的看點不在 85 個技能，而是紅隊經驗被蒸餾成可安裝、跨五種 harness 的 skill——當資安專業知識變得可攜，成敗關鍵轉向幻覺漏洞的把關，其回報驗證層正是對此最務實的回應。",
+    "image": "images/claude-bughunter-claude-code-.png"
+  },
+  {
     "title": "mattpocock/skills 衝上 GitHub 日榜第一：339K star 的「真工程」agent skill 庫",
     "category": "工具",
     "summary": [
