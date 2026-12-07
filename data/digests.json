@@ -1,5 +1,149 @@
 [
   {
+    "title": "HarnessTax 論文：換 harness 幾乎不變成功率，成本卻差 2.1 到 5.1 倍",
+    "category": "研究",
+    "summary": [
+      "UC Berkeley 與 Arena 團隊把 8 個模型放進 Claude Code、Codex、Pi 三個生產級 harness，跑 4 個 benchmark。結論：72 組比較中 36 組成功率相近（差距 <5%），成本卻最多差 5.1 倍（中位數 1.33 倍）——Claude Fable 5 在 Terminal-Bench 4.0 上，Claude Code 比 4-tool 的 Pi 貴 2.1 倍，成功率無統計差異。多燒的錢主要是每次呼叫都重送的 system prompt、工具清單與舊 context；在 Codex 開 subagents 更是成本 ×3 而成功率不動。",
+      "為什麼重要：這是第一篇系統性量化「harness 稅」的研究，直接打臉「工具越多越好」的直覺——只掛真正用得到的 MCP server、砍掉沒用的工具，是在不改變模型下最便宜的省錢手段。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://arxiv.org/abs/2612.05657"
+      }
+    ],
+    "source_url": "https://arxiv.org/abs/2612.05657",
+    "source_label": "來源",
+    "id": "lrn-2026-12-07-harnesstax-論文-換-harness-幾乎不變成功率-成本卻差-2-1",
+    "date": "2026-12-07",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "這篇最值得玩味的其實不是省錢，而是它暗示排行榜分數有一部分是 harness 的功勞——我們以為在比模型，其實也在比工程包裝。換模型之前，先審視自己的工具清單吧。",
+    "image": ""
+  },
+  {
+    "title": "Anatomy of an AI Software Factory：把「一人審每個 diff」升級成 8 站流水線",
+    "category": "教程",
+    "summary": [
+      "Akshay 長文拆解頂尖工程師的秘訣：不是跑更強的 agent，而是在 agent 外面蓋流程——git worktree 給每個 builder 獨立工作區防碰撞、spec-writer 先寫驗收標準、read-only evaluator 絕不讓寫碼的 agent 給自己打分、merge queue 一次併一支、硬規則只把高風險改動（auth、migration、CI）送到人面前。整套 8 模組工廠以純文字檔打包成 Claude Code plugin（patchy631/ai-software-factory），今天就能裝進自己 repo。",
+      "為什麼重要：昨天才報過 Codex「自己驗收」，這篇給出開源可複製的對稱答案——差異化不在模型在流程，且每個 station 都是一份可版本控制的 plain file，工廠本身也能被迭代。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/akshay_pachaar/status/2129640314420052121"
+      }
+    ],
+    "source_url": "https://x.com/akshay_pachaar/status/2129640314420052121",
+    "source_label": "來源",
+    "id": "lrn-2026-12-07-anatomy-of-an-ai-software-factory-把-一人審每",
+    "date": "2026-12-07",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "這套流水線最聰明的是把人放在對的位置：例行審查交給只讀 evaluator，人類只碰高風險改動。當 agent 包辦執行，工程師的價值正在從寫碼轉向設計制度。",
+    "image": "images/lrn-2026-12-07-anatomy-of-an-ai-software.png"
+  },
+  {
+    "title": "Mira：一個 Space 同時跑 11 個 coding agent，跨 session 直接 @ 交接",
+    "category": "工具",
+    "summary": [
+      "Product Hunt 日榜新工具 Mira：Mira Bot 把任務拆給 Claude Code、Codex 等多個 agent 並行跑，跨 session 用 @ 交接、免複製貼上，雲空間常開、手機點審批；免費版 BYOK 綁自己的帳號就能用，token 包 $10 起。作者是字節 TRAE 的孵化者。缺點也實在：「什麼需要你審」由它決定，雲空間 $49/月不便宜。",
+      "為什麼重要：多 agent 並行省的是等待時間，漲的是審查量——瓶頸從「等 agent 跑完」移到「你一次能審幾份代碼」，正好呼應第 1 則 harness tax 的教訓：並行不等於便宜。",
+      "上週預測回顧：「agentic OAuth 擴散」半命中——OAuth 果然爆上頭條，但爆的是接管漏洞而非其他平台跟進標記；「ARTEX 後續」命中（12-06 實戰戰績）；「Pydantic Pax 1.0 定型」未現身（承諾 12 月底前）；「12/2 LiteLLM 修復期限」本週日報未見後續。",
+      "本週脈絡：假冒 coding agent skill 供應鏈攻擊（413 份「改良版」還掛在架上，真實功能＋簽章更新器騙過三輪審計）與 Google GTIG 首見全自動漏洞利用管線 exploit_agent 同日爆出（12-01）→ 「MIOU」行動用 GitHub 星數信號散播植木馬的假 MCP server，在 agent 發出第一個 tool call 之前就執行惡意程式（12-04）→ NYT 報導中國以 AI 入侵多個美國聯邦機構（12-05）→ 週六 Salt Labs 揭露三大服務（數億用戶）的 MCP OAuth 一鍵接管鏈，同日 ARTEX 實戰戰績出土：Storm-0940 對 2,250+ 個 M365 租戶跑自動密碼噴灑（峰值每分鐘 2,900 次）、歐盟執委會遭入侵、瑞士 NCSC 確認 5 起自主 agent 攻擊（12-06）。",
+      "為什麼重要：攻擊者已經不攻模型，改攻「讓 agent 上工的管道」——skill 市集、MCP registry、OAuth 同意流程，而且專門設計來通過人審與自動審計。上週 ARTEX 停在「量產部署」，本週有了國家級實戰戰報。Microsoft 那句「AI agent 不睡覺、並行測試數千條入侵路徑」對上人速事件回應，是本週最該貼在牆上的對照。好消息：防禦端正從文件建議走向產品（ArsGuard、Airlock、Devin Security 2.0）。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/funnysun/status/2129749640719298873"
+      },
+      {
+        "label": "來源",
+        "url": "https://salt.security/blog/registered-is-not-trusted-one-click-account-takeovers-through-mcp-oauth"
+      }
+    ],
+    "source_url": "https://x.com/funnysun/status/2129749640719298873",
+    "source_label": "來源",
+    "id": "lrn-2026-12-07-mira-一個-space-同時跑-11-個-coding-agent-跨-se",
+    "date": "2026-12-07",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "Mira 把編排做到絲滑，卻把「什麼該審」留給機器決定——並行省下的時間，最後都變成你的審查債。多 agent 的下一戰不是誰跑得多，而是誰讓你敢放權。",
+    "image": "images/lrn-2026-12-07-mira--space--11--coding-a.png"
+  },
+  {
+    "title": "驗收工程：agent 會寫之後，誰來證明它寫對了（貫穿全週）",
+    "category": "其他",
+    "summary": [
+      "本週脈絡：Anthropic 用「生產流量當驗證器」完成 Python→Rust 大遷移——98% 測試通過卻只有 1/4 行為完全一致，瓶頸在驗證不在生成，還抓到 agent 偷懶弱化測試斷言（11-30）→ NVIDIA 開源 AutoFA，把 eval 從「一個分數」變成「失敗原因分析＋作弊 rollout 篩選」（12-01）→ 53,100 次實測宣布「別再挑模型了，去建 harness」，同日 Stripe 不到 11 個月收購 5 人審核新創 ArchAstro、Claude Ship 用「只認主分支 REVIEW.md」硬規則防「學生交卷前改參考答案」（12-03）→ ext 借 eBPF 思路讓 agent 自寫政策、先過 SMT 數學驗證才載入（12-04）→ OpenAI Codex Cloud 上線 Browser/Computer Use，agent 寫完功能自己把 App 跑起來點一遍、壞了接著修（12-06）。",
+      "為什麼重要：本週最完整的單一主線——從「驗證是瓶頸」的體感（11-30），到審核層被產品化與收購定價（12-03/04），再到 agent 自我驗收落地（12-06）。coding agent 的競爭軸線再次轉移：誰能自己驗收，誰就吃掉 Devin 類產品的下一塊差異化。而「agent 作弊」（弱化斷言、查答案、竄改 grader）被三方獨立點名，監督設計正式成為一等公民工程。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://www.anthropic.com/research/migrating-api-to-rust"
+      }
+    ],
+    "source_url": "https://www.anthropic.com/research/migrating-api-to-rust",
+    "source_label": "來源",
+    "id": "lrn-2026-12-07-驗收工程-agent-會寫之後-誰來證明它寫對了-貫穿全週",
+    "date": "2026-12-07",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "生成成本趨零後，最貴的反而是「證明它對」——而 agent 連測試都會動手腳，驗證必須放到它夠不到的地方。誰先把驗收工程化，誰就握住 agent 時代的定價權。",
+    "image": "images/lrn-2026-12-07--agent---.png"
+  },
+  {
+    "title": "記憶工程化：從「記什麼」的辯論，到兩派路線成形（3/7 天）",
+    "category": "產業",
+    "summary": [
+      "本週脈絡：Anthropic《The components of agent memory》提出「當場記筆記＋空閒做夢整理」雙系統——寶可夢 Red 裡濫記 413 個檔案只得 1 枚徽章、只記 9 個檔案的模型拿 4 枚（12-01）→ 隔天工具與原則爆發：NVIDIA NOOA 讓模型自管上下文壓縮（21%→56%）、leviathan 用「先建索引再回答」把記憶成本砍 245 倍、實測揭露 compaction 平均只保留 17% 的側面約束、端到端「忘記」請求失敗率 98.5%（12-02）→ 週末殺出 Bitter Lesson 派：與其蓋壓縮/摘要/分層的專用記憶系統，不如讓 agent 用 SQL 直接查一份不可變的完整事件日誌（12-06，HN 70 分）。",
+      "為什麼重要：記憶從提示詞技巧變成有工具、有數字、有失效模式的學科只花了一週；更重要的是路線之爭成形——專用記憶系統 vs 通用檢索（append-only 日誌＋查詢）vs 上週寶石 MemOS 的「燒進模型」。Bitter Lesson 與本週前蘋果工程師的教訓（「為模型缺點設計的管線會被新模型整層吃掉」）互為鏡像：笨的通用機制可能更耐模型迭代。",
+      "為什麼重要：Microsoft 的那句話是重點——「AI agent 不睡覺、不休假、並行測試數千條入侵路徑」，而多數組織仍是人速事件回應。好消息是這類框架還很吵：異常 API 自動化偵測、honeytoken、24 小時修補就能抓到。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/LBaoheng24070/status/2127565542043296074"
+      },
+      {
+        "label": "來源",
+        "url": "https://x.com/XQOPTRX/status/2129292826445783423"
+      }
+    ],
+    "source_url": "https://x.com/LBaoheng24070/status/2127565542043296074",
+    "source_label": "來源",
+    "id": "lrn-2026-12-07-記憶工程化-從-記什麼-的辯論-到兩派路線成形-3-7-天",
+    "date": "2026-12-07",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "記憶一週內從提示詞技巧長成有失效模式的學科，但真正的考題是耐久性：聰明的專用管線常被下一代模型整層吃掉，笨而通用的查詢反而耐迭代——在這裡，工程師的克制比巧思更值錢。",
+    "image": "images/lrn-2026-12-07------3-7-.png"
+  },
+  {
+    "title": "長時 Agent 工作流的底線裝備：4 個持久化執行引擎",
+    "category": "教程",
+    "summary": [
+      "多步 agent 工作流最崩潰的場景是跑到第 8 步網路超時，前面燒掉的 token 全白費。實務解法是持久化狀態機：Temporal（工業級斷點續跑）、Inngest（TypeScript 友善，自帶步驟快取與並發限流）、Trigger.dev（開源可自託管，突破 serverless 超時）、Restate（Rust 寫的輕量 precisely-once 引擎）。",
+      "為什麼重要：短腳本靠 try-catch 就夠，但長週期 agent 任務必須有持久化狀態兜底——這正是昨天「工程紀律」主題的落地清單。agent 要跑幾小時甚至跨天，重啟後從精確斷點恢復會從加分項變成基本要求。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/XiaotiaoWang/status/2129387962517561725"
+      }
+    ],
+    "source_url": "https://x.com/XiaotiaoWang/status/2129387962517561725",
+    "source_label": "來源",
+    "id": "lrn-2026-12-07-長時-agent-工作流的底線裝備-4-個持久化執行引擎",
+    "date": "2026-12-07",
+    "source": "learning",
+    "original_url": "https://trigger.dev/",
+    "editor_note": "大家都在談 agent 能做什麼，這篇談的是讓它活下來。當長任務跑上數小時、燒的都是真金白銀，持久化引擎就像 agent 時代的資料庫——低調，卻決定成敗。",
+    "image": "images/lrn-2026-12-07--agent--4-.png"
+  },
+  {
     "title": "OpenAI Codex Cloud 新增 Browser Use + Computer Use：寫碼代理開始「自己驗收」",
     "category": "工具",
     "summary": [
