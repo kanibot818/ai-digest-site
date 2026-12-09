@@ -1,5 +1,119 @@
 [
   {
+    "title": "Microsoft 開源 Freehand：一個 bash 工具 + 200 字提示詞，11 個測試場景全數擊敗 Codex、Claude Code、Gemini CLI",
+    "category": "工具",
+    "summary": [
+      "Microsoft 發表的 agent harness 只給模型三樣東西：約 200 字的 runtime 描述、一個 `bash` 工具（timeout 由模型自設）、一個模型自己編輯管理的 context，外加一個 context/成本/時間儀表。在 5 個 benchmark × 3 個前沿模型家族共 11 個設定中，Freehand 每一個設定都是分數最高、成本最低、平均最快——例如 Terminal-Bench 4 上 GPT-6-astra 得 57.1%（$3.12/任務），Codex 只有 54.6%（$5.88）。",
+      "為什麼重要：論文標題就叫「The Bitter Lesson Comes to Agent Harnesses」——預設工作流程能幫弱模型，但會拖累前沿模型；「agent 之間的差異來自工具與指令」的結論被推到極端：最好的工具編排可能就是不要編排。與昨天吳恩達的 harness engineering 課程形成有趣對照：學科剛制度化，前沿卻已在做減法。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://github.com/microsoft/FreeHand"
+      }
+    ],
+    "source_url": "https://github.com/microsoft/FreeHand",
+    "source_label": "來源",
+    "id": "lrn-2026-12-09-microsoft-開源-freehand-一個-bash-工具-200-字提示",
+    "date": "2026-12-09",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "最有意思的是時間點：吳恩達昨天才開課教 harness engineering，微軟今天就證明最好的編排是不要編排。agent 領域的經驗折舊速度，恐怕比任何課程綱要都快。",
+    "image": "images/lrn-2026-12-09-microsoft--freehand--bash.png"
+  },
+  {
+    "title": "OpenAI 開源 mcpfs：把 MCP 伺服器掛載成 Linux 檔案系統",
+    "category": "工具",
+    "summary": [
+      "Rust 寫的開源工具（Apache-2.0），把一或多個 MCP 伺服器的 resources、skills、tools 映射成檔案系統路徑：本機用 FUSE 掛載、或透過 vhost-user virtio-fs 提供給 Linux guest。資源可以直接用 Unix 工具開啟閱讀，每個掛載的工具變成可用 shell 命令執行的腳本（支援具名選項或 JSON 輸入）。",
+      "為什麼重要：這是「一切皆檔案」哲學進入 agent 工具鏈——shell-based agent 不需要學 MCP 協定，`ls`、`cat`、`grep` 就是存取介面，也暗示 Unix 40 年累積的工具生態可以整批接上 MCP。官方明確標註是 developer demo、非生產級，掛載時就會立即處理伺服器目錄，只可掛信任的伺服器。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://github.com/openai/mcpfs"
+      }
+    ],
+    "source_url": "https://github.com/openai/mcpfs",
+    "source_label": "來源",
+    "id": "lrn-2026-12-09-openai-開源-mcpfs-把-mcp-伺服器掛載成-linux-檔案系統",
+    "date": "2026-12-09",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "最耐人尋味的是：最前沿的 AI 公司用最古老的 Unix 抽象，解決最新的 agent 工具互連問題——一旦 MCP 可掛載，shell agent 與既有腳本零成本升級，堪稱四兩撥千斤。",
+    "image": "images/lrn-2026-12-09-openai--mcpfs--mcp--linux.png"
+  },
+  {
+    "title": "ReviewBench-M：90% 的 patch 測試全綠，但一半以上過不了人類 code review 的維護性標準",
+    "category": "研究",
+    "summary": [
+      "北大與 Microsoft Research 團隊從 91 個 GitHub repo、13 種語言的真實 PR review 建出 100 個任務：在沒有後續 git 歷史的離線容器裡，agent 要照 reviewer 要求解耦模組、清理 API、消除重複。13 個模型共 1,300 次執行：90.1% 的 patch 能編譯且保持既有測試通過，但其中 51.9% 因部分遷移、薄包裝、未測路徑的隱 bug 而在維護性審查被刷掉；三評審全數同意的只有 43.3%。",
+      "為什麼重要：與昨天的 NVIDIA CUDA 研究（測試通過但記憶體不安全）互為印證——「讓測試變綠」這個 benchmark 主導的目標函數，正在系統性地選出通不了真實工程審查的程式碼。最有諷刺感的數字：有些模型測試通過率超過 95%，維護性得分卻只有 26%。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://arxiv.org/abs/2612.07307"
+      },
+      {
+        "label": "來源",
+        "url": "https://www.deeplearning.ai/courses/agent-harness-engineering"
+      }
+    ],
+    "source_url": "https://arxiv.org/abs/2612.07307",
+    "source_label": "來源",
+    "id": "lrn-2026-12-09-reviewbench-m-90-的-patch-測試全綠-但一半以上過不了人類",
+    "date": "2026-12-09",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "90% 全綠卻半數被刷，該檢討的不只是模型，更是拿 pass rate 衡量編碼能力的產業慣例。測試證明「能跑」，維護性決定「能活」——這道鴻溝正是人類工程師的價值所在。",
+    "image": ""
+  },
+  {
+    "title": "NVIDIA 研究「Correct but Unsafe」：17 分之 1 通過測試的 LLM 生成 CUDA kernel 有記憶體或執行緒安全漏洞",
+    "category": "研究",
+    "summary": [
+      "NVIDIA 團隊（NeurIPS 2026）首次大規模檢驗這個盲區：8 個前沿與開源模型、2 個公開 benchmark 加一個生產級 agentic 優化框架，2,876 個通過正確性測試的 kernel 中 5.9% 有越界讀取、未初始化記憶體或 data race；其中近半「輸出正確但違反安全」，且一半的違規只在未測試的輸入上出現——sanitizer 跑過測試集也抓不到。",
+      "為什麼重要：這是「測試通過 ≠ 可部署」的定量證明，直接適用於所有 agentic 優化迴圈與 kernel 排行榜（它們通常只看正確性就收件）。好消息也有：每輪優化都加安全檢查，能把 GPT-6 Sol 的不安全 kernel 從 17/157 壓到 2/157，最簡單的檢查只多 14% 時間成本。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://arxiv.org/abs/2612.06798"
+      }
+    ],
+    "source_url": "https://arxiv.org/abs/2612.06798",
+    "source_label": "來源",
+    "id": "lrn-2026-12-09-nvidia-研究-correct-but-unsafe-17-分之-1-通過測",
+    "date": "2026-12-09",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "最危險的不是錯的程式碼，而是「答案對卻埋著地雷」的程式碼——通過測試的綠勾反而讓人放心得太快。既然 14% 成本就能大幅收斂風險，不改評測流程，形同選擇不看。",
+    "image": ""
+  },
+  {
+    "title": "MiniCPM5-15B-A2.5B：專為手機設計的 on-device agent 模型，iPhone 上 52 tokens/s",
+    "category": "工具",
+    "summary": [
+      "OpenBMB 開源（Apache-2.0）的 MoE 模型：總參數 15B、每 token 只啟用 2.5B，定位是「on-device native agent」——規劃、工具呼叫、多步推理全部在本地完成，支援 hybrid thinking 與 512K context， iPhone 18 Pro Max 無記憶體限制時 52 tokens/s、3GB 記憶體下仍有 30 tokens/s，並附 Codex、Claude Code 等 harness 的接線說明與部署/微調 Agent Skills。",
+      "為什麼重要：agent 隱私與成本的終點是「模型跟資料都留在裝置上」，而這是目前最完整的開源嘗試：不只是能跑，而是訓練階段就為工具呼叫與 prefetch-routing 優化。官方宣稱 CMO 2026 決賽 123/126——手機裡的 agent 已經不是玩具，但記得先用自己的資料驗證 benchmark。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://github.com/OpenBMB/MiniCPM"
+      }
+    ],
+    "source_url": "https://github.com/OpenBMB/MiniCPM",
+    "source_label": "來源",
+    "id": "lrn-2026-12-09-minicpm5-15b-a2-5b-專為手機設計的-on-device-age",
+    "date": "2026-12-09",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "分水嶺不在速度，而在訓練階段就為工具呼叫而生——本地 agent 終於從「壓縮雲端模型」的權宜之計走向原生設計。隱私與成本有了終局解法雛形，動手前先用自家場景驗證。",
+    "image": "images/lrn-2026-12-09-minicpm5-15b-a2-5b--on-de.png"
+  },
+  {
     "title": "OpenAI、Microsoft、NVIDIA、Notion 發表「Interoperable Context」聯合信：要讓 context 跟著人走",
     "category": "產業",
     "summary": [
