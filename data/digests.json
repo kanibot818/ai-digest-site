@@ -1,5 +1,110 @@
 [
   {
+    "title": "Hugging Face 開源 Funes + recall-eval：讓 coding agent 擁有跨工具、可發佈的持久記憶",
+    "category": "工具",
+    "summary": [
+      "Funes 是一個單一 binary 的本地記憶工具：把 Claude Code、Codex、Hermes 等所有 agent 的歷史 session 索引進同一個本地 Lance 資料集，agent 透過 `recall` 工具取回過去的決策與理由，還能 push 成 Hugging Face Hub 資料集讓團隊/其他機器共享，不需要帳號或 API key。配套的 recall-eval 基準（676 題、6 個資料集、真實 agent 對話紀錄）顯示 BM25 關鍵字搜尋有 19–33% 的問題在前 30 筆都找不到答案，Funes 在 top 8 就有 82–92% 召回率。",
+      "為什麼重要：每個新 session 都在重付「重新理解專案」的 context 成本——Funes 的答案是「記憶是一份你自有的資料集」而非塞爆 context window。這與昨天 Salesforce 的 Agent Memory（雲端、平台級）形成有趣的對照：開源社群選擇了本地、可攜、按 Hub 慣例共享的版本。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://github.com/huggingface/funes"
+      }
+    ],
+    "source_url": "https://github.com/huggingface/funes",
+    "source_label": "來源",
+    "id": "lrn-2026-12-10-hugging-face-開源-funes-recall-eval-讓-codi",
+    "date": "2026-12-10",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "亮點不在「多一個記憶工具」，而在把記憶當成資料工程來做：可版本化、可發佈、可驗收。recall-eval 的數字尤其誠實——存得下不等於找得回，檢索品質才是 agent 記憶的主戰場。",
+    "image": "images/lrn-2026-12-10-hugging-face--funes-recal.png"
+  },
+  {
+    "title": "Exa 以 70 億美元估值募資 5 億美元 D 輪：「給 agent 用的搜尋引擎」7 個月估值翻 3 倍",
+    "category": "產業",
+    "summary": [
+      "Menlo Ventures 領投（TCV、Tiger Global 跟投），距 5 月的 C 輪（2.5 億美元、估值 22 億）僅 7 個月。Exa 自建網路索引與檢索模型，給 agent 快速、結構化、可直接推理的資料，已突破 1 億美元 ARR、百萬開發者與 7,000+ 企業客戶（Cursor、Cognition、Lovable 等），並把觸角延伸到航班、財報、交通等 API 資料源。",
+      "為什麼重要：與今年 2 月 Tavily 以 2.75 億美元被併購相比，這輪定價宣告「agent 檢索」已被視為平台級入口而非功能模組。搭配昨天 OpenRouter 報告的 agent 流量 79% 佔比——人類搜尋網頁要連結，agent 要能直接推理的資料，這個市場正在按後者的邏輯重新定價。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/"
+      }
+    ],
+    "source_url": "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/",
+    "source_label": "來源",
+    "id": "lrn-2026-12-10-exa-以-70-億美元估值募資-5-億美元-d-輪-給-agent-用的搜尋引",
+    "date": "2026-12-10",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "7 個月估值翻 3 倍，真正訊號是資本市場開始為「機器優先的網路」定價：索引的價值從流量入口轉為推理燃料。但 70 倍 ARR 的溢價，也意味著 Exa 幾乎沒有犯錯空間。",
+    "image": "images/lrn-2026-12-10-exa--70--5--d---agent-.png"
+  },
+  {
+    "title": "OpenAI × 馬自達：Astra agent 直接在 Siemens NX 裡迭代汽車零件設計",
+    "category": "產業",
+    "summary": [
+      "在碰撞安全專案中，Astra 從矩形坯料出發，自主在 CAD 修改吸能盒形狀、用 HyperMesh 網格化、跑碰撞仿真，數十輪後吸能量接近原設計兩倍且更輕。最有教育意義的轉折：氣動專案找到「局部壓力損失降 12.8%」的車頭設計，但馬自達用整車高精度仿真複核發現總阻力反而上升——尾流被擾動，後部增加的阻力吃掉了前部收益。之後改用四組共 16 個 agent 分工優化整車，估算總阻力降 9.3%；再用已有仿真資料訓練代理模型，4 小時內嘗試 1,200+ 設計。",
+      "為什麼重要：「局部指標變好不等於整體變好」這種耦合，只有把整個系統放進仿真才會現形——這正是 agent 自主設計的邊界所在。它也示範了一個新工作流模式：agent 負責搜索、便宜的代理模型篩選、昂貴的高精度仿真只驗證最後少數候選。"
+    ],
+    "links": [],
+    "source_url": "",
+    "source_label": "",
+    "id": "lrn-2026-12-10-openai-馬自達-astra-agent-直接在-siemens-nx-裡迭",
+    "date": "2026-12-10",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "最難得的是敢公開翻車過程：局部改善反拖累整車阻力，這教訓比成功數字更有價值。它也點出 agent 工程化的真諦——搜索交給 AI，邊界仍由高精度驗證劃定。",
+    "image": ""
+  },
+  {
+    "title": "Microsoft Agent Framework 爆出命名陷阱：`confine_workdir` 從來就沒有「關住」agent",
+    "category": "產業",
+    "summary": [
+      "python-1.27.0（12/8 發布）把 `LocalShellTool` 的 `confine_workdir` 改名為 `disable_workdir_reset_on_each_call`——而且 True/False 語意相反。日本開發者實測發現真相：舊參數從頭到尾只做「每次呼叫後把工作目錄切回去」，從未限制檔案存取，`../` 或絕對路徑照樣讀寫外部檔案；用字串置換升級的程式碼還會留下反轉的布林值。相對路徑 workdir 失敗時命令照跑、exit code 也不報錯，線索只有 stderr 一行。ShellPolicy 黑名單也只看指令字串，`cat ../out*` 就能繞過。",
+      "為什麼重要：給所有自己寫 harness 的人一記警鐘：沙箱安全不能靠參數命名與 deny-list 字串比對，真正的防線是執行前承認（該工具預設 always_require）與 Docker 這類實際隔離。也示範了 agent 框架的「安全預設」經常只是安全的外觀。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/kotteri_ai/status/2130430387612680603"
+      }
+    ],
+    "source_url": "https://x.com/kotteri_ai/status/2130430387612680603",
+    "source_label": "來源",
+    "id": "lrn-2026-12-10-microsoft-agent-framework-爆出命名陷阱-confine",
+    "date": "2026-12-10",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "比改名災難更該警醒的，是那個看似安全的參數從未真正關住任何東西。agent 安全唯有靠實測與隔離，而非命名與黑名單——對框架宣稱的預設防護，請先驗證、再信任。",
+    "image": "images/lrn-2026-12-10-microsoft-agent-framework.png"
+  },
+  {
+    "title": "Salesforce 推出 Agent Identity + Agent Memory：企業 agent 終於有自己的登入與共享記憶",
+    "category": "產業",
+    "summary": [
+      "World Tour NYC（12/3）發表、12/8 GA 的兩項 agent 基礎設施：Agent Identity 給每個 agent 獨立身分與 Scoped Access，終於能把「agent 的操作」和「它冒用的員工操作」分開審計與授權；Agent Memory 建在 Data 360 上，捕捉互動中的事實、偏好與學習，按權限共享給其他 agent，Context Assembly 再依身分與權限自動組裝任務所需脈絡。內部 benchmark 宣稱任務成功率 +32%、成本節省 -22%，且透過 API/SDK/MCP 支援 Claude、ChatGPT、Copilot、Gemini 等第三方 agent。",
+      "為什麼重要：agent 落地企業的最大摩擦不是模型能力，而是問責與上下文——agent 借用員工身分就無法區分責任，每個 agent 各自重建記憶就是重複成本。Salesforce 把「身分」與「記憶」做成平台級原語，等於宣告：agent 基礎設施的下一層競爭在 governance 與 shared context，不是 prompting。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://www.salesforce.com/news/stories/agent-identity-business-context/"
+      }
+    ],
+    "source_url": "https://www.salesforce.com/news/stories/agent-identity-business-context/",
+    "source_label": "來源",
+    "id": "lrn-2026-12-10-salesforce-推出-agent-identity-agent-memor",
+    "date": "2026-12-10",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "策略比數據更值得玩味：Salesforce 張開雙臂歡迎對手的 agent 來領身分、借記憶，擺明要做 agent 時代的 Active Directory——誰掌管身分與記憶，誰就握有護城河。",
+    "image": "images/lrn-2026-12-10-salesforce--agent-identit.png"
+  },
+  {
     "title": "Microsoft 開源 Freehand：一個 bash 工具 + 200 字提示詞，11 個測試場景全數擊敗 Codex、Claude Code、Gemini CLI",
     "category": "工具",
     "summary": [
