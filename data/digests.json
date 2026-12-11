@@ -1,5 +1,119 @@
 [
   {
+    "title": "Google Gemini agent 全面進駐 Workspace：模型戰爭的終局是「平台賣對手的模型」",
+    "category": "產業",
+    "summary": [
+      "12/9 起全球分階段 rollout：直接內建在 Gmail、Docs、Sheets（新 Workspace Business 客戶免附加費），支援跨工具多步驟任務與專職「minis」同事 agent。最大亮點是多模型：管理員可選 Claude Opus/Sonnet 5.5（今日起）、OpenAI 模型下週進 preview——Google 成為唯一在單一企業安全邊界內供應三大閉源模型的 hyperscaler，另有 25+ 個 MCP plugins 連接 Salesforce、M365、Databricks。",
+      "為什麼重要：模型成了可替換零件，agent 按任務自動路由模型。「誰的模型最強」不再是企業採購的問題，「誰擁有工作流入口」才是——跟昨天的 Mistral Vibe 改名同一方向，但 Google 的分發能力是另一個量級。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent"
+      }
+    ],
+    "source_url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent",
+    "source_label": "來源",
+    "id": "lrn-2026-12-11-google-gemini-agent-全面進駐-workspace-模型戰爭的",
+    "date": "2026-12-11",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "Google 敢賣對手的模型，賭的是價值正從模型層移向分發層，OpenAI、Anthropic 形同為它打工。換模型容易、換工作流難，入口鎖定才是採購時該算的帳。",
+    "image": ""
+  },
+  {
+    "title": "MiniMax 開源 MiniMax Code：用「Programmatic Tool Calling」把 token 帳單砍半",
+    "category": "工具",
+    "summary": [
+      "MIT 授權的 coding agent（`mcode`）：agent 不再每回合來回呼叫一個工具，而是寫一段沙箱化的 QuickJS JavaScript 批次執行 read/grep/fetch、本地過濾後只回傳精簡結果；加上 Tool Search（162 個 MCP 工具的描述從每請求 46k tokens 壓到約 2k）與 cache-friendly 自動壓縮。技術報告顯示與 Claude Code 同等品質下省 57% tokens，且發現同一模型在不同 harness 下 token 消耗可差近 3 倍。",
+      "為什麼重要：它把「agent 成本」的責任從模型轉移到 harness——每省一次模型請求，就少一次重複讀取歷史上下文。PTC 這條路線（複雜判斷交給模型、機械操作交給程式）正在成為 agent 迴圈設計的新預設。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://github.com/MiniMax-AI/minimax-code"
+      }
+    ],
+    "source_url": "https://github.com/MiniMax-AI/minimax-code",
+    "source_label": "來源",
+    "id": "lrn-2026-12-11-minimax-開源-minimax-code-用-programmatic-t",
+    "date": "2026-12-11",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "比省 57% token 更值得玩味的是：同一模型換個 harness，成本竟差近 3 倍——當模型日趨同質，agent 迴圈的工程設計正成為新的決勝點。",
+    "image": "images/lrn-2026-12-11-minimax--minimax-code--pr.png"
+  },
+  {
+    "title": "Escrow 論文：在 LLM serving 層攔截 prompt injection，用「乾淨狀態」驗證每個有副作用的工具呼叫",
+    "category": "研究",
+    "summary": [
+      "間接 prompt injection 的難處在於：agent 讀了不可信內容後，無法確定後續動作是誰的意志。Escrow 在 agent framework 之下做 reference monitor——給每個 token 標記來源，一旦 session 讀過不可信資料就暫扣有副作用的呼叫，fork 一份「乾淨」模型狀態重跑：乾淨狀態下是否選擇同一目標（同一收件人、同一路徑）？是就放行，否則問用戶。AgentDojo/AgentDyn 上零攻擊目標漏網，打擾用戶次數還比「每次都問」少 15–19%，SGLang/vLLM/llama.cpp 皆可跑。",
+      "為什麼重要：這是把「注入防禦」從提示詞層（不可靠）下移到推理服務層（架構性）的範式轉移——模型自己充當自己行為的對照實驗。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://arxiv.org/abs/2612.15274"
+      },
+      {
+        "label": "來源",
+        "url": "https://x.com/ohGumpGan/status/2130837591830216714"
+      }
+    ],
+    "source_url": "https://arxiv.org/abs/2612.15274",
+    "source_label": "來源",
+    "id": "lrn-2026-12-11-escrow-論文-在-llm-serving-層攔截-prompt-injec",
+    "date": "2026-12-11",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "讓模型用乾淨狀態重跑、替自己的行為做對照實驗，把注入防禦從機率問題變成架構保證——而攔截之餘對用戶的打擾不增反減，證明安全與體驗未必只能二選一。",
+    "image": ""
+  },
+  {
+    "title": "Mistral 把 Le Chat 整個轉型為 Vibe：聊天機器人時代正在結束",
+    "category": "產業",
+    "summary": [
+      "Mistral 宣布 Le Chat 更名為 Vibe，成為統一的 work + coding agent 平台：Vibe Work（跨企業工具的多步驟任務）、Vibe Code（CLI、VS Code/JetBrains 擴充、雲端沙箱 session，從 GitHub 連接一路管到 pull request）、Vibe Chat（原對話模式，即將日落）。帳號、方案、對話紀錄全數平移，11 月起歐洲免費 3 個月。",
+      "為什麼重要：這不是加功能，而是整個產品定位的改名——「聊天」被降級為模式之一，長時運行的代理任務成為主體。當連以開源、歐洲為旗幟的 Mistral 都把旗艦產品整個重塑成 agent 平台，「AI 助手」這個品類正在被「AI 員工」批量取代。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://mistral.ai/news/vibe-agent/"
+      }
+    ],
+    "source_url": "https://mistral.ai/news/vibe-agent/",
+    "source_label": "來源",
+    "id": "lrn-2026-12-11-mistral-把-le-chat-整個轉型為-vibe-聊天機器人時代正在結束",
+    "date": "2026-12-11",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "Mistral 連招牌都敢砍，賭的是產業共識：對話只是介面，能自主跑完任務的 agent 才是產品本體。連「聊天」都排入日落時程，轉型慢的對手，時間恐怕不多了。",
+    "image": "images/lrn-2026-12-11-mistral--le-chat--vibe-.png"
+  },
+  {
+    "title": "Google Cloud 推出 20+ 個 MCP partner plugins：MCP 生態進入企業軟體主力渠道",
+    "category": "工具",
+    "summary": [
+      "Google Cloud 發布首批 20+ 合作夥伴插件，把 Model Context Protocol 連接器與夥伴自建的 skills 綁定成組合包，讓企業 agent 開箱即用主流 SaaS 的工具能力，不再需要自己寫膠水層。",
+      "為什麼重要：昨天是 OpenAI 用 mcpfs 把 MCP 降級成檔案系統（技術抽象上的收編），今天是 Google Cloud 把 MCP 接上企業分銷渠道（商業上的收編）——協議本身的「中立性」正在被各大平台爭相內化。MCP 已不再需要被證明是標準，現在的問題是誰能控制它的預設入口。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/googlecloud/status/2130814754293711094"
+      }
+    ],
+    "source_url": "https://x.com/googlecloud/status/2130814754293711094",
+    "source_label": "來源",
+    "id": "lrn-2026-12-11-google-cloud-推出-20-個-mcp-partner-plugins",
+    "date": "2026-12-11",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "說白了，Google 賣的不是連接器，而是「預設」，這步棋把 MCP 之爭從技術圈搬進了採購會議室。習慣自建膠水層的團隊，也該重新盤點手上的籌碼了。",
+    "image": "images/lrn-2026-12-11-google-cloud--20--mcp-par.png"
+  },
+  {
     "title": "Hugging Face 開源 Funes + recall-eval：讓 coding agent 擁有跨工具、可發佈的持久記憶",
     "category": "工具",
     "summary": [
