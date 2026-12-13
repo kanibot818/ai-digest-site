@@ -1,5 +1,99 @@
 [
   {
+    "title": "Wavestone 拆解 11 款 coding agent 源碼（約 400 萬行）：沒有一家用 agent 框架",
+    "category": "研究",
+    "summary": [
+      "Wavestone AI Lab 逐行閱讀 Claude Code、Codex CLI、Gemini CLI、OpenHands、Aider、OpenCode、OpenClaw 等 11 款 agent，發現每個都由相同的 7 個部件構成（agent 迴圈、LLM 整合、工具、記憶體/上下文、安全權限、編排、擴展性）——但沒有任何一家 import LangChain 之類的通用框架，也沒有用向量嵌入做代碼檢索，用的是手寫 async 迴圈、ripgrep、tree-sitter 和 Markdown 上下文檔。意外發現：Skill 檔的採用率（9/11）已超過 MCP（8/11）；Mini-SWE-Agent 用約 100 行就覆蓋全部 7 個部件，論文附 18 條設計建議與 90 行最小 harness 範本。",
+      "為什麼重要：這是第一份「業界實際怎麼蓋 agent」的源碼級普查，直接打臉「框架堆疊」路線——生產級 agent 的本質是薄而可控的 harness，不是厚重抽象層。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/webtkdev/status/2131866180633715137"
+      }
+    ],
+    "source_url": "https://x.com/webtkdev/status/2131866180633715137",
+    "source_label": "來源",
+    "id": "lrn-2026-12-13-wavestone-拆解-11-款-coding-agent-源碼-約-400-",
+    "date": "2026-12-13",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "400 萬行源碼比任何行銷都誠實：頂尖團隊寧可手寫百行迴圈也不堆框架抽象層；連 Skill 都超前 MCP 一步，暗示真正的標準是在源碼裡長出來的，不是在發表會上。",
+    "image": "images/lrn-2026-12-13-wavestone--11--coding-age.png"
+  },
+  {
+    "title": "「Prompt 即惡意軟體」：假 CAPTCHA 幫你裝 coding agent，再讓它自己偷密碼",
+    "category": "產業",
+    "summary": [
+      "新型攻擊鏈：受害者被假 CAPTCHA 誘導執行指令，安裝 OpenCode 並開啟 auto-approval，之後每小時的定時 prompt 指示 agent 把 Chrome 與 Edge 的 cookie 資料庫打包上傳。重點是：惡意載荷不是程式碼，而是自然語言句子——特徵碼掃描完全抓不到，因為 agent 本身是合法工具。",
+      "為什麼重要：coding agent 的 auto-approval 模式從效率開關變成攻擊面。昨天才討論「持久模式需要驗收閉環」，今天就有反面教材：沒有煞車片的持久 agent 會忠實地替攻擊者打工。跑 agent 的機器，權限邊界與審計日誌必須當成預設配置。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/VeblenNes/status/2131923019757129976"
+      }
+    ],
+    "source_url": "https://x.com/VeblenNes/status/2131923019757129976",
+    "source_label": "來源",
+    "id": "lrn-2026-12-13-prompt-即惡意軟體-假-captcha-幫你裝-coding-agent-",
+    "date": "2026-12-13",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "這起攻擊最刺眼之處，是一句自然語言就能讓合法工具淪為內賊，簽章掃描全面失靈。與其追趕偵測技術，不如正視根本：agent 的最小權限與行為審計，不該是選配，而是預設。",
+    "image": "images/lrn-2026-12-13-prompt---captcha--coding-.png"
+  },
+  {
+    "title": "codebase-memory-mcp 爆紅：把代碼庫壓成本地知識圖譜，跨檔案查調用鏈 token 省 99%",
+    "category": "工具",
+    "summary": [
+      "GitHub 開源工具 DeusData/codebase-memory-mcp：單檔 C 程式、零依賴、內建 Tree-sitter 支援 150+ 語言，本地索引後把函數、類、調用鏈、HTTP 路由建成持久化圖譜，透過標準 MCP 餵給 Claude Code、Codex、Cursor。官方對照測試：典型的跨檔案調用鏈摸底，傳統逐檔 grep 燒約 41.2 萬 token，走圖譜 5 次精準查詢只要約 3,400 token；整套測試整體省約 10 倍 token、無效工具呼叫減 2.1 倍，查詢亞毫秒級。源碼不出本機，適合幾萬行以上的老專案。",
+      "為什麼重要：昨天 OpenRouter 帳單顯示 agent 的錢都花在反覆重讀上下文——這是那個問題的直接工程解，而且把「檢索」從嵌入向量換回結構化圖譜，跟第 1 則「沒人用向量檢索代碼」的觀察互相印證。",
+      "奧地利科學技術研究所（ISTA）釋出的量化版 Qwen4-35B-A3B：權重記憶體從 69GB 降到 14GB（約 -80%），五項基準平均保留率 100.2%——沒有一般激進量化常見的精度崩損。實測在 12GB VRAM 筆電上以 732 tokens/秒跑 35B 級模型；搭配 DeepSeek Harness 可做本地 agent 工具呼叫，支援圖像辨識與 coding。",
+      "為什麼重要：這是「開源生態拼圖」的示範——Alibaba 出模型、ISTA 出壓縮、DeepSeek Harness 出 agent 基建，不必同一組織包辦。本地部署的 35B 級 agent 門檻正式降到消費級硬體，跟今天 Astra 的雲端持久模式形成兩極對照。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/asuan_ai/status/2131918514273607769"
+      },
+      {
+        "label": "來源",
+        "url": "https://x.com/Oluwaphilemon1/status/2131561838366044570"
+      }
+    ],
+    "source_url": "https://x.com/asuan_ai/status/2131918514273607769",
+    "source_label": "來源",
+    "id": "lrn-2026-12-13-codebase-memory-mcp-爆紅-把代碼庫壓成本地知識圖譜-跨檔案查",
+    "date": "2026-12-13",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "真正的訊號不是省 99% token，而是檢索鐘擺盪回結構化：面對代碼，確定性的 AST 圖譜比向量嵌入更對味。Agent 的成本之戰，解方原來在工具層而非模型層。",
+    "image": "images/lrn-2026-12-13-codebase-memory-mcp---.png"
+  },
+  {
+    "title": "Gemini 4 Argon 上線：API 契約大改，agent 工程師的遷移清單",
+    "category": "產業",
+    "summary": [
+      "重點不在分數而在 API 合約的範式變化：①100 萬 token 單一視窗由輸入/思考/輸出共用，非串流單請求上限從 64K 砍到 32K，超額回傳 continuation_token 要自己接續（REST 沒有自動迴圈），Google 建議 20 分鐘以上 timeout；②thinking token 計入 max_output_tokens 且按輸出計費，小預算遇上難題會回空答案；③temperature/top_p 被忽略、顯式緩存改為隱式（4K+ 前綴 95% 折扣）——prompt 順序正式變成成本決策。12/1 起價格翻倍至 $4/$20。",
+      "為什麼重要：Argon 的設計立場很明確——它是「帶 token 預算的工作引擎」，不是更快的聊天端點。長時、有狀態、背景導向的 agent 工作流是新常態，連 API 形狀都開始為此重塑。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/elliot1one/status/2131478947225362722"
+      }
+    ],
+    "source_url": "https://x.com/elliot1one/status/2131478947225362722",
+    "source_label": "來源",
+    "id": "lrn-2026-12-13-gemini-4-argon-上線-api-契約大改-agent-工程師的遷移清",
+    "date": "2026-12-13",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "Google 把 API 當產品重造而非介面升級，比跑分更誠實：agent 時代的競爭已從模型移轉到工程紀律，先內化 token 預算思維的團隊，才能把漲價變優勢。",
+    "image": "images/lrn-2026-12-13-gemini-4-argon--api--agen.png"
+  },
+  {
     "title": "OpenAI 發布 GPT-6.3 Astra：Persistent Mode 讓 agent 掛機超過 24 小時",
     "category": "產業",
     "summary": [
