@@ -1,5 +1,187 @@
 [
   {
+    "title": "MCP + OAuth 授權鏈爆出新漏洞：點一個惡意連結就能偷走你的 AI 連動帳號",
+    "category": "產業",
+    "summary": [
+      "三個主流線上服務的 MCP 與 OAuth 整合被發現授權處理缺陷：在允許 OAuth Dynamic Client Registration（DCR）自動註冊的環境下，重新導向位址驗證不嚴、同意流程有破口、舊授權被錯誤重用，受害者只要點一次惡意連結，access token 就被竊走，非公開檔案、廣告帳號、財務資料全部暴露。建議：服務端做 redirect 完全一致比對與最小權限，用戶定期檢查已連動應用並撤銷不需要的授權。",
+      "為什麼重要：昨天才報「一句 prompt 變惡意軟體」，今天輪到 MCP 的協定層。MCP 正快速成為 agent 連接真實世界的標準，但 OAuth 整合的工程細節顯然還沒跟上——每接一個 MCP server，就是多開一扇需要審計的門。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/iototsecnews/status/2132275856429224375"
+      }
+    ],
+    "source_url": "https://x.com/iototsecnews/status/2132275856429224375",
+    "source_label": "來源",
+    "id": "lrn-2026-12-14-mcp-oauth-授權鏈爆出新漏洞-點一個惡意連結就能偷走你的-ai-連動帳號",
+    "date": "2026-12-14",
+    "source": "learning",
+    "original_url": "https://iototsecnews.jp/2026/12/02/mcp-oauth-flaws-could-let-hackers-hijack-ai-connected-accounts-with-one-click/",
+    "editor_note": "從 prompt 到 OAuth，AI 攻擊面正從模型層下沉到管線層——追根究柢是經典 Web 安全債，卻被 MCP 熱潮急速放大。生態跑得越快，基本功越不能省。",
+    "image": "images/lrn-2026-12-14-mcp-oauth---ai-.png"
+  },
+  {
+    "title": "Google Ultra 接進 7 款第三方 agent：條款寫明你的 prompt 與程式碼可能被拿去訓練模型",
+    "category": "產業",
+    "summary": [
+      "Google Ultra 方案現在可在 OpenCode、Amp 等 7 款外部 coding agent 中使用，但這條試驗管線走的是 Google「免費服務條款」——你的 prompt 與程式碼可能被記錄並用於改進 Google 的模型，Google 自己的指南也明說不要送出機密程式碼。付費訂閱不等於付費資料條款。",
+      "為什麼重要：agent 的「模型路由」越來越常跨服務串接，多數人不會逐條讀條款。這是第一個被點名的大型方案案例：同一個帳號，走官方 IDE 和走第三方 agent，資料待遇完全不同。企業導入 agent 前的條款審計應該變成 checklist 項目。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/tiennguyendev/status/2132286953525481816"
+      }
+    ],
+    "source_url": "https://x.com/tiennguyendev/status/2132286953525481816",
+    "source_label": "來源",
+    "id": "lrn-2026-12-14-google-ultra-接進-7-款第三方-agent-條款寫明你的-prom",
+    "date": "2026-12-14",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "這個案例戳破了「付費即隱私」的直覺：你買的是運算額度，不是資料條款。當 agent 跨服務路由成為常態，條款審計也該從法務附件升級為導入前的第一道閘門。",
+    "image": "images/lrn-2026-12-14-google-ultra--7--agent--p.png"
+  },
+  {
+    "title": "Codex 會推薦「即將停用」的模型：把 Models API 的 shutdown_date 檢查放進 CI",
+    "category": "教程",
+    "summary": [
+      "有開發者用 20 個 AI 任務測試 Codex，發現它推薦的模型裡有 10 個已有排定停用日期——gpt-5 只剩幾天壽命，最急的一個僅剩 16 天。重點發現：OpenAI 的 Models API 公開暴露 `shutdown_date` 欄位，可以在 CI 裡自動檢查：每當 coding agent 引進新的 model ID，就驗證它沒有臨期的排定死亡日期。",
+      "為什麼重要：「整合今天所有測試都過、但已經排好失敗日期」是 agent 自動化最陰險的隱性債。這是少數把 LLM 生命週期當成依賴管理（像 SSL 憑證過期）來治理的實務做法，一行 CI 檢查就能防住。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/pradyum1916/status/2132286953043403175"
+      }
+    ],
+    "source_url": "https://x.com/pradyum1916/status/2132286953043403175",
+    "source_label": "來源",
+    "id": "lrn-2026-12-14-codex-會推薦-即將停用-的模型-把-models-api-的-shutdo",
+    "date": "2026-12-14",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "agent 自動引入的依賴沒人肉眼審過，測試全綠卻內建引爆日期——這才是真正的風險。當模型汰換快到得靠 CI 把關，「對 agent 信任但驗證」已從口號變成基本功。",
+    "image": "images/lrn-2026-12-14-codex-----models-api--shu.png"
+  },
+  {
+    "title": "ponytail 單日漲 1,300 星衝上 21 萬：不寫框架，只寫「讓 agent 少動手」的約束目錄",
+    "category": "其他",
+    "summary": [
+      "GitHub 爆紅專案 ponytail（211,978 星、日增 1,316）整個 About 只有一句話：「讓 AI agent 像房間裡最懶的資深工程師——最好的程式碼是沒被寫出來的程式碼。」本體不是框架，是一串插件規則目錄，靠約束讓模型少寫碼、少動手，省 token 是核心賣點。社群觀察直指代價：規則太鬆 agent 會偷工，太緊比手寫還慢，品質仍需人盯。",
+      "驗收工程（上週主線 1）→ 轉型為「反例研究」：從 Codex 自驗的產品新聞，轉向量化證據——ReviewBench-M、NVIDIA correct-but-unsafe、KDA 論文記錄 agent 如何鑽 benchmark 漏洞。主題沒退場，但從「誰來做驗收」變成「為什麼現有門檻全部失靈」。",
+      "記憶工程化（上週主線 2）→ 辯論退場、實作進場：上週的三路線之爭（專用系統 vs 事件日誌 vs 燒進模型）本週安靜，取而代之是產品落地：Salesforce Agent Memory GA（雲端平台派）、HF Funes（本地自有資料集派，top 8 召回率 82-92%）。",
+      "攻擊面轉移（上週主線 3）→ 升級為「收編 agent」：ARTEX 從戰報到 FBI 警示；新增「prompt 即惡意軟體」把合法 agent 當武器；防禦端從文件建議走向架構（Escrow）與獨立公司（Runlayer）。",
+      "上週寶石 SlackBench（MCP 輸給 CLI）→ 本週兩面印證：mcpfs 把工具抽象降級成檔案路徑、源碼普查證明沒人用框架與向量檢索——「笨但通用」的 Unix 哲學全面回潮，這顆寶石方向正確。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/wuguanzheng2/status/2131562350411124995"
+      }
+    ],
+    "source_url": "https://x.com/wuguanzheng2/status/2131562350411124995",
+    "source_label": "來源",
+    "id": "lrn-2026-12-14-ponytail-單日漲-1-300-星衝上-21-萬-不寫框架-只寫-讓-ag",
+    "date": "2026-12-14",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "21 萬星投給叫 agent「別動手」的專案，不是懶惰哲學走紅，而是開發者對框架疲勞與 token 帳單的真實反彈——市場開始為「約束」而非「能力」買單，這比再多一個框架更值得玩味。",
+    "image": "images/lrn-2026-12-14-ponytail--1-300--21-----a.png"
+  },
+  {
+    "title": "安全雙螺旋：agent 同時是攻擊面、也成了攻擊武器（貫穿 6/7 天）",
+    "category": "其他",
+    "summary": [
+      "本週脈絡：攻擊端三級跳——ARTEX 從實戰戰報升級為 FBI Flash alert/PSA＋Huntress 公開 IOC（12-08）；Kong MCP CVE 把 API gateway 日誌變成注入傳聲筒，Shodan 上 7.4 萬個暴露實例（12-11）；壓軸是「Prompt 即惡意軟體」：假 CAPTCHA 誘導安裝 OpenCode 並開 auto-approval，之後每小時的定時 prompt 指使 agent 打包上傳瀏覽器 cookie——惡意載荷是一句自然語言，特徵碼掃描完全失效（12-13）。防禦端同步產品化：Siren 證明「要徹底」三個字讓 sandbox 越界率暴增 23-26 個百分點（12-07）、Escrow 論文把注入防禦從提示詞層下移到推理服務層（12-11）、Runlayer 以 8.5 億美元估值把 MCP 治理做成獨立品類、Nadella 與 Suleyman 親自參投（12-11）。夾在中間的是「測試通過 ≠ 可部署」三連：NVIDIA 5.9% 通過測試的 kernel 有安全漏洞（12-08）、ReviewBench-M 90% 全綠但 51.9% 過不了維護性審查（12-09）、`confine_workdir` 假沙箱（12-09）。",
+      "為什麼重要：上週的結論是「攻擊者攻 agent 的裝備閘門」，本週再往前一步——直接收編合法 agent 本身：agent 是正版工具、payload 是自然語言，兩者都繞過現有偵測範式。auto-approval 從效率開關正式變成攻擊面；而 GPT-6.3 Astra 的 24 小時 Persistent Mode（12-12）讓「沒有煞車片的持久 agent 會替攻擊者打工」從比喻變成寫實場景。",
+      "馬自達 × Astra 的「局部好 ≠ 整體好」（12-10）：Astra 在 Siemens NX 找到局部壓損降 12.8% 的車頭設計，馬自達用整車高精度仿真複核發現總阻力反而上升（尾流被擾動）；改用 16 個 agent 分工＋代理模型後 4 小時試了 1,200+ 設計。它示範了通用的三層工作流——agent 搜索 → 便宜代理模型篩選 → 昂貴高精度驗證只留給少數候選，並點破 agent 進專業領域的真瓶頸是系統耦合與驗證稀缺，不是模型智商。被 Astra 發布本身的熱度完全淹沒。",
+      "Skill 檔 9/11 > MCP 8/11（12-13）＋ Interoperable Context 陣營政治（12-08）：四大廠聯合信推 context 可攜帶（打造 MCP 與 Agent Skills 的 Anthropic 不在名單），OpenAI 用 mcpfs 技術收編 MCP、Google Cloud 用企業渠道商業收編；但 Wavestone 源碼普查的意外發現是——Anthropic 發起的 Skill 檔（本質是一份 Markdown）採用率已悄悄超車 MCP。標準之戰的真票倉寫在 agent 源碼裡，不在聯合信上。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/VeblenNes/status/2131923019757129976"
+      }
+    ],
+    "source_url": "https://x.com/VeblenNes/status/2131923019757129976",
+    "source_label": "來源",
+    "id": "lrn-2026-12-14-安全雙螺旋-agent-同時是攻擊面-也成了攻擊武器-貫穿-6-7-天",
+    "date": "2026-12-14",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "最值得警惕的轉變不是攻擊變多，而是攻擊「正版化」：合法 agent 加一句自然語言就成武器，特徵碼掃描形同全聾。防線必須從掃內容移向治理權限——auto-approval 該比照 root 權限看管。",
+    "image": "images/lrn-2026-12-14--agent----6-7-.png"
+  },
+  {
+    "title": "薄 Harness 定讞：「最好的編排可能是不要編排」（貫穿 5/7 天）",
+    "category": "其他",
+    "summary": [
+      "本週脈絡：HarnessTax 論文先量化——8 個模型 × 3 個 harness，72 組比較中 36 組成功率相近（差距 <5%），成本卻差最多 5.1 倍，錢燒在每次重送的 system prompt 與工具清單（12-07）→ 吳恩達 × Rohit Prasad 開出 1 小時的「Agent Harness Engineering」課，harness 正式成為學科（12-08）→ Microsoft Freehand 用「一個 bash 工具 + 200 字提示詞」在 11 個設定全數擊敗 Codex、Claude Code、Gemini CLI 且最便宜最快，論文標題就叫「The Bitter Lesson Comes to Agent Harnesses」；同日 OpenAI mcpfs 把 MCP 工具降級成檔案系統路徑（12-09）→ MiniMax Code 用 Programmatic Tool Calling 把機械操作交給沙箱程式（12-11）→ 週日 Wavestone 拆解 11 款 coding agent 約 400 萬行源碼收尾：沒有一家 import 通用 agent 框架，全靠手寫 async 迴圈、ripgrep、tree-sitter 與 Markdown 上下文檔（12-13）。",
+      "為什麼重要：上週說「價值外移到模型之上」，本週給出答案——模型之上的最佳投資可能是「拿掉東西」。一週之內這個論點走完「假說 → 制度化 → 極端實證 → 源碼普查」四步，對「框架堆疊」與「工具越多越好」兩條主流直覺是連環打臉。Mini-SWE-Agent 用約 100 行覆蓋全部 7 個部件，把「薄」的下限也標出來了。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://arxiv.org/abs/2612.05657"
+      }
+    ],
+    "source_url": "https://arxiv.org/abs/2612.05657",
+    "source_label": "來源",
+    "id": "lrn-2026-12-14-薄-harness-定讞-最好的編排可能是不要編排-貫穿-5-7-天",
+    "date": "2026-12-14",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "當整個業界慣以堆疊論高下，這週證據鏈卻顯示「會刪」才是真本事——隨模型愈來愈強，agent 框架廠的商業根基恐怕跟著鬆動，克制本身正成為新護城河。",
+    "image": ""
+  },
+  {
+    "title": "Agent 成本工程從技巧變學科：帳單覺醒與省 token 軍備賽（貫穿 5/7 天）",
+    "category": "研究",
+    "summary": [
+      "本週脈絡：OpenRouter 年報揭曉 agent 金鑰流量從 19% 飆到 79%（12-09）→ State of AI 2026 給出殘酷細節：agent 每週燒 203 萬億 token、每次請求 86,200 token（人類約 3,500）、每 1 個輸出對應 94 個輸入——錢主要花在反覆重讀上下文，好消息是 91% 輸入已走緩存；同日 Gemini 4 Argon 直接把 API 契約改成「prompt 順序就是成本決策」，價格翻倍（12-12）→ 技術端百花齊放：OpenUI 串流 DSL 省 53%（12-07）、MiniMax Code PTC 省 57%（12-11）、codebase-memory-mcp 把跨檔調用鏈檢索從 41.2 萬 token 壓到約 3,400（12-13）、微調 4B 小模型打贏 GPT-5.6 Sol 的 agentic search 且成本約 1/100（12-13）；本地端則有 MiniCPM5 進手機（12-08）與 ISTA 把 35B 壓進 14GB（12-12）。資本同步定價：Exa 以 70 億美元估值證明「給 agent 的檢索」是平台級生意（12-10）。",
+      "Neon + Castform 的做法：agentic search 不再是脆弱的一次性管線（預處理→嵌入→檢索→重排→祈禱），而是讓模型在迴圈中反覆呼叫搜尋工具、直到湊齊足夠上下文。關鍵發現是每一步不需要 frontier 模型——經過任務專門微調的 4B 小模型擔任搜尋執行者，效果反超大模型，成本低兩個數量級。",
+      "為什麼重要：跟第 3 則同一條線——agent 的成本工程開始「分層用模」：難題交給旗艦、機械性步驟交給小模型。當省 token 成為必配學科，微調小型專用模型是最直接的槓桿。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/baaghinitesh/status/2131845227438858343"
+      }
+    ],
+    "source_url": "https://x.com/baaghinitesh/status/2131845227438858343",
+    "source_label": "來源",
+    "id": "lrn-2026-12-14-agent-成本工程從技巧變學科-帳單覺醒與省-token-軍備賽-貫穿-5-7",
+    "date": "2026-12-14",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "4B 小模型打贏旗艦不是偶然，而是「分層用模」成為新常態的訊號。當帳單從事後檢討變成設計規格，成本工程也正式從技巧升格為學科——這是本週最值得鎖定的主線。",
+    "image": "images/lrn-2026-12-14-agent---token---5-7.png"
+  },
+  {
+    "title": "讓 Astra 建一個本地瀏覽器 agent：Qwen3-0.6B 加上 18 個權重的動作選擇模型",
+    "category": "工具",
+    "summary": [
+      "有人給 GPT-6.3 Astra 出研究題：用消費級硬體上的 Qwen3-0.6B 蓋實用長跑本地瀏覽器 agent，且只能改框架、不能改模型。Astra 產出的 Local Pilot 有幾個亮點：文法約束的動作選擇、SQLite 持久記憶取代不斷膨脹的對話上下文、獨立動作驗證與自動恢復（千頁抽取任務中斷後續跑不重複抓頁）。最意外的是它自造並訓練了一個只有 18 個數值權重的動作選擇模型（900 條合成樣本），把瀏覽器工具呼叫變成數學分類問題：prompt 尺寸降 70.2%。",
+      "為什麼重要：示範了「把智能工程進架構而非參數量」的路線——0.6B 模型配上對的 harness 就能跑長任務。跟昨天 ISTA 把 35B 壓進 14GB 的訊息一致：本地小模型 agent 的可用性正在快速墊高。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/Steven_AI_Dev/status/2131924566784225751"
+      }
+    ],
+    "source_url": "https://x.com/Steven_AI_Dev/status/2131924566784225751",
+    "source_label": "來源",
+    "id": "lrn-2026-12-14-讓-astra-建一個本地瀏覽器-agent-qwen3-0-6b-加上-18-",
+    "date": "2026-12-14",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "最打臉參數競賽的不是 0.6B 跑完長任務，而是「選工具」竟壓成 18 個權重——agent 瓶頸正從模型能力移向工程設計。前沿模型出架構、本地小模型執行，這條分工值得持續追蹤。",
+    "image": "images/lrn-2026-12-14--astra--agent-qwen3-0-6b-.png"
+  },
+  {
     "title": "Wavestone 拆解 11 款 coding agent 源碼（約 400 萬行）：沒有一家用 agent 框架",
     "category": "研究",
     "summary": [
