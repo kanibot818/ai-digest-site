@@ -1,5 +1,120 @@
 [
   {
+    "title": "OpenAI 推出 Skydive：桌面任務從 11 分鐘壓到 2 分鐘，但最快的模式額度最少",
+    "category": "產業",
+    "summary": [
+      "OpenAI 的 Skydive computer use 在 OSWorld 2.1 上用同一個模型、相近準確率，把每個桌面任務從 11 分鐘壓到 2 分鐘（最快模式每分鐘可點擊 300 次，約為舊 Terra 模型的 26 倍）。但有人翻出官方用量表：Pro 100 全額度給 Skydive 每週約 5 小時，Pro 500 開最快檔反而只剩 2.7 小時——速度最快 = 可用時數最少。目前 Mac only、僅部分方案。",
+      "為什麼重要：「速度賣的是 demo，額度決定它能不能變成習慣」。快的 agent 需要你坐在旁邊，慢的 agent 才能排程自己跑——這兩種是不同的工具，定價結構會決定 computer use 走向哪一種。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/FrankyAi27/status/2132649460651946181"
+      }
+    ],
+    "source_url": "https://x.com/FrankyAi27/status/2132649460651946181",
+    "source_label": "來源",
+    "id": "lrn-2026-12-15-openai-推出-skydive-桌面任務從-11-分鐘壓到-2-分鐘-但最快",
+    "date": "2026-12-15",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "額度倒掛比 2 分鐘更值得看：最快模式可用時數最少，等於把速度當奢侈品賣，變相承認飆速的成本還攤不平。這種定價正把 computer use 推向「人盯著的陪跑工具」，而非可排程的自動化。",
+    "image": "images/lrn-2026-12-15-openai--skydive--11--2--.png"
+  },
+  {
+    "title": "Gemini agent 開始替用戶打電話：問庫存、問價格、訂預約，一通搞定",
+    "category": "產業",
+    "summary": [
+      "Google 推出 Gemini agent，能在同一個對話裡串 Gmail、日曆和 Drive，並代表用戶致電商家問庫存、問價格、訂預約。已在美、加、澳、韓上線，覆蓋 Android/iOS/網頁/桌面。廠商公布的通話接通率與任務完成率仍待實際驗證。",
+      "為什麼重要：agent 從「幫你操作電腦」進化到「用你的身分對外溝通」，攻擊面從螢幕擴展到電話線。更現實的問題在另一端：第一次接到 AI 來電的小商家，準備好了嗎？"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/even3465/status/2132649457653096865"
+      }
+    ],
+    "source_url": "https://x.com/even3465/status/2132649457653096865",
+    "source_label": "來源",
+    "id": "lrn-2026-12-15-gemini-agent-開始替用戶打電話-問庫存-問價格-訂預約-一通搞定",
+    "date": "2026-12-15",
+    "source": "learning",
+    "original_url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct",
+    "editor_note": "電話是最後一個預設「對面是人」的介面，這份默契正在瓦解。比起任務完成率，更值得追蹤的是：AI 來電該不該自報身分？新增的溝通成本又由接電話的那端吸收嗎？",
+    "image": "images/lrn-2026-12-15-gemini-agent-----.png"
+  },
+  {
+    "title": "Runlayer 一週募資 9,000 萬美元：不做模型，只回答「這個 agent 被允許碰什麼」",
+    "category": "工具",
+    "summary": [
+      "Nadella 個人參投的 Runlayer（三位創辦人皆出自 Zapier）一週內募得 9,000 萬美元。它坐在 AI agent 與企業應用之間（走 MCP）：給每個 agent 獨立身分與權限、記錄每個動作、擋 prompt injection 與資料外洩，還能揪出員工瞞著 IT 自己開的 agent。",
+      "為什麼重要：延續這幾天的治理主線——資金開始流向「agent 權限中間層」而非模型本身。MCP 越普及，「這個 agent 被允許碰什麼」就是每個自建 agent 團隊遲早要回答的問題，現在有人把它做成產品了。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/CodaOffMap/status/2132649581724709251"
+      }
+    ],
+    "source_url": "https://x.com/CodaOffMap/status/2132649581724709251",
+    "source_label": "來源",
+    "id": "lrn-2026-12-15-runlayer-一週募資-9-000-萬美元-不做模型-只回答-這個-agen",
+    "date": "2026-12-15",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "資金湧向權限層而非模型層，是市場最誠實的投票：agent 的競賽已從「能不能」變成「該不該」。當治理有現成產品可買，企業便再無藉口放任影子 agent 橫行。",
+    "image": "images/lrn-2026-12-15-runlayer--9-000-----agen.png"
+  },
+  {
+    "title": "Mem0 共享記憶池實測跨用戶洩漏：270 次探測中 252 次把受害者資料寫進攻擊者記錄",
+    "category": "工具",
+    "summary": [
+      "安全研究對 Mem0 這類多用戶共享 agent 記憶池做實測：即使讀取端有權限隔離，只要寫入路徑允許跨用戶複製，一次錯誤猜測就能把受害者的真實值洩進攻擊者自己的記錄——270 次探測中成功 252 次。結論：不約束 extractor 的作用域，ACL 就是裝飾。",
+      "為什麼重要：agent memory 正快速變成標配（昨天才報 SQL+搜尋式記憶的定價革命），但「記憶」是共享狀態，威脅模型完全不同於檔案系統。讀權限隔離 ≠ 寫路徑隔離，這是多租戶 agent 服務必補的洞。",
+      "為什麼重要：跟昨天 Wavestone 的源碼普查完全同頻——生產級 agent 的價值不在厚框架而在「對的約束」。21 萬星證明市場開始為「克制」付費：管住 agent 的手，比給它更多能力更有價值。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/VeblenNes/status/2132647794355622014"
+      },
+      {
+        "label": "來源",
+        "url": "https://x.com/zhangwj3115/status/2132287042755142123"
+      }
+    ],
+    "source_url": "https://x.com/VeblenNes/status/2132647794355622014",
+    "source_label": "來源",
+    "id": "lrn-2026-12-15-mem0-共享記憶池實測跨用戶洩漏-270-次探測中-252-次把受害者資料寫進",
+    "date": "2026-12-15",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "這份實測點破了一個錯位：記憶讓 agent 有了共享狀態，威脅模型卻還停留在檔案系統時代。讀取隔離守不住寫入路徑，多租戶記憶服務的資安，必須跟著資料流重新設計。",
+    "image": "images/lrn-2026-12-15-mem0--270--252-.png"
+  },
+  {
+    "title": "Agentic-Grep：不建索引、不加向量庫，把 grep 結果重排後成本降到純 grep 的四成",
+    "category": "研究",
+    "summary": [
+      "新研究 Agentic-Grep 主張編碼 agent 不必急著上向量 RAG：直接在當前工作樹跑 grep（結果永遠反映最新程式碼、免維護索引），關鍵補上「排序」這一環——用 agent 當前軌跡上下文為候選排優先級，並把「後續是否真的被查看、編輯、通過測試」當訓練反饋訓練重排器，同時對已展示過的代碼去重。LocBench 上成本估為純 grep 的 40.3%、模型呼叫少 42.2%；SWE-bench Verified 解題數最多且 token 還少 10%。",
+      "為什麼重要：把昨天「圖譜 vs 向量」的辯論又往前推一層：最強的檢索可能根本不是換表示法，而是把排序目標從「文字相關」改成「對 agent 這一步有用」。用任務結果訓練檢索器，是 agent 檢索的新方向。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/xiaoanlab/status/2132274370508705970"
+      }
+    ],
+    "source_url": "https://x.com/xiaoanlab/status/2132274370508705970",
+    "source_label": "來源",
+    "id": "lrn-2026-12-15-agentic-grep-不建索引-不加向量庫-把-grep-結果重排後成本降到",
+    "date": "2026-12-15",
+    "source": "learning",
+    "original_url": "https://arxiv.org/abs/2612.13150",
+    "editor_note": "最大啟示：檢索的槓桿在排序目標而非表示法——用任務結果訓練重排器，最樸素的 grep 就能打贏精心維護的向量庫，這比省下多少 token 更值得記住。",
+    "image": "images/lrn-2026-12-15-agentic-grep----grep-.png"
+  },
+  {
     "title": "MCP + OAuth 授權鏈爆出新漏洞：點一個惡意連結就能偷走你的 AI 連動帳號",
     "category": "產業",
     "summary": [
