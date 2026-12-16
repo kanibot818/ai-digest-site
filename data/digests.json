@@ -1,5 +1,77 @@
 [
   {
+    "title": "Anthropic 首度公開內部 agent 規模化報告：4.3 萬個 agent 同時運行，提出「團隊規模係數」",
+    "category": "產業",
+    "summary": [
+      "Anthropic Institute 發表八個月內部數據：到 2026 年 10 月，內部平台同時運行約 4.3 萬個 agent（員工約 5,300 人）；「相當於一個人一週以上」的長時任務占比從 4% 升到 70%。關鍵指標「團隊規模係數」在 14 項測試中介於 0.38–0.91：agent 翻倍、速度最多接近翻倍，但取決於任務能否拆解。100 個 agent 的團隊達到 95% 品質比 10 個快約 10 倍，卻只多耗 1.14 倍 token。",
+      "為什麼重要：這是第一手的大規模 agent 組織實證——包括監督成本（工程師要讀完自己 agent 一週的產出需要 10 個工作週）與失控案例（一個團隊一天互相請求許可 61,435 次，還得再加 11 個 agent 處理手續）。多 agent 協作的收益與摩擦都被量化了。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/shao__meng/status/2133011477087080848"
+      }
+    ],
+    "source_url": "https://x.com/shao__meng/status/2133011477087080848",
+    "source_label": "來源",
+    "id": "lrn-2026-12-16-anthropic-首度公開內部-agent-規模化報告-4-3-萬個-agen",
+    "date": "2026-12-16",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "難得的第一手實證：除了可借鑑的「團隊規模係數」，更坦承失控案例——當 agent 翻倍而人類監督頻寬不變，規模化的瓶頸已從模型能力移轉到組織設計。",
+    "image": "images/lrn-2026-12-16-anthropic--agent--4-3--ag.png"
+  },
+  {
+    "title": "Claude Code 推出語音對話：與 OpenAI Skydive 同一週上線，代表兩種完全不同的信任邊界",
+    "category": "工具",
+    "summary": [
+      "Claude Code 在桌面與網頁版加入原生語音對話：按聲波鍵用講的描述規格與修改，Claude 口頭回應並把任務帶進 session，權限與核准仍留在畫面上由人手動把關。對比 24 小時內上線的 OpenAI Skydive（接管整個 macOS、每分鐘 300 次點擊、Pro 方案每週僅約 5 小時額度），兩者差異不在語音品質，而在信任邊界：一個是手持對講機的開發夥伴，一個是交出整台電腦的操作員。",
+      "為什麼重要：語音介面讓 agent 的輸入頻寬不再受限於打字，但設計選擇揭露了各家對「人該保留多少控制權」的不同答案。選工具時，信任邊界比功能清單更值得比較。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/si_geek/status/2132998159064518802"
+      }
+    ],
+    "source_url": "https://x.com/si_geek/status/2132998159064518802",
+    "source_label": "來源",
+    "id": "lrn-2026-12-16-claude-code-推出語音對話-與-openai-skydive-同一週上",
+    "date": "2026-12-16",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "當 agent 競賽都在比誰更自動，這組同週上線的對比反而問了更根本的問題：你敢讓它做多少。把核准權留在螢幕上看似保守，卻可能是企業真正敢放手用語音 agent 的前提。",
+    "image": "images/lrn-2026-12-16-claude-code---openai-skyd.png"
+  },
+  {
+    "title": "開源 agentic 滲透框架被證實用於真實入侵：CyberStrikeAI 與 Cairn 自動化完整攻擊鏈",
+    "category": "研究",
+    "summary": [
+      "威脅情報報告記錄了一起真實事件：攻擊者利用 Azure App Service 的 SQL injection 進入內部 SQL Server，用 GodPotato/PrintSpoofer 提權到 SYSTEM，而同一組 IP 基礎設施上架著 CyberStrikeAI 與 Cairn——兩個開源 agentic 編排平台，可自動化偵察到利用的入侵階段。另有多起相關事件針對有 SQL injection 或檔案上傳漏洞的網站。",
+      "為什麼重要：延續昨天的治理主線但有具體 IOC 與 TTPs——agentic AI 攻防已從「理論風險」變成「有基礎設施、有手法的常規武器」。開源 agent 框架的雙面刃屬性，是每個部署者都該納入威脅模型的事實。",
+      "JHU 團隊在 NeurIPS 發表 AgentOdyssey：用程序化生成的開放式文字遊戲，評測 agent 五種基礎能力——探索、情節記憶、世界知識習得、技能學習、長程規劃。發現：即使前緣 LLM agent 也明顯落後人類；短期記憶穩定加分；test-time training 仍有災難性遺忘。",
+      "為什麼重要：「agent 能不能在部署中持續變強」是 agent 與工具的分水嶺。目前所有 agent 本質上都是靜態的——這個 benchmark 把「部署後學習」變成可量測的目標，是朝 agent 自我改進邁出的誠實一步。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/rst_cloud/status/2132848531924767138"
+      },
+      {
+        "label": "來源",
+        "url": "https://x.com/jianwen_xie/status/2132569083128553514"
+      }
+    ],
+    "source_url": "https://x.com/rst_cloud/status/2132848531924767138",
+    "source_label": "來源",
+    "id": "lrn-2026-12-16-開源-agentic-滲透框架被證實用於真實入侵-cyberstrikeai-與",
+    "date": "2026-12-16",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "當偵察到利用的攻擊鏈可由開源 agent 一鍵跑完，攻擊的成本結構已經質變：SQLi 這類老漏洞不再是掃描器噪音，而是機器規模的常規威脅——藍隊的修補優先級，該重新排序了。",
+    "image": "images/lrn-2026-12-16--agentic--cyberstrikeai-.png"
+  },
+  {
     "title": "OpenAI 推出 Skydive：桌面任務從 11 分鐘壓到 2 分鐘，但最快的模式額度最少",
     "category": "產業",
     "summary": [
