@@ -1,5 +1,121 @@
 [
   {
+    "title": "Moonshot 開源權重模型 Kimi K3.1 Pro 進駐 GitHub Copilot，首次包含 Xcode",
+    "category": "工具",
+    "summary": [
+      "GitHub 於 12/15 把 Moonshot AI 的 Kimi K3.1 Pro 加入 Copilot 全線產品——VS Code、Copilot CLI、雲端 agent、JetBrains，以及首度支援的 Xcode。GitHub 託管在 Fireworks AI 上、按 Moonshot 官方 token 牌價計費，Business/Enterprise 預設關閉。",
+      "為什麼重要：Swift/iOS 開發過去總是最後才拿到新模型，現在開源權重模型與閉源旗艦出現在同一個模型選單裡——「每任務單價」開始取代「品牌」成為選型依據，這是 coding agent 成本結構的實質變化。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/atimisMoon/status/2133374117264994595"
+      }
+    ],
+    "source_url": "https://x.com/atimisMoon/status/2133374117264994595",
+    "source_label": "來源",
+    "id": "lrn-2026-12-17-moonshot-開源權重模型-kimi-k3-1-pro-進駐-github-",
+    "date": "2026-12-17",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "Xcode 首發值得喝采，但真正的訊號是：模型選單成了價目表，GitHub 也從工具商轉型為模型通路——各家模型在它鋪好的軌道上廝殺，平台坐收漁利。",
+    "image": "images/lrn-2026-12-17-moonshot--kimi-k3-1-pro--.png"
+  },
+  {
+    "title": "xMemory 論文引爆「RAG 已死」論戰，但社群的結論更冷靜：兩者解的是不同的題",
+    "category": "研究",
+    "summary": [
+      "新論文 xMemory（arXiv 2602.02007）針對 agent 記憶場景：處理單一超長對話流中大量近重複內容，宣稱讓 RAG 「像玩具」。但多位實作者快速修正了標題黨——企業文件檢索要引用來源頁，是另一種工作；被歸納且經人類確認的知識仍可回灌 RAG 優化召回。",
+      "為什麼重要：這場爭論的價值不在誰殺誰，而是逼大家把「記憶」與「檢索」拆開設計：agent 記憶更像一份索引層，RAG 是證據層。混為一談的架構才會被新方法衝垮。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/michael____alan/status/2133331711522132148"
+      }
+    ],
+    "source_url": "https://x.com/michael____alan/status/2133331711522132148",
+    "source_label": "來源",
+    "id": "lrn-2026-12-17-xmemory-論文引爆-rag-已死-論戰-但社群的結論更冷靜-兩者解的是不同",
+    "date": "2026-12-17",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "AI 圈每隔幾季就上演一次「某技術已死」，這回社群快速退燒反而更值得看——當工程師用分層思維取代「誰淘汰誰」的焦慮，正是這個領域走向成熟的標誌。",
+    "image": "images/lrn-2026-12-17-xmemory--rag----.png"
+  },
+  {
+    "title": "Gemini Mac 電腦操作降級到免費帳號：computer use 的價格戰開打",
+    "category": "產業",
+    "summary": [
+      "Google 把 Gemini 的 Mac 電腦使用功能開放給免費帳號，移除了桌面任務自動化的價格門檻。同一週，Anthropic（語音＋畫面核准）與 OpenAI（接管整台機器的 Skydive）各自的信任邊界設計也已就位。",
+      "為什麼重要：繼承昨天「信任邊界」主軸的新進展——當三家 computer use 都上線後，競爭軸從「能不能做到」轉向「誰付得起、誰敢放手」。免費化意味著桌面自動化的採用曲線即將由一般消費者而非企業拉動。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/sorimmelspacher/status/2133361490883125510"
+      }
+    ],
+    "source_url": "https://x.com/sorimmelspacher/status/2133361490883125510",
+    "source_label": "來源",
+    "id": "lrn-2026-12-17-gemini-mac-電腦操作降級到免費帳號-computer-use-的價格戰",
+    "date": "2026-12-17",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "免費從來不是讓利，而是買「習慣」。當三家的 computer use 能力趨同，Google 賭的是：誰先讓一般用戶敢把桌面交給 AI，誰就握住下一個運算入口。",
+    "image": "images/lrn-2026-12-17-gemini-mac--computer-use-.png"
+  },
+  {
+    "title": "MCP 防火牆成新議題：能幫你查客戶資料的 AI，為什麼也能刪掉它？",
+    "category": "產業",
+    "summary": [
+      "日本媒體報導「MCP firewall」概念浮上檯面：MCP 是 AI 連接外部工具與資料的共通協定，但同一條連線往往同時持有讀與寫的權限——「請幫我查客戶資料」的 AI，技術上也能執行刪除。另外 Ingram 的數據顯示，直接整合其 MCP server 與數位 agent 的經銷商，成長速度是非整合者的近 4 倍。",
+      "為什麼重要：MCP 正在從「接線標準」變成「治理物件」——協定本身不管權限邊界，防火牆、最小權限、工具白名單會成為每個 MCP 部署的必要元件，而非選配。",
+      "OpenAI 數據指出前緣公司使用瀏覽器/computer use agent 的機率是一般公司的 7 倍，而頂級資本的反應不是賣工具，是買公司：Thrive 以 153 億美元收購 ADT、General Catalyst 以 63 億美元私有化 Amex GBT、新基金 Aldaron 半年募逾 9.5 億美元走「transformation equity」。邏輯建立在 EBITDA 槓桿上：EBITDA 每 +1 美元約推升 7 美元企業價值，賣服務的供應商拿不到，只有股東拿得到。",
+      "為什麼重要：這回答了「FDE 為何難變現」——McKinsey 2026 調查只有 37% 企業說 AI 對 EBIT 有影響，歸因困難是根因。當「誰擁有成果」比「誰有技術」更關鍵，agent 的商業模式正從 SaaS 訂閱滑向資產收購。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/alFce0csrU7GUzW/status/2133355344990765181"
+      },
+      {
+        "label": "來源",
+        "url": "https://x.com/AdenYCantU/status/2132991713874702447"
+      }
+    ],
+    "source_url": "https://x.com/alFce0csrU7GUzW/status/2133355344990765181",
+    "source_label": "來源",
+    "id": "lrn-2026-12-17-mcp-防火牆成新議題-能幫你查客戶資料的-ai-為什麼也能刪掉它",
+    "date": "2026-12-17",
+    "source": "learning",
+    "original_url": "https://news.yahoo.co.jp/articles/c720f194cd1e3d9be4bd2f7a66abe03cc611d038",
+    "editor_note": "市場",
+    "image": "images/lrn-2026-12-17-mcp---ai-.png"
+  },
+  {
+    "title": "Stanford CS329Z 全部 16 講免費公開：從 RAG 到 multi-agent 評測的完整 agent 工程課",
+    "category": "教程",
+    "summary": [
+      "Stanford 的 agent 系統課程 CS329Z 十六講全部上線，附投影片與完整播放清單：涵蓋 context engineering、agentic RAG、MCP 與 tool calling、DSPy/LangGraph 編排、ReAct/Reflexion/CodeAct 設計模式、MemGPT 式記憶架構、multi-agent 的崩壞點，還有 Terminal-Bench 與 SWE-bench 作者親授的評測講座，以及 Andrew Ng 的爐邊談。",
+      "為什麼重要：agent 工程過去散落在論文、部落格與框架文件裡，這是第一套把「基礎→記憶→編排→評測」串成體系的大學級課程。特別推薦第 7 講（記憶架構）與第 13、15 講（評測）——正是本週 Mem0 洩漏與 harness 工程討論的理論基礎。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/Morgan__Ai/status/2132953603589726644"
+      }
+    ],
+    "source_url": "https://x.com/Morgan__Ai/status/2132953603589726644",
+    "source_label": "來源",
+    "id": "lrn-2026-12-17-stanford-cs329z-全部-16-講免費公開-從-rag-到-mult",
+    "date": "2026-12-17",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "Agent 領域不缺框架，缺的是體系與驗收標準。這門課由 benchmark 作者親授評測，正是把 demo 推向產品的關鍵拼圖。",
+    "image": "images/lrn-2026-12-17-stanford-cs329z--16---rag.png"
+  },
+  {
     "title": "Anthropic 首度公開內部 agent 規模化報告：4.3 萬個 agent 同時運行，提出「團隊規模係數」",
     "category": "產業",
     "summary": [
