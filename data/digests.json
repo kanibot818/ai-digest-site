@@ -118,6 +118,30 @@
     "image": "images/lrn-2026-12-18-eon----agent-2-304--agent.png"
   },
   {
+    "id": "grok-imagine-疑似-r2v-不用關鍵幀-一張設定圖讓原創角色自由動起來",
+    "title": "Grok Imagine「疑似 R2V」：不用關鍵幀，一張設定圖讓原創角色自由動起來",
+    "date": "2026-12-18",
+    "category": "AI 語音",
+    "source": "digest",
+    "summary": [
+      "核心手法：把角色設定圖當「參考資料」而非首幀輸入 Grok Imagine 的 I2V，用 prompt 指定它只是設計依據、要求生成全新全螢幕畫面——以此仿冒 R2V（Reference to Video）。同一張參考圖可反覆用在滑板、武打、跳舞等各種場景，省去每次生首幀圖的工序。",
+      "觸發新 I2V 的五個條件：不用角色參照模式、輸入限一張圖、不用循環模式、不設中間/結束幀、輸出選 480p/720p（勿 1080p）。任何一條不滿足就會退回舊版行為——生成失敗先查設定再改 prompt。",
+      "參考圖建議組合：半身正面＋頭部 6 方向＋全身 4 方向，用 Python（Pillow）合併成 16:9 一張（不要用生圖 AI 合併，避免角色細節被改）；半身圖放大佔左側以保住臉部資訊量。",
+      "已知弱點：複雜服裝、小 logo、細碎飾品的一致性仍不可靠（簡單服裝還原度高）；影片開頭幾幀會殘留參考圖，可用 Python 逐幀剪掉。要絕對一致就退回傳統首幀 I2V。",
+      "後製進階：BGM 不滿意用 Muse×YuE2 免費 GPU 生成後替換；角色聲音不合用 Irodori-TTS 重建聲線再合成——全程用 AI 跑 Python 剪輯/混音，免開剪輯軟體。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/Eris_Create_Lab/status/2130982686332498194"
+      }
+    ],
+    "source_url": "https://x.com/Eris_Create_Lab/status/2130982686332498194",
+    "source_label": "原文",
+    "editor_note": "角色一致性向來是 AI 影片最痛的一關，這套土法煉鋼讓創作者搶先嘗到 R2V 紅利；而新行為竟藏在設定組合裡悄悄上線——官方沒說的事，社群總是先挖到。",
+    "image": "images/grok-imagine--r2v--.png"
+  },
+  {
     "title": "Moonshot 開源權重模型 Kimi K3.1 Pro 進駐 GitHub Copilot，首次包含 Xcode",
     "category": "工具",
     "summary": [
