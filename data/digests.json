@@ -1,5 +1,123 @@
 [
   {
+    "id": "all-uncensored-ai-一鍵在本機裝好無審查-ai",
+    "title": "all-uncensored-ai — 一鍵在本機裝好無審查 AI",
+    "date": "2026-12-18",
+    "category": "開發工具",
+    "source": "digest",
+    "summary": [
+      "一條指令（`uai`）自動偵測 GPU/RAM/硬碟空間，從 100+ 排名模型（依 UGI 排行榜，含 uncensored 版與官方原版對照）挑出最適合你硬體的模型，裝進 Ollama 並把 context 調到 8K–64K（解決 Ollama 預設只有 4K 的問題）。",
+      "內建 `uai test`：用 20 題主流 AI 常拒答的無害問題實測「不拒答」程度；實測 RTX 3060 12GB 跑 Qwen3.5-9B-heretic Q4 達 38–41 tok/s、20/20 全答。",
+      "支援 Windows/macOS/Linux 與手機：`uai phone` 依手機 RAM 給對應 GGUF 檔與 PocketPal AI 四步安裝法；`uai code` 可讓 Claude Code/Codex 跑在你的本地模型上。",
+      "隱私與安全：全程離線、Ollama 只綁 127.0.0.1、模型檔僅從 HuggingFace/ollama.com 下載 GGUF、`uai remove` 可逐一還原。MIT 授權。",
+      "另有 `uai grokbot` 橋接，讓 GrokBot 把任務轉交給你自己的本地模型。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://github.com/51bodila/all-uncensored-ai"
+      }
+    ],
+    "source_url": "https://github.com/51bodila/all-uncensored-ai",
+    "source_label": "GitHub",
+    "editor_note": "值得注意的不只是「無審查」三個字，而是它把選模型、調校到拒答實測整條流程一鍵工程化；這股需求也在提醒主流廠商——過度拒答，正悄悄把用戶推向本地。",
+    "image": "images/all-uncensored-ai--ai.png"
+  },
+  {
+    "title": "Replit 收購開源編碼 agent Cline：公司史上最大收購，Cline 續留 Apache 2.0",
+    "category": "產業",
+    "summary": [
+      "Replit 於 12/16 收購 Cline（下載超過 1,500 萬、日活開發者超過 10 萬），是公司迄今最大的一筆收購。Cline 承諾繼續以 Apache 2.0 開源，但自 12/16 起停止新帳戶註冊，現有訂閱可用至 2027 年 1 月 15 日。其本地部署能力將補充 Replit 的雲端平台。",
+      "為什麼重要：雲端 agent 平台開始用收購補齊「本地端」這一塊——IDE 型本地 agent 的價值被平台承認，開源工具被收編後能否維持中立性是接下來的觀察點。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/vzcode/status/2133735153738424590"
+      }
+    ],
+    "source_url": "https://x.com/vzcode/status/2133735153738424590",
+    "source_label": "來源",
+    "id": "lrn-2026-12-18-replit-收購開源編碼-agent-cline-公司史上最大收購-cline",
+    "date": "2026-12-18",
+    "source": "learning",
+    "original_url": "https://mistral.ai/news/mistral-5/",
+    "editor_note": "續留開源、卻停註冊」點破交易本質：Replit 買的不是程式碼，而是十萬開發者的入口。當成長通道被收編，「半開源」的 Cline 能否守住社群信任，才是這樁收購的成敗關鍵。",
+    "image": "images/lrn-2026-12-18-replit--agent-cline--clin.png"
+  },
+  {
+    "title": "Perplexity 推出 Perplexity for Engineering：同一工作區排程多個前沿模型、會話中途可換模型",
+    "category": "工具",
+    "summary": [
+      "12/18 發布的編碼 agent 可在同一工作區調度多個模型——一個寫代碼、另一個審查，並透過 Connected Devices 連接筆電、工作站與遠端 Linux/GPU 伺服器，提供 Mac app 與 CLI。官方稱其 CLI 在 Artificial Analysis Coding Agent Index v2.1 得分 60.2 排名第一（預設 Gemini 4 Carbon 寫碼＋Claude Opus 5.5 審查）。",
+      "為什麼重要：「單一模型綁一個 agent」的模式正在瓦解——搜索公司進場做開發工具，把模型選擇變成可路由的策略問題，延續昨天 Kimi 進 Copilot 的「按任務選模型」趨勢。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/vzcode/status/2133735153738424590"
+      }
+    ],
+    "source_url": "https://x.com/vzcode/status/2133735153738424590",
+    "source_label": "來源",
+    "id": "lrn-2026-12-18-perplexity-推出-perplexity-for-engineering",
+    "date": "2026-12-18",
+    "source": "learning",
+    "original_url": "https://mistral.ai/news/mistral-5/",
+    "editor_note": "榜首分數當行銷看就好；真正的變化是模型被商品化——寫碼與審查拆給不同模型、中途可換，價值正移向「會調度的 agent 層」。搜尋起家的 Perplexity 搶當模型之上的入口，這步棋值得玩味。",
+    "image": "images/lrn-2026-12-18-perplexity--perplexity-fo.png"
+  },
+  {
+    "title": "Mistral 開放權重雙彈：5 Nano（95B/激活 7B 單卡可跑）與 5 Flash（422B/激活 24B），通吃 100 萬 token 上下文",
+    "category": "工具",
+    "summary": [
+      "Mistral 於 12/17 與 NVIDIA 透過 Nemotron Coalition 聯合預訓練，發布開放權重預覽模型 Mistral 5 Nano 與 5 Flash：Nano 可在單張 Hopper GPU 上運行，兩者均支援 100 萬 token 上下文與文本+圖像輸入，採修改版 MIT 授權（託管商與大型企業需另簽約）。",
+      "為什麼重要：開放權重陣營首次把「百萬上下文＋多模態＋單卡推理」打包進 MIT 級授權——小團隊自架長文件 agent 的硬體與法務門檻同時下降。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/vzcode/status/2133735153738424590"
+      }
+    ],
+    "source_url": "https://x.com/vzcode/status/2133735153738424590",
+    "source_label": "來源",
+    "id": "lrn-2026-12-18-mistral-開放權重雙彈-5-nano-95b-激活-7b-單卡可跑-與-5",
+    "date": "2026-12-18",
+    "source": "learning",
+    "original_url": "https://mistral.ai/news/mistral-5/",
+    "editor_note": "更值得玩味的是 NVIDIA 親自下場共訓開源模型，晶片巨頭正把開源生態變成戰略籌碼；而「修改版 MIT」的但書提醒：開放不等於免費，自架前請細讀授權。",
+    "image": "images/lrn-2026-12-18-mistral--5-nano-95b--7b--.png"
+  },
+  {
+    "title": "Eon 用「合成模擬公司」壓力測試 agent：2,304 次運行中，agent 有 40% 時間違反規則",
+    "category": "教程",
+    "summary": [
+      "Eon 更新其 Era 平台：生成數據在 Salesforce、Slack、Jira 之間互聯的完全合成模擬公司，讓團隊不碰真實數據就能測試與訓練 agent；更新後模擬公司可定制、持續擴充，甚至整體「穿越時間」前後推進。廠商自測 19 個模型、2,304 次運行，agent 有 40% 的時候違反規則。",
+      "為什麼重要：agent 評測正從「答對幾題」轉向「在多系統長流程中守不守規矩」——40% 這個數字替昨天的 MCP 防火牆議題補上了量化證據：治理不是選配。",
+      "一份 48 小時內仍在活躍更新的清單：context-mode（把工具輸出沙箱進 SQLite，省最多 99% context 位元組）、hindsight（跨 session 結構化記憶）、orca（用自己的訂閱跑 agent 艦隊，接 Slack/Linear/GitHub）、Decepticon（容器化紅隊 agent）、hyperframes（HeyGen 開源的 HTML→MP4 確定性渲染）等。",
+      "為什麼重要：這批專案共同的訊號是「harness 工程」成為獨立賽道——模型之外的 context 經濟、記憶持久化與安全圍欄，正是昨天 Stanford CS329Z 課程體系的實作對應物。文中也誠實標注了每個專案的坑（hosted gateway 綁定、token 稅等），比一般清單文可靠。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/vzcode/status/2133735153738424590"
+      },
+      {
+        "label": "來源",
+        "url": "https://x.com/BenchStack/status/2133369747903508913"
+      }
+    ],
+    "source_url": "https://x.com/vzcode/status/2133735153738424590",
+    "source_label": "來源",
+    "id": "lrn-2026-12-18-eon-用-合成模擬公司-壓力測試-agent-2-304-次運行中-agent",
+    "date": "2026-12-18",
+    "source": "learning",
+    "original_url": "https://mistral.ai/news/mistral-5/",
+    "editor_note": "40% 違規率把「agent 會做事」與「該做事」的差距量化了；當評測從筆試轉向多系統路考，模擬公司很可能成為 agent 上線前的標準考場。",
+    "image": "images/lrn-2026-12-18-eon----agent-2-304--agent.png"
+  },
+  {
     "title": "Moonshot 開源權重模型 Kimi K3.1 Pro 進駐 GitHub Copilot，首次包含 Xcode",
     "category": "工具",
     "summary": [
