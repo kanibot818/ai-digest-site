@@ -202,7 +202,11 @@ def main():
 
     save_state(state)
 
-    # Apply to digests.json only at the end
+    # Apply to digests.json only at the end.
+    # Only items processed THIS run get a GLM editor_note rewrite — previously
+    # every ok item in state was rewritten each run, burning ~113 GLM calls
+    # and hours of wall time on days with zero new articles.
+    processed_ids = {d["id"] for d in todo}
     if not args.dry_run:
         n_deep = n_editor = 0
         for d in data:
@@ -215,6 +219,8 @@ def main():
                 d["deep_source_chars"] = s.get("chars")
                 d["deep_status"] = "ok"
                 n_deep += 1
+                if d["id"] not in processed_ids:
+                    continue  # already applied in a previous run — no GLM call
                 new_note = rewrite_editor(d, api_key)
                 if new_note:
                     d["editor_note"] = new_note
