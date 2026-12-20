@@ -126,7 +126,8 @@
     "source_url": "https://github.com/51bodila/all-uncensored-ai",
     "source_label": "GitHub",
     "editor_note": "值得注意的不只是「無審查」三個字，而是它把選模型、調校到拒答實測整條流程一鍵工程化；這股需求也在提醒主流廠商——過度拒答，正悄悄把用戶推向本地。",
-    "image": "images/all-uncensored-ai--ai.png"
+    "image": "images/all-uncensored-ai--ai.png",
+    "deep_status": "no_source"
   },
   {
     "title": "Replit 收購開源編碼 agent Cline：公司史上最大收購，Cline 續留 Apache 2.0",
@@ -148,7 +149,8 @@
     "source": "learning",
     "original_url": "https://mistral.ai/news/mistral-5/",
     "editor_note": "續留開源、卻停註冊」點破交易本質：Replit 買的不是程式碼，而是十萬開發者的入口。當成長通道被收編，「半開源」的 Cline 能否守住社群信任，才是這樁收購的成敗關鍵。",
-    "image": "images/lrn-2026-12-18-replit--agent-cline--clin.png"
+    "image": "images/lrn-2026-12-18-replit--agent-cline--clin.png",
+    "deep_status": "no_source"
   },
   {
     "title": "Perplexity 推出 Perplexity for Engineering：同一工作區排程多個前沿模型、會話中途可換模型",
@@ -170,7 +172,8 @@
     "source": "learning",
     "original_url": "https://mistral.ai/news/mistral-5/",
     "editor_note": "榜首分數當行銷看就好；真正的變化是模型被商品化——寫碼與審查拆給不同模型、中途可換，價值正移向「會調度的 agent 層」。搜尋起家的 Perplexity 搶當模型之上的入口，這步棋值得玩味。",
-    "image": "images/lrn-2026-12-18-perplexity--perplexity-fo.png"
+    "image": "images/lrn-2026-12-18-perplexity--perplexity-fo.png",
+    "deep_status": "no_source"
   },
   {
     "title": "Mistral 開放權重雙彈：5 Nano（95B/激活 7B 單卡可跑）與 5 Flash（422B/激活 24B），通吃 100 萬 token 上下文",
@@ -192,7 +195,8 @@
     "source": "learning",
     "original_url": "https://mistral.ai/news/mistral-5/",
     "editor_note": "更值得玩味的是 NVIDIA 親自下場共訓開源模型，晶片巨頭正把開源生態變成戰略籌碼；而「修改版 MIT」的但書提醒：開放不等於免費，自架前請細讀授權。",
-    "image": "images/lrn-2026-12-18-mistral--5-nano-95b--7b--.png"
+    "image": "images/lrn-2026-12-18-mistral--5-nano-95b--7b--.png",
+    "deep_status": "no_source"
   },
   {
     "title": "Eon 用「合成模擬公司」壓力測試 agent：2,304 次運行中，agent 有 40% 時間違反規則",
@@ -220,7 +224,8 @@
     "source": "learning",
     "original_url": "https://mistral.ai/news/mistral-5/",
     "editor_note": "40% 違規率把「agent 會做事」與「該做事」的差距量化了；當評測從筆試轉向多系統路考，模擬公司很可能成為 agent 上線前的標準考場。",
-    "image": "images/lrn-2026-12-18-eon----agent-2-304--agent.png"
+    "image": "images/lrn-2026-12-18-eon----agent-2-304--agent.png",
+    "deep_status": "no_source"
   },
   {
     "id": "grok-imagine-疑似-r2v-不用關鍵幀-一張設定圖讓原創角色自由動起來",
