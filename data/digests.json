@@ -1,5 +1,97 @@
 [
   {
+    "title": "NVIDIA 開源 NOCA：computer use agent 框架 Apache 2.0 釋出，可全 on-premises 跑桌面＋瀏覽器＋終端機",
+    "category": "工具",
+    "summary": [
+      "NVIDIA Research 釋出 NOCA（NVIDIA Open Computer Agent）：agent 跑在 OpenShell 沙箱容器（Cosign 簽章映像），目標機器上的 desktop/browser/terminal 各有 FastAPI controller，金鑰與憑證全部留在 host、不進沙箱；LLM 只提計畫，5 道確定性安全閘門負責執行。OSWorld 1.0 完整成功率 88.1%、WebArena-Verified 76.4%（Claude Opus 5.5，官方自測）。",
+      "為什麼重要：延續本週 Gemini computer use 免費化的趨勢，但走企業端路線——Apache 2.0＋可審計沙箱＋支援本地模型 endpoint，等於給了一張「computer use 安全架構」的公開參考設計圖；目前仍 v0.0.1 實驗性，別急著上生產。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://github.com/nvidia/noca"
+      }
+    ],
+    "source_url": "https://github.com/nvidia/noca",
+    "source_label": "來源",
+    "id": "lrn-2026-12-20-nvidia-開源-noca-computer-use-agent-框架-apa",
+    "date": "2026-12-20",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "能力免費化後，computer use 的勝負已移到安全與可審計。NOCA 把整套沙箱安全設計開源成參考架構，比 88% 自測分數更具長期價值，v0.0.1 階段，先收藏參考、別急上線。",
+    "image": "images/lrn-2026-12-20-nvidia--noca-computer-use.png"
+  },
+  {
+    "title": "Google Cloud 開源 SpannerCG：把程式碼圖譜變成 MCP 工具，coding agent 省下 50% token、65% 工具呼叫",
+    "category": "工具",
+    "summary": [
+      "SpannerCG 用 tree-sitter/SCIP 把 repo 索引成符號、呼叫鏈、跨 repo 依賴的程式碼圖譜，存在 Spanner Graph（或本地 Spanner Omni 容器，不用綁 GCP 帳單），透過 MCP 接上 Claude Code、Antigravity、Codex 等 agent。agent 追呼叫鏈時直接查圖拿精確程式碼切片，取代反覆讀檔。",
+      "為什麼重要：agent 成本大頭是「反覆讀不相干的檔案」，這是把檢索從非確定性猜測換成確定性圖查詢的正規化解法——且「平台團隊索引一次、全團隊共用」的設計讓大型 repo 的邊際成本趨零。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+      }
+    ],
+    "source_url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+    "source_label": "來源",
+    "id": "lrn-2026-12-20-google-cloud-開源-spannercg-把程式碼圖譜變成-mcp-工",
+    "date": "2026-12-20",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "真正值得看的不是省了多少，而是 agent 省成本的主戰場正從模型移向檢索與 context 基建——Google 用開源把 Spanner 種進工具鏈，布局意味濃厚。",
+    "image": ""
+  },
+  {
+    "title": "Tandem 論文：coding agent 時代，推理調度該從「單一 request」升級到「整個任務程式」",
+    "category": "研究",
+    "summary": [
+      "傳統 LLM serving 指標（TTFT、TPOT、GPU 利用率）是為 chatbot 設計的；但 coding agent 一次任務是幾十次模型呼叫，中間穿插工具執行與測試。KV cache 該留給還在等 30 秒工具結果的 agent，還是讓位給新任務？12 月發布的 Tandem 論文開始用 program-level 視角做推理調度，並呼籲 agent 框架向推理引擎暴露「預期工具等待時間、上下文重用機率」等語義。",
+      "為什麼重要：作者提出的新指標「Verified Tasks / GPU Hour」直指痛點——叢集吞吐量再漂亮，使用者任務做不完也沒用。Agent 負載正在逼著整條 serving stack 重新定義優化目標。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/ba_niu80557/status/2134446700924444674"
+      },
+      {
+        "label": "來源",
+        "url": "https://x.com/abyzz/status/2134099028971336015"
+      }
+    ],
+    "source_url": "https://x.com/ba_niu80557/status/2134446700924444674",
+    "source_label": "來源",
+    "id": "lrn-2026-12-20-tandem-論文-coding-agent-時代-推理調度該從-單一-requ",
+    "date": "2026-12-20",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "這篇論文最顛覆的不是新指標，而是讓排程器開始「懂」上層任務。當 agent 框架得向推理引擎透露語義，涇渭分明的分層正在鬆動——跨層協同將成 serving stack 的新常態。",
+    "image": ""
+  },
+  {
+    "title": "Anthropic《The components of agent memory》：借鑑人類睡眠機制的四層記憶架構",
+    "category": "教程",
+    "summary": [
+      "Anthropic 把 agent 記憶分成四層：Transcripts（完整原始記錄）、Memory（重要事實與教訓的筆記）、Wiki（把零散記憶織成知識網絡）、Context（每次工作只載入必要的索引）；再靠「Dreaming」在閒置時回顧整理——模擬人類睡眠期間的記憶鞏固。",
+      "為什麼重要：agent 記憶正從「塞進 context window」走向分層架構，這篇給出了目前最清楚的參考設計——特別是「只載入索引、閒置時整理」的原則，直接對應本週社群熱議的 context 壓縮與交接摘要實踐。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/Tao100086/status/2134097701356859471"
+      }
+    ],
+    "source_url": "https://x.com/Tao100086/status/2134097701356859471",
+    "source_label": "來源",
+    "id": "lrn-2026-12-20-anthropic-the-components-of-agent-memory",
+    "date": "2026-12-20",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "這篇最值得讀的是觀念翻轉：記憶從「要壓縮的成本」變成「值得經營的資產」，而閒置時整理記憶的設計更暗示——agent 變聰明的關鍵，可能就發生在不工作的時候。",
+    "image": ""
+  },
+  {
     "title": "Meta 開源 Muse Glimmer 1.5：30B 稠密模型，32GB 記憶體跑滿 100 萬上下文，主打本地 agent 與寫碼",
     "category": "工具",
     "summary": [
