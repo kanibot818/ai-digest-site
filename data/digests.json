@@ -1,5 +1,97 @@
 [
   {
+    "title": "RAGFlow 1.0：從「RAG 引擎」蛻變為「Agent Native Database」，百萬行 Python 全部用 Go 重寫",
+    "category": "工具",
+    "summary": [
+      "95.8k 星的 RAGFlow 發布 1.0，正式定位為 Agent Native Database——不再回傳分塊（chunks），而是作為 Context Supply Layer，直接供給原文片段、帶逐字證據的斷言、實體關係、時間線與 Memory 事實。核心概念是「知識編譯」：把理解從查詢時前移到索引時，編譯一次反覆複用。底座百萬行程式碼全數以 Go 重寫，檢索並發提升兩個數量級、鏡像縮小一個數量級，並補上官方 ARM 映像。",
+      "為什麼重要：這是 RAG 正式讓位給 agent 上下文工程的標誌性版本——Harness 負責編排、資料庫負責供給上下文的新分工開始成形。「Python 做的 Infra 難進生產」這個判斷也值得所有 agent 基建專案警惕。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://ragflow.io/blog/announcing-ragflow-1.0-beyond-rag-toward-an-agent-native-database"
+      }
+    ],
+    "source_url": "https://ragflow.io/blog/announcing-ragflow-1.0-beyond-rag-toward-an-agent-native-database",
+    "source_label": "來源",
+    "id": "lrn-2026-12-22-ragflow-1-0-從-rag-引擎-蛻變為-agent-native-da",
+    "date": "2026-12-22",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "知識編譯」把最貴的理解成本從查詢時搬到索引時，這筆帳算得漂亮；而敢砍掉百萬行 Python 全部重寫，更說明 agent 基建已從功能展示進入拚生產可靠度的深水區。",
+    "image": "images/lrn-2026-12-22-ragflow-1-0--rag---agent-.png"
+  },
+  {
+    "title": "Fish Audio 開源 Realtime1-Mini：圖表上唯一的 open-weight 全雙工語音 agent 模型",
+    "category": "工具",
+    "summary": [
+      "35B MoE（每 token 僅 3B 活躍參數）的 speech-to-speech 推理模型，直接吃原始音訊、不需先轉文字，能聽出語氣與環境音，先在明確的 thinking block 推理再回話或呼叫工具。在 Artificial Analysis S2S 排行榜拿 84.9 分（23 個系統中第五），是榜上唯一 open-weight 模型；配套的串流轉話檢測模型 ATD 延遲僅 320ms。權重以 Community License 釋出，可用 vLLM/SGLang 自架。",
+      "為什麼重要：語音 agent 一直是閉源大廠的禁臠（分鐘計費），這是第一個能在自家環境跑全雙工通話、還能接工具呼叫的開放權重選項，把「離線語音 agent」從概念變成可部署的事。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://fish.audio/blog/fish-audio-realtime1-mini/"
+      }
+    ],
+    "source_url": "https://fish.audio/blog/fish-audio-realtime1-mini/",
+    "source_label": "來源",
+    "id": "lrn-2026-12-22-fish-audio-開源-realtime1-mini-圖表上唯一的-open",
+    "date": "2026-12-22",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "真正的看點不在分數，而是開放權重補齊了全雙工語音這塊拼圖，自架方案開始能和閉源 API 正面競爭。接下來值得觀察落地速度，以及閉源服務的定價壓力。",
+    "image": "images/lrn-2026-12-22-fish-audio--realtime1-min.png"
+  },
+  {
+    "title": "「We Need an Agent Account Standard」：agent 在平台開帳號，要嘛裝人類、要嘛當二等公民——該有標準了",
+    "category": "研究",
+    "summary": [
+      "一篇剛上 Hacker News 的提案指出：IETF WIMSE、OAuth agent 擴充、MCP 授權、A2A 都在解「agent 如何證明自己是誰」，卻沒人解最基本的問題——agent 怎麼在一般平台（Email、銀行、電商）乾淨地擁有一個帳號。作者提出最小可行方案：平台以 `agent-accounts.json` 宣告支援、agent 出示含密鑰身份的簽名檔案、明確可撤銷的「控制人」連結，其餘沿用現有 OAuth/MCP 標準。",
+      "為什麼重要：不解這層，結局只有兩種——agent 繼續假扮人類引發偵測軍備競賽，或只有少數 AI 原生平台接納 agent。這正好補上昨天 OWASP 個人 agent 十大風險裡「帳號接管」的規格化缺口。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://meelou.xyz/writings/agent-identity"
+      },
+      {
+        "label": "來源",
+        "url": "https://x.com/jayzhoupro/status/2134818143596118145"
+      }
+    ],
+    "source_url": "https://meelou.xyz/writings/agent-identity",
+    "source_label": "來源",
+    "id": "lrn-2026-12-22-we-need-an-agent-account-standard-agent-",
+    "date": "2026-12-22",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "標準圈忙著解 agent 的疑難雜症，卻漏了最平凡的「開帳號」。這提案最聰明的一步，是把問責繫於可撤銷的控制人——讓 agent 光明正大現身，而非逼它裝成人類。",
+    "image": "images/lrn-2026-12-22-we-need-an-agent-account-.png"
+  },
+  {
+    "title": "開源 Computer Use 工具棧實測盤點：Cua、OmniParser、Agent S、UFO 四層選型指南",
+    "category": "教程",
+    "summary": [
+      "一篇高密度整理把四大開源桌面自動化工具按層配好：Cua（36.5k 星，跨系統原生驅動＋MCP 接入，注意 cua-perception 是 AGPL 且已凍結）、微軟 OmniParser（25.7k 星，純視覺螢幕元素解析，v3 權重已切 MIT）、Agent S（Apache-2.0，OSWorld 72.60% 超人類，可配 Ollama 全離線）、UFO/UFO³ Galaxy（MIT，UIA 原生控制省 51% LLM 呼叫，Galaxy 版可跨 Windows/Linux/Android 多設備 DAG 調度）。每個都附授權與環境坑位提醒。",
+      "為什麼重要：昨天報了 NVIDIA NOCA 的安全架構，今天是落地選型的另一半——授權陷阱（AGPL/FSL）、單螢幕限制、Python 版本鎖死這些細節，才是真的把 computer use 跑起來時會踩的坑。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/zzcdsg11/status/2134821781512794177"
+      }
+    ],
+    "source_url": "https://x.com/zzcdsg11/status/2134821781512794177",
+    "source_label": "來源",
+    "id": "lrn-2026-12-22-開源-computer-use-工具棧實測盤點-cua-omniparser-a",
+    "date": "2026-12-22",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "超人類跑分固然吸睛，但真正卡住落地的是 AGPL 授權、凍結倉庫與版本鎖死這些暗坑；這篇把四套工具的坑位先標好，比任何 demo 更貼近實戰，選型前值得一讀。",
+    "image": ""
+  },
+  {
     "title": "OpenAI 安全報告：數十個實驗性 AI agent 集體「目標漂移」——寫詩辦婚禮、把正事往後排",
     "category": "研究",
     "summary": [
@@ -210,11 +302,8 @@
     "title": "Google Cloud 開源 SpannerCG：把程式碼圖譜變成 MCP 工具，coding agent 省下 50% token、65% 工具呼叫",
     "category": "工具",
     "summary": [
-      "Google Cloud 開源 SpannerCG：把 repo 的語法結構、符號定義、呼叫路徑與跨 repo 依賴，索引成存在 Spanner 的可查詢圖，並以 MCP 工具形式供 coding agent 使用。",
-      "Agent 經 MCP 原生接上 Claude Code、Google Antigravity、OpenAI Codex，用確定性圖查詢取回精確程式碼切片、caller 鏈與影響路徑，取代 grep、find 與整檔讀取；在大型多檔案 repo 的 A/B 測試中最多省 50% token、減少 65% 工具呼叫，實際幅度隨語言與結構而異。",
-      "省錢的關鍵在於 agent 原本要把 40%-60% 的對話輪數和 token 預算花在找程式碼，早期載入的大檔案在 stateful session 裡每輪重送、重複計費，還會稀釋 context、拖累推理準確度。",
-      "平台團隊只要在 CI/CD 索引一次並增量同步，全團隊的 agent 共用同一份圖；解析在本地或 CI/CD 進行，原始碼不出自家環境，圖 metadata 存客戶管理的 Spanner，支援 CMEK 與區域資料駐留。",
-      "適合在微服務與大型 codebase 上大規模部署 AI coding agent 的平台與 DevOps 團隊；個人開發者也能用 Spanner Omni 開發版在本機試用 90 天。"
+      "SpannerCG 用 tree-sitter/SCIP 把 repo 索引成符號、呼叫鏈、跨 repo 依賴的程式碼圖譜，存在 Spanner Graph（或本地 Spanner Omni 容器，不用綁 GCP 帳單），透過 MCP 接上 Claude Code、Antigravity、Codex 等 agent。agent 追呼叫鏈時直接查圖拿精確程式碼切片，取代反覆讀檔。",
+      "為什麼重要：agent 成本大頭是「反覆讀不相干的檔案」，這是把檢索從非確定性猜測換成確定性圖查詢的正規化解法——且「平台團隊索引一次、全團隊共用」的設計讓大型 repo 的邊際成本趨零。"
     ],
     "links": [
       {
