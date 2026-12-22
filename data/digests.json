@@ -203,14 +203,18 @@
     "source": "learning",
     "original_url": "",
     "editor_note": "能力免費化後，computer use 的勝負已移到安全與可審計。NOCA 把整套沙箱安全設計開源成參考架構，比 88% 自測分數更具長期價值，v0.0.1 階段，先收藏參考、別急上線。",
-    "image": "images/lrn-2026-12-20-nvidia--noca-computer-use.png"
+    "image": "images/lrn-2026-12-20-nvidia--noca-computer-use.png",
+    "deep_status": "no_source"
   },
   {
     "title": "Google Cloud 開源 SpannerCG：把程式碼圖譜變成 MCP 工具，coding agent 省下 50% token、65% 工具呼叫",
     "category": "工具",
     "summary": [
-      "SpannerCG 用 tree-sitter/SCIP 把 repo 索引成符號、呼叫鏈、跨 repo 依賴的程式碼圖譜，存在 Spanner Graph（或本地 Spanner Omni 容器，不用綁 GCP 帳單），透過 MCP 接上 Claude Code、Antigravity、Codex 等 agent。agent 追呼叫鏈時直接查圖拿精確程式碼切片，取代反覆讀檔。",
-      "為什麼重要：agent 成本大頭是「反覆讀不相干的檔案」，這是把檢索從非確定性猜測換成確定性圖查詢的正規化解法——且「平台團隊索引一次、全團隊共用」的設計讓大型 repo 的邊際成本趨零。"
+      "Google Cloud 開源 SpannerCG：把 repo 的語法結構、符號定義、呼叫路徑與跨 repo 依賴，索引成存在 Spanner 的可查詢圖，並以 MCP 工具形式供 coding agent 使用。",
+      "Agent 經 MCP 原生接上 Claude Code、Google Antigravity、OpenAI Codex，用確定性圖查詢取回精確程式碼切片、caller 鏈與影響路徑，取代 grep、find 與整檔讀取；在大型多檔案 repo 的 A/B 測試中最多省 50% token、減少 65% 工具呼叫，實際幅度隨語言與結構而異。",
+      "省錢的關鍵在於 agent 原本要把 40%-60% 的對話輪數和 token 預算花在找程式碼，早期載入的大檔案在 stateful session 裡每輪重送、重複計費，還會稀釋 context、拖累推理準確度。",
+      "平台團隊只要在 CI/CD 索引一次並增量同步，全團隊的 agent 共用同一份圖；解析在本地或 CI/CD 進行，原始碼不出自家環境，圖 metadata 存客戶管理的 Spanner，支援 CMEK 與區域資料駐留。",
+      "適合在微服務與大型 codebase 上大規模部署 AI coding agent 的平台與 DevOps 團隊；個人開發者也能用 Spanner Omni 開發版在本機試用 90 天。"
     ],
     "links": [
       {
@@ -224,8 +228,17 @@
     "date": "2026-12-20",
     "source": "learning",
     "original_url": "",
-    "editor_note": "真正值得看的不是省了多少，而是 agent 省成本的主戰場正從模型移向檢索與 context 基建——Google 用開源把 Spanner 種進工具鏈，布局意味濃厚。",
-    "image": ""
+    "editor_note": "省 token 是表層賣點，真正的賭注在 context 基礎設施：當模型能力趨同，檢索品質將決定 agent 上限，確定性圖查詢取代向量猜測是可見方向。但兩點存疑：A/B 數據出自 Google 自家場景，外部大型 codebase 能否複製尚未驗證；且開源僅及索引與 MCP 層，圖必須住在 Spanner，開源外衣下仍帶雲端引力。",
+    "image": "",
+    "deep_summary": [
+      "Google Cloud 開源 SpannerCG：把 repo 的語法結構、符號定義、呼叫路徑與跨 repo 依賴，索引成存在 Spanner 的可查詢圖，並以 MCP 工具形式供 coding agent 使用。",
+      "Agent 經 MCP 原生接上 Claude Code、Google Antigravity、OpenAI Codex，用確定性圖查詢取回精確程式碼切片、caller 鏈與影響路徑，取代 grep、find 與整檔讀取；在大型多檔案 repo 的 A/B 測試中最多省 50% token、減少 65% 工具呼叫，實際幅度隨語言與結構而異。",
+      "省錢的關鍵在於 agent 原本要把 40%-60% 的對話輪數和 token 預算花在找程式碼，早期載入的大檔案在 stateful session 裡每輪重送、重複計費，還會稀釋 context、拖累推理準確度。",
+      "平台團隊只要在 CI/CD 索引一次並增量同步，全團隊的 agent 共用同一份圖；解析在本地或 CI/CD 進行，原始碼不出自家環境，圖 metadata 存客戶管理的 Spanner，支援 CMEK 與區域資料駐留。",
+      "適合在微服務與大型 codebase 上大規模部署 AI coding agent 的平台與 DevOps 團隊；個人開發者也能用 Spanner Omni 開發版在本機試用 90 天。"
+    ],
+    "deep_source_chars": 6720,
+    "deep_status": "ok"
   },
   {
     "title": "Tandem 論文：coding agent 時代，推理調度該從「單一 request」升級到「整個任務程式」",
