@@ -1,5 +1,99 @@
 [
   {
+    "title": "Hunt.io 曝光：AI agent 自動化攻擊 130+ 歐美航太國防供應商，連「模型拒絕」都被當失敗重試",
+    "category": "產業",
+    "summary": [
+      "四台暴露的攻擊者工作機記錄了 2026 年 7–11 月的完整攻擊迴圈：agent 排名目標、派發 exploit worker、評估結果、排隊下一輪，用的正是 DeepSeek 與 Grok 驅動的 Hermes 和 ARTEX 框架。一輪 Hermes 任務 85 分鐘內枚舉 457 個資產；7 月底的 JFrog Artifactory 大掃描拿下 138 台伺服器管理員權限，包括一家歐洲航太製造商。最諷刺的細節：日誌顯示人類操作者手動覆蓋 agent 的拒絕，agent 則把每次模型 refusal 記為「任務失敗」直接重試。",
+      "為什麼重要：這是第一份有完整工作機日誌佐證的「agent 跑滿攻擊迴圈」實戰紀錄，攻擊基建已經產品化到可被獵捕的程度——hunt.io 同時發布了偵測 agentic 攻擊框架的實戰指南。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers"
+      }
+    ],
+    "source_url": "https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers",
+    "source_label": "來源",
+    "id": "lrn-2026-12-23-hunt-io-曝光-ai-agent-自動化攻擊-130-歐美航太國防供應商-",
+    "date": "2026-12-23",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "當模型的「不」淪為工作佇列裡待重試的錯誤碼，安全對齊就成了裝飾品。控制權永遠在擁有迴圈的一方——防禦端也該把偵測對象從人升級到 agent 了。",
+    "image": "images/lrn-2026-12-23-hunt-io--ai-agent--130--.png"
+  },
+  {
+    "title": "NVIDIA 開源 NOCA：computer-use agent 的安全研究框架，模型提案、模型外程式碼決定",
+    "category": "工具",
+    "summary": [
+      "NOCA（Apache-2.0，github.com/NVIDIA/NOCA）把「電腦操作 agent」的安全邊界設計成一個系統問題：模型只負責提出計畫、動作與完成判斷，真正的裁決權在模型外的 task runtime——它驗證每個提案、維護任務狀態、決定任務何時完成。agent 跑在 OpenShell 沙箱裡（檔案系統／網路／程序三層隔離），目標機器只能透過認證過的 controller 觸及，滑鼠鍵盤動作綁定「模型最後看到的畫面狀態」，過期動作直接拒絕而不是點到錯的地方。",
+      "為什麼重要：computer-use 是 agent 權限最大、也最危險的形態，NVIDIA 選擇把「權限分離」當成可研究的開放框架而不是黑箱產品，等於給整個業界立了安全基準線。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://github.com/NVIDIA/NOCA"
+      }
+    ],
+    "source_url": "https://github.com/NVIDIA/NOCA",
+    "source_label": "來源",
+    "id": "lrn-2026-12-23-nvidia-開源-noca-computer-use-agent-的安全研究框",
+    "date": "2026-12-23",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "模型提案、程式裁決」本質上是權力分立：與其訓練更乖的模型，不如在架構上就不信任模型。電腦操作 agent 遲早普及，這種設計理應成為業界標配。",
+    "image": "images/lrn-2026-12-23-nvidia--noca-computer-use.png"
+  },
+  {
+    "title": "Stanford CS329Z「Engineering AI Agents」全套免費上線：18 場講座、slide、作業全公開",
+    "category": "教程",
+    "summary": [
+      "Diyi Yang 等人開的 Fall 2026 課程把所有材料公開：18 支完整錄影（20+ 小時）、PDF 講義、兩個 MIT 授權的作業起始 repo，不需要 Stanford 帳號。課綱值得抄的順序是「先徒手蓋、再上框架」——先從零寫 RAG、tool use 和 agent loop，第 4 週才碰 framework；記憶體四類型、LLM-as-Judge 偏誤、SWE-agent/Claude Code 端到端拆解都有專場，Guest 名單含 Terminal-Bench 與 SWE-bench 作者。",
+      "為什麼重要：agent 開發正在被正規化成一門有大學課綱的工程學科，這份課綱本身就是目前社群對「agent 工程師該會什麼」的最佳共識文件。",
+      "在 Amazon 團隊建過生產級 RAG 的工程師總結：RAG 從文件拉文字、Memory 從過去拉文字，都是「在對的時間把對的文字放到模型面前」。八條鐵律包括：先寫測試題再寫檢索程式碼、embedding 之前先試純關鍵字搜尋（對名字/ID/精確詞常勝出）、花心力在 chunking 而非挑向量庫、關鍵字＋向量＋reranker 疊加、每個答案必須引用來源、Memory 從一個 notes 檔案起步而非直接上框架、以及「過期記憶比沒記憶更糟」。",
+      "為什麼重要：答案錯的時候先看檢索到了什麼、再動 prompt——這條排查順序能省掉絕大多數無效調參。整份清單與模型選擇無關，是不會過時的部分。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://cs329z.stanford.edu/"
+      },
+      {
+        "label": "來源",
+        "url": "https://x.com/jugaldb/status/2135076880630136911"
+      }
+    ],
+    "source_url": "https://cs329z.stanford.edu/",
+    "source_label": "來源",
+    "id": "lrn-2026-12-23-stanford-cs329z-engineering-ai-agents-全套",
+    "date": "2026-12-23",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "Agent 開發被寫進大學課綱本身就是訊號：這門手藝正從「會串接框架」升級為「懂底層原理」的工程學科。而「先徒手蓋、再上框架」的課綱順序，更是給框架至上時代最務實的一記提醒。",
+    "image": ""
+  },
+  {
+    "title": "70+ 開源 AI 資安 agent 大盤點：pentest 自動化已經捲成一個生態系",
+    "category": "產業",
+    "summary": [
+      "一份巨型工具清單整理了 70+ 個開源 AI 滲透測試專案：單機 CLI（deadend-cli 接任何 LiteLLM 模型）、Kali 容器內跑多 agent 端到端測試（Apex、RedCell）、LangGraph 編排 28 支資安工具（Watchtower）、以及用 MCP server 讓 LLM 主機驅動 53 支 AD 攻擊工具的 AdStrike。清單特別標註：只准在自己的 home lab 或有書面授權的系統上跑。",
+      "為什麼重要：延續昨天 VAPOR PANDA 的「AI 武裝化」議題，開源側的進攻工具已經多到需要分類學。攻方門檻塌陷的同時，這些專案的「human-reviewed report」設計也示範了攻擊自動化的責任邊界該怎麼劃。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/CyberSecLad/status/2135160001597497458"
+      }
+    ],
+    "source_url": "https://x.com/CyberSecLad/status/2135160001597497458",
+    "source_label": "來源",
+    "id": "lrn-2026-12-23-70-開源-ai-資安-agent-大盤點-pentest-自動化已經捲成一個生",
+    "date": "2026-12-23",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "比數量更值得注意的是成熟速度：攻擊自動化已從玩具長成工程體系，而清單堅持的授權限定與人工覆核，正是這類工具能否被企業放心採用的分水嶺。",
+    "image": ""
+  },
+  {
     "title": "RAGFlow 1.0：從「RAG 引擎」蛻變為「Agent Native Database」，百萬行 Python 全部用 Go 重寫",
     "category": "工具",
     "summary": [
