@@ -1,5 +1,99 @@
 [
   {
+    "title": "Google 開源 ARTEMIS：讓 AI 助手像人一樣操作實體 Android 手機，AndroidWorld 達成率 99%+",
+    "category": "工具",
+    "summary": [
+      "ARTEMIS（Apache-2.0）把自然語言指令轉成跨 App 的 Android 自動化：透過 ADB/scrcpy 驅動實體手機或模擬器，元素索引定位為主、座標與視覺定位為備援，客製介面也點得到。內建原生 MCP server，Antigravity、Claude Code、Windsurf 等 coding 助手可直接透過 MCP 下測試指令、抓 Logcat 與截圖，自動跑完「測試請求→設備執行→診斷報告」整條流程。官方數據在涵蓋 20+ App、100+ 多步驟任務的 AndroidWorld 上達 99%+ 完成率。",
+      "為什麼重要：繼 NVIDIA NOCA 之後，第二家大廠把「agent 操作真實設備」做成開源基礎設施——但 NOCA 管的是電腦，ARTEMIS 補上了手機這一塊，且設計成 coding agent 的周邊而非獨立 agent，這個「MCP 化的設備控制」路線值得注意。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://github.com/google/artemis"
+      }
+    ],
+    "source_url": "https://github.com/google/artemis",
+    "source_label": "來源",
+    "id": "lrn-2026-12-24-google-開源-artemis-讓-ai-助手像人一樣操作實體-androi",
+    "date": "2026-12-24",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "比 99% 更值得玩味的是定位：Google 不做萬能 agent，而是把手機包成 MCP 週邊、供 coding 助手調度。當大廠競相將設備控制工具化，agent 生態的分工正悄然成形。",
+    "image": "images/lrn-2026-12-24-google--artemis--ai--andr.png"
+  },
+  {
+    "title": "Hindsight「Thoughts」：記憶體不再是等你查詢的圖書館，而是會主動打斷你的守門員",
+    "category": "研究",
+    "summary": [
+      "傳統 agent memory 是被動召回（每輪搜一次），Hindsight 新推出的 Thoughts 是一個與 agent 並行運作的獨立推理迴圈：即時評估 agent 正在做的事、搜尋記憶庫、判斷「有沒有值得打斷的過往教訓」，有的話就主動注入一則簡短提示。實測數字：Claude Code 五任務 session 中，後段任務的一次過關率從 15% 拉到 80%，每任務成本從 $1.40 降到 $0.60；Hermes 上 61 任務解出 49，被動召回只有 27。",
+      "為什麼重要：這篇把 agent memory 的設計典範從「檢索」推向「干預」——作者那句「只會搜尋的記憶是圖書館，能擋下你重蹈覆轍的記憶才是護欄」，跟昨天報的「護欄必須在模型外」是同一個哲學在記憶體維度的延伸。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://hindsight.ai/oss/blog/2026/12/22/thoughts"
+      }
+    ],
+    "source_url": "https://hindsight.ai/oss/blog/2026/12/22/thoughts",
+    "source_label": "來源",
+    "id": "lrn-2026-12-24-hindsight-thoughts-記憶體不再是等你查詢的圖書館-而是會主動打",
+    "date": "2026-12-24",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "數字亮眼，但更深一層的啟示是：agent 常常不缺記憶，缺的是「想到該查」的後設認知。把「何時開口」交給獨立迴圈恰好補上這個缺口，也預告 agent 競賽正從模型聰明度轉向架構巧思。",
+    "image": "images/lrn-2026-12-24-hindsight-thoughts--.png"
+  },
+  {
+    "title": "Dagu 的 Agent DAG：agent 不該跑在自己私有的 in-process 迴圈裡，而是跑在 workflow 引擎上",
+    "category": "工具",
+    "summary": [
+      "自架式 workflow 引擎 Dagu（Go、GPL-3.0，單一 binary 免外部資料庫）新增 `type: agent` 的 DAG 類型：把步驟聲明為能力目錄、把目標聲明為 tasks，模型每回合只挑一個動作，但其餘一切——依賴、重試、排程、日誌、artifacts——都走普通 workflow 機器。關鍵設計：agent 動作可以開啟一個「人類任務」、釋放 worker slot、帶著完整對話狀態稍後續跑；`harness.run` 步驟能把 Claude Code、Codex、Gemini CLI 當子程序驅動。",
+      "為什麼重要：這是「給 agent 生產級形狀」的又一塊拼圖——不是讓 agent 更聰明，而是讓它落入有日誌、有重試、有所有權、有人能按下停止鍵的營運系統，正好補上昨天 NOCA／Plannotator 那條「提案／裁決分離」主線的工程實作面。",
+      "這個本地工具透過各 harness 的 hooks 把 agent 工作流接進瀏覽器：agent 提出計畫時自動開啟審查頁，你可以逐行註解、批准或駁回；駁回時結構化意見直接回傳 agent 會話，agent 修改後還能看到 plan 前後 diff。支援 Claude Code、Codex、Copilot CLI、Gemini CLI、Pi 等主流 agent，code review 流程也同樣支援本地 diff 與遠端 PR。",
+      "為什麼重要：coding agent 最大的品質瓶頸已經不是生成而是審查效率——「先審 plan 再讓它動手」把人類把關點從事後 code review 前移到事前，這正是昨天 RAGFlow 之後 agent 工具鏈持續分工細化的又一例。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://github.com/dagucloud/dagu"
+      },
+      {
+        "label": "來源",
+        "url": "https://github.com/mushroomlabs/plannotator"
+      }
+    ],
+    "source_url": "https://github.com/dagucloud/dagu",
+    "source_label": "來源",
+    "id": "lrn-2026-12-24-dagu-的-agent-dag-agent-不該跑在自己私有的-in-proc",
+    "date": "2026-12-24",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "Agent 的瓶頸向來不是智商，而是可營運性。Dagu 最聰明的一步是主客易位：agent 降級為 workflow 裡的一步，連「暫停等人類、帶狀態續跑」都內建——這才是 agent 走進生產線的真正門票。",
+    "image": "images/lrn-2026-12-24-dagu--agent-dag-agent--in.png"
+  },
+  {
+    "title": "一個求職 agent 的護欄設計复盘：「prompt 指令不是護欄，Python exception 才是」",
+    "category": "研究",
+    "summary": [
+      "一位開發者分享他用純 Python（不用 agent 框架）寫求職自動化 agent 的五條鐵律：資格篩選用帶單元測試的確定性函數、LLM 完全不碰；`profile.md` 在載入時剝除含 TODO 的行避免半成品洩進 prompt；寄信函式把 `approved=True` 設為 keyword-only 參數、未批准就 raise；Telegram 卡片收集人工編輯意見、每週彙總成 style notes 回灌 prompt；SQLite 按 prompt hash 快取、信號量限流、IMAP 偵測回信即停。",
+      "為什麼重要：這份清單和 NOCA 的「提案／裁決分離」、昨天報過的 agent 帳號標準是同一個哲學的三種實作——自主性的邊界要由模型外的確定性程式碼劃定，且每條護欄都要能被測試。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/alir3za_taherii/status/2135468298003235026"
+      }
+    ],
+    "source_url": "https://x.com/alir3za_taherii/status/2135468298003235026",
+    "source_label": "來源",
+    "id": "lrn-2026-12-24-一個求職-agent-的護欄設計复盘-prompt-指令不是護欄-python-",
+    "date": "2026-12-24",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "與其說是 agent 教學，不如說是對 prompt 工程的溫柔打臉：可靠護欄不該寄望模型的善意，而要寫成會 raise、可測試的程式碼，這正是 demo 走向產品的分水嶺。",
+    "image": ""
+  },
+  {
     "title": "Hunt.io 曝光：AI agent 自動化攻擊 130+ 歐美航太國防供應商，連「模型拒絕」都被當失敗重試",
     "category": "產業",
     "summary": [
