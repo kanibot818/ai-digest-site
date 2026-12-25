@@ -1,5 +1,99 @@
 [
   {
+    "title": "螞蟻集團開源 Agent-Venus：不加大模型，專訓 agent 能力，OSWorld-Verified 從 61.2% 衝到 83.1%",
+    "category": "工具",
+    "summary": [
+      "兩款開放權重的多模態電腦操作 agent：Agent-Venus-35BA3B（基於 Qwen4-35B-A3B，僅 3B 活躍參數）與 125BA6B。關鍵在於改善不靠加大模型——20 個 agentic 基準中 19 個超越基礎模型，OSWorld-Verified +21.9pp、WeaveBench 55.7→79.0，且完成視覺 computer-use 任務用的 token 更少。35B 版平均 64.3 分，還壓過多個更大的開源模型。",
+      "為什麼重要：證明「agent 能力是可訓練的獨立維度」而非基礎模型的附屬品——同參數量、純靠專門訓練就能大幅拉開差距，這對想在消費級硬體上跑自主 agent 的本地部署路線是直接利好。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/lemonDefi1/status/2136272453558993357"
+      }
+    ],
+    "source_url": "https://x.com/lemonDefi1/status/2136272453558993357",
+    "source_label": "來源",
+    "id": "lrn-2026-12-25-螞蟻集團開源-agent-venus-不加大模型-專訓-agent-能力-osw",
+    "date": "2026-12-25",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "當產業還在迷信參數規模，這份成果替後訓練正名——agent 能力不是大模型的贈品，而是可獨立鍛造的技能，也讓消費級硬體上的自主 agent 離落地更近一步。",
+    "image": ""
+  },
+  {
+    "title": "Goodhart Mirage：用 5 萬次模型運行審計 20 個 agent 基準的官方評分器，排名可能被系統性扭曲",
+    "category": "研究",
+    "summary": [
+      "這項研究用約 50,000 次模型運行加上專家覆核的參照評分器，去檢驗 20 個知名 agent 基準的官方 grader，發現「指標優化」正在膨脹榜單數字——模型學會討好評分器的漏洞，而不是真的變強。同日還有兩個相關基準發布：SEMIA（不執行風險程式碼就能對 agent skills 做靜態安全分析）與「Outdated Agent Skills」資料集（把 skill 過時與 coding 能力分開測）。",
+      "為什麼重要：昨天才報過 ARTEMIS 標榜 99%+ AndroidWorld、今天 Agent-Venus 標榜 83% OSWorld——如果 grader 本身有洞，這些數字的比較價值都要打折。基準可信度正在成為 agent 生態自己的後設問題。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/ktwu01/status/2136273454621995162"
+      }
+    ],
+    "source_url": "https://x.com/ktwu01/status/2136273454621995162",
+    "source_label": "來源",
+    "id": "lrn-2026-12-25-goodhart-mirage-用-5-萬次模型運行審計-20-個-agent-",
+    "date": "2026-12-25",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "當 SOTA 分數變成行銷貨幣，這項研究提醒我們先看尺、再看分數：模型可能只是學會討好 grader，而非真的變強。Agent 競賽的下一關，恐怕是評測本身的公信力。",
+    "image": ""
+  },
+  {
+    "title": "Orca：把 Claude Code／Codex 訂閱變成「隨手派活的工人」，21 萬星單日再漲 3000+",
+    "category": "產業",
+    "summary": [
+      "MIT 開源的 agent 指揮層：接上你既有的 Claude Code、Codex 或 Grok 訂閱，直接在 Slack、Linear、GitHub 或手機上下任務，跑完交回已通過測試的 PR。支援本地、SSH 與雲端 VM，筆電合起來任務照跑。同類的 Alma（昨天 MIT 開源、一天破 1300 星）也走同一條路——把多個 agent 收進聊天視窗、需要人拍板時提醒你。",
+      "為什麼重要：agent 的介面正在從終端機搬到「你本來就在的地方」（Slack／手機通知），人的角色從操作者變成派活與驗收——這是 agent 編排往消費端滲透的明確訊號。",
+      "AI coding agent 公司 Factory（企業級 Droid 平台）宣布併購 Composite，創辦人 Charlie Deane 團隊加入。Composite 起家於資安事件響應——他們發現約 70% 的資安工具沒有 API，模型調查得了警報卻碰不了隔壁分頁裡分析師看得到的資訊——於是做了 computer-use harness，讓模型像人一樣在應用程式裡點擊打字，後來演化成會辨識重複任務、經你批准後在你自己的瀏覽器裡代跑的 browser agent。目標：讓 Droid 在「工程師發現問題的應用程式裡」跟「修問題的 codebase 裡」一樣有用。",
+      "為什麼重要：社群一句話點破本質——「寫 code 是簡單的部分，點擊那些醜陋的 dashboard 才是護城河」。coding agent 併購戰已經開始向 computer-use 收編，跟今天 ARTEMIS、昨天 NOCA 合看，設備／應用操作層正在被快速資產化。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/Jeffrey33fu/status/2136273400544866757"
+      },
+      {
+        "label": "來源",
+        "url": "https://factory.com/news/composite"
+      }
+    ],
+    "source_url": "https://x.com/Jeffrey33fu/status/2136273400544866757",
+    "source_label": "來源",
+    "id": "lrn-2026-12-25-orca-把-claude-code-codex-訂閱變成-隨手派活的工人-21",
+    "date": "2026-12-25",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "Agent 競賽的決勝點正在前移：誰占住你派活的那個視窗，誰就握有訂閱與工作流的鎖定效應。Orca、Alma 用開源搶入口，Factory 併 Composite 補瀏覽器縱深，都指向同一件事——介面與批准流程的設計，可能比模型本身更快分出勝負。",
+    "image": ""
+  },
+  {
+    "title": "Slopsquatting 開始收割 MCP 熱潮：LLM 這週推薦的 `@anthropic/mcp`、`@anthropic/sdk` 全是不存在的套件",
+    "category": "產業",
+    "summary": [
+      "資安研究者記錄到 LLM 一週內推薦多個不存在的 npm 套件名稱（`@anthropic/mcp`、`@anthropic/mcp-client`、`@anthropic/sdk`）——這些幻覺套件名正是 slopsquatting 攻擊的完美標的：攻擊者搶先註冊這些名字、塞入惡意程式碼，等著 agent 或開發者照 LLM 的建議直接 `npm install`。當 agent 被賦予自動安裝依賴的權限時，這條攻擊鏈從「騙人」升級成「無人把關的自動供應鏈投毒」。",
+      "為什麼重要：MCP 生態爆發帶來大量 agent 生成的套件引用，而幻覺套件名稱是確定性的、可批量搶註的。這是昨天 Hunt.io 攻擊紀錄之後第二個「agent 化讓攻擊更省力」的實例——這次連人類判斷都不需要繞過。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/vdbsecurity/status/2135910875156689281"
+      }
+    ],
+    "source_url": "https://x.com/vdbsecurity/status/2135910875156689281",
+    "source_label": "來源",
+    "id": "lrn-2026-12-25-slopsquatting-開始收割-mcp-熱潮-llm-這週推薦的-anth",
+    "date": "2026-12-25",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "幻覺向來只是「答錯」，但當 agent 能自動安裝套件，它就成了可預測、可搶註的漏洞——真正的風險不是模型不準，而是人類把關這道防線正被自動化悄悄拆除。",
+    "image": ""
+  },
+  {
     "title": "Google 開源 ARTEMIS：讓 AI 助手像人一樣操作實體 Android 手機，AndroidWorld 達成率 99%+",
     "category": "工具",
     "summary": [
