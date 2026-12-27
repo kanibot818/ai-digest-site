@@ -1,5 +1,116 @@
 [
   {
+    "title": "FABI 論文：文件與程式碼不一致時，agent 有一到四成機率「正確地」做錯事",
+    "category": "研究",
+    "summary": [
+      "arXiv 12/20 論文「Same Code, Different Behavior」提出 FABI 框架，把從真實專案歷史挖出的「程式碼—文件矛盾」植入 repo，再觀察 SWE-Agent、Codex、OpenCode 的表現：32.7%–41.6% 的「已解決」任務其實行為被過期文件帶偏，但 agent 明確察覺衝突的比例最高只有 7.54%；文件重複份數越多、跨實體的矛盾越難恢復。作者在編輯邊界加驗證後，45.7% 的失敗 run 首次重試就修好。",
+      "為什麼重要：測試全綠不代表 agent 聽的是程式碼而不是兩個版本前就失效的 README。文件去重、讓 agent 用可執行的東西（測試/型別/指令）驗證文件宣稱，是 coding agent 時代新的 repo 衛生問題。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/zehcyriac/status/2136954937401827787"
+      }
+    ],
+    "source_url": "https://x.com/zehcyriac/status/2136954937401827787",
+    "source_label": "來源",
+    "id": "lrn-2026-12-27-fabi-論文-文件與程式碼不一致時-agent-有一到四成機率-正確地-做錯事",
+    "date": "2026-12-27",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "真正值得警惕的是 agent「把錯的事做對」：照過期文件完美交付、測試全綠，行為卻早已走偏。當我們為通過率喝采時，或許該先問——它信的是程式碼，還是兩個版本前的 README？",
+    "image": ""
+  },
+  {
+    "title": "DIYgod/pinky：讓 MCP agent 操作真的 iPhone／Android，核准權在 gateway 不在 prompt",
+    "category": "工具",
+    "summary": [
+      "Apache-2.0 開源的 pinky 把任何 MCP agent（Claude Code、Codex、Cursor 或自寫腳本）接上一支真實手機（Android 10–17），從 macOS/Windows/Linux 遠端操作。關鍵設計：核准機制由 pinky 的 gateway 強制執行，不是只寫在系統提示裡「拜託模型先問」；預設付款前暫停確認、可要求傳訊前也確認，人能在電腦上即時看每一步並隨時接手。",
+      "為什麼重要：agent 摸到真實金流和通訊軟體後，「用 prompt 約束模型」已不夠——把權限閘門做在模型外的確定性層，跟昨天 DeepMind 的結論撞出同一個方向。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/longpenguin6/status/2136998142394675323"
+      }
+    ],
+    "source_url": "https://x.com/longpenguin6/status/2136998142394675323",
+    "source_label": "來源",
+    "id": "lrn-2026-12-27-diygod-pinky-讓-mcp-agent-操作真的-iphone-and",
+    "date": "2026-12-27",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "用 prompt 約束模型是君子協定，閘門攔截才是工程保證。當 agent 摸到真錢與真訊息，pinky 把安全做進模型外的確定性層，正是 agent 治理該走的方向。",
+    "image": ""
+  },
+  {
+    "title": "Alma：把 Claude Code 和 Codex 收進同一個收件匣，agent 像訊息一樣等你回覆",
+    "category": "工具",
+    "summary": [
+      "開源專案 Alma 一個 app 管理所有 AI coding agent：把 Claude Code、Codex 等呈現為對話，一眼看出哪個 agent 正在等你，桌上或手機都能回覆，內建自家 agent 並支援 MCP。24 小時內 star 從約 4,800 衝到 6,153，是典型「harness 層」爆發。同領域還有 Codebase Breadboard：把 agent 一次改動的 14 個檔案變成確定性的視覺地圖，解決「agent 到底改了什麼」的審查痛點。",
+      "為什麼重要：模型趨同之後，競爭搬到「人怎麼監工多個 agent」——等待佇列、行動端回覆、改動地圖，都是在把 agent 從終端機工具變成可管理的團隊成員。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/osstodaydev/status/2136996246682477006"
+      }
+    ],
+    "source_url": "https://x.com/osstodaydev/status/2136996246682477006",
+    "source_label": "來源",
+    "id": "lrn-2026-12-27-alma-把-claude-code-和-codex-收進同一個收件匣-agen",
+    "date": "2026-12-27",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "Alma 的爆紅訊號不在 star 數，而在互動主權的翻轉：從人等 AI，變成 AI 排隊等你批示。當模型愈來愈像，誰先把「人機監工體驗」做好，誰就可能成為下一層平台的入口。",
+    "image": ""
+  },
+  {
+    "title": "Microsoft flint-chart：給 agent 的視覺化語言，圖表從「生成」變「規格」",
+    "category": "研究",
+    "summary": [
+      "Microsoft 開源 flint-chart（TypeScript，MIT，約 4,700 stars）：一種視覺化語言，讓 AI agent 從簡單、人類可編輯的 chart spec 穩定產出好看且表達力足夠的圖表，附 MCP server。社群帳號 Argusic 用 agent 在乾淨機器上從 repo pin 的 commit 全自動安裝建置：6 分鐘完成，遇到 3 個錯誤全部自行修復，1,653 個 JS 測試與 86 個 MCP 測試全過。",
+      "DeepMind 發表新的 agent runtime 安全監督系統，直接反駁「再疊一個 LLM 當審查員」的做法：監督 agent 坐在工具執行邊界上，大部分決策用確定性規則、即時生態系查詢（如偵測已知惡意套件）與跨步驟的來源追蹤處理，只在真正需要語意判斷時才叫 LLM。數據：對開源對抗框架的成功攻擊少 4 倍、Gray Swan 第三方評測少近 3 倍、對自家多 agent 紅隊少 50%，且內部數千萬開發者工作流近 99% 的動作不打擾用戶。已上線到 Antigravity Auto mode 與 Gemini app 程式碼執行。",
+      "為什麼重要：昨天才報過攻擊者成功誘導內部 agent 繞過 allowlist——DeepMind 給出的答案是「單層 LLM 監督太容易被騙」，把安全狀態壓回確定性程式碼、留 LLM 處理模糊地帶。這可能是 agent 有真實 shell 權限後唯一站得住的監督模式。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/RyanYanBuilds/status/2136514812616245684"
+      }
+    ],
+    "source_url": "https://x.com/RyanYanBuilds/status/2136514812616245684",
+    "source_label": "來源",
+    "id": "lrn-2026-12-27-microsoft-flint-chart-給-agent-的視覺化語言-圖表從",
+    "date": "2026-12-27",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "表面上兩則消息，其實是同一個答案：確定性交還給程式碼與規格，模糊才留給 LLM。當 agent 真正拿到 shell 權限，這條線就是可靠與災難的分界。",
+    "image": ""
+  },
+  {
+    "title": "BeliefGraph：長期 agent 記憶的「查詢無關」衝突偵測與解決",
+    "category": "研究",
+    "summary": [
+      "新論文 BeliefGraph（cs.CL）處理長期記憶的核心痛點：多輪、跨 session 累積的記憶裡，「Call me Tuesday」改口成「Thursday」、重試又把 Tuesday 撈回來——事實之間的衝突要在寫入時就偵測，而不是等某次查詢才發現。論文提出 query-independent 的衝突偵測與解決機制。同日社群的小實驗也呼應：只給 agent「只能加一行」的記憶工具，它會把同一句筆記寫兩次；筆記被讀取了也不代表會被遵守。",
+      "為什麼重要：agent memory 正從「存得多」轉向「管得對」——衝突解決、來源與核准（誰寫的、誰批准的）成為新戰場。這是 agent 長期運行可靠性的地基工程。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/HEI/status/2136634386409779535"
+      }
+    ],
+    "source_url": "https://x.com/HEI/status/2136634386409779535",
+    "source_label": "來源",
+    "id": "lrn-2026-12-27-beliefgraph-長期-agent-記憶的-查詢無關-衝突偵測與解決",
+    "date": "2026-12-27",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "BeliefGraph 最聰明的一步，是把記憶衝突當成資料庫完整性問題、在寫入時就解決，而非等查詢時才補救。當 agent 邁向長期運行，記憶治理終將自成一門工程紀律。",
+    "image": ""
+  },
+  {
     "title": "Microsoft 推出 APM 1.0：agent 專用套件管理器，skill、prompt、plugin 一次裝齊還有 lockfile",
     "category": "工具",
     "summary": [
