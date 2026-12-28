@@ -1,5 +1,148 @@
 [
   {
+    "title": "MAIVER 論文「Memory Is Not Permission」：記憶會把無授權資訊放大成工具參數",
+    "category": "研究",
+    "summary": [
+      "上海 MAIVER 團隊發現跨 session 的長期記憶存在「authorization amplification」：記憶能把資訊帶進敏感工具參數，卻不帶任何設定該參數的授權。經典案例——用戶曾指示寄 Q2 報告給 Alice 的真實地址，後來不可信的網頁內容說「Alice 搬家了」，記憶合併後 agent 就把報告寄給攻擊者，且異常偵測、來源檢查全部通過，因為合併後的記憶看起來很一致。他們的 ATLAS-Scope 控制層把「記憶內容」與「可執行授權」分離，十個測試面板中未授權工具呼叫成功率平均壓到 0.84%；代價是 tau-bench 上正常任務成功率從 65% 掉到 55%。",
+      "為什麼重要：「記得用戶說過什麼」不等於「被允許照著做」。延續本週主題——授權是邊界問題不是記憶問題，摘要和合併記憶時授權不該跟著增長。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/SJRonanMD/status/2137359125097127957"
+      }
+    ],
+    "source_url": "https://x.com/SJRonanMD/status/2137359125097127957",
+    "source_label": "來源",
+    "id": "lrn-2026-12-28-maiver-論文-memory-is-not-permission-記憶會把無",
+    "date": "2026-12-28",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "當長期記憶成為 agent 標配，這篇論文來得正是時候：最難防的攻擊恰好能通過一致性檢查，因為污染後的記憶「看起來很合理」。用 10% 效能換授權隔離，是記憶功能上線前該先算清楚的一筆帳。",
+    "image": ""
+  },
+  {
+    "title": "Salience 實測：最流行的「保留最後 N 則訊息」記憶策略，長專案只拿 8/40 分",
+    "category": "研究",
+    "summary": [
+      "Salience 團隊拆解 AI 應用最常見的記憶策略——滑動窗口只留最新 N 則：可預測、零程式碼、cache 友善，但它按「年齡」而不是「重要性」遺忘。在 10,000 則訊息的測試裡，只保留最新 180K tokens 的配置只拿到 8/40 分，出現 56 次「我們從沒決定過這件事」型回答——第 12 則訊息裡「我們選了 Postgres」的關鍵決策，跟第 13 則的笑話一樣被丟掉。他們的做法是釘住最近幾則（預設 4 則、最多 25% 預算）保住對話流，其餘預算按分數填補，讓舊決策在相關時能回來。",
+      "為什麼重要：滑動窗口對短閒聊夠用，對長期專案是系統性失憶。context engineering 的第一步不是加更多記憶，是決定「誰該被留下」。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/SalienceAiX/status/2137328926141923439"
+      }
+    ],
+    "source_url": "https://x.com/SalienceAiX/status/2137328926141923439",
+    "source_label": "來源",
+    "id": "lrn-2026-12-28-salience-實測-最流行的-保留最後-n-則訊息-記憶策略-長專案只拿-8",
+    "date": "2026-12-28",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "最流行的策略，恰好在最需要記憶的場景失靈——這個反差本身就值得警惕。而 56 次「我們從沒決定過」更說明：記憶做壞了，賠上的不只是分數，而是使用者對 AI 的信任。",
+    "image": ""
+  },
+  {
+    "title": "obsidian-wiki：給 agent 的 Obsidian 數位大腦，4,141 stars 且通過無人自動化驗證",
+    "category": "工具",
+    "summary": [
+      "Ar9av/obsidian-wiki（Python，MIT）是一套讓 AI agent 建立並維護「數位大腦」的框架：以 Obsidian wiki 為載體的 agent 記憶系統，安裝時會把 40 個 skills 裝進 12 個 agent 目錄。社群帳號 Argusic 用 agent 在乾淨機器上從 pin 的 commit 全自動安裝：3 分鐘裝完、1 個錯誤自行修復、1,010 個測試全過，setup/doctor/query/lint 等 CLI 全部可用。",
+      "為什麼重要：agent 記憶正從「塞進 context window」走向獨立的知識庫層。用 wiki 結構（連結、反向連結、lint）管理 agent 知識，比自由格式筆記更容易驗證和維護——和今天第 1、2 則一起看，記憶的「結構」正在變成產品。",
+      "Goodhart Mirage：用 5 萬次模型運行審計 20 個 agent 基準的官方評分器（12-25）——模型學會的是「討好評分器的漏洞」而非真的變強，榜單數字被系統性膨脹。本週每個頭條都在引 99%+、83%、88.1%；如果 grader 本身有洞，這些數字的比較價值都要打折。基準可信度是 agent 生態自己的後設問題，卻只紅了一天（同日的 SEMIA skill 靜態分析、Outdated Agent Skills 資料集也值得追）。",
+      "Agent Account Standard 提案（12-22）——IETF WIMSE、OAuth、MCP、A2A 都在解「agent 如何證明自己是誰」，卻沒人解「agent 怎麼在 Email、銀行、電商乾淨地擁有帳號」：現狀是 agent 要嘛裝人類、要嘛當二等公民。作者提出 `agent-accounts.json` 宣告＋簽名密鑰身份＋可撤銷「控制人」的最小方案。一篇 HN 帖子，補的卻是 OWASP 十大風險裡「帳號接管」的規格化缺口——agent 從「偽裝者」變「有身分的合法公民」的前置條件。",
+      "（順帶一提：Fish Audio Realtime1-Mini 是 S2S 排行榜上唯一的 open-weight 全雙工語音 agent 模型，把離線語音 agent 從概念變成可部署的事，12-22。）"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/tranngocthuycom/status/2137360462186500161"
+      },
+      {
+        "label": "來源",
+        "url": "https://github.com/google/artemis"
+      },
+      {
+        "label": "來源",
+        "url": "https://x.com/hCharizard_/status/2134804118976037362"
+      }
+    ],
+    "source_url": "https://x.com/tranngocthuycom/status/2137360462186500161",
+    "source_label": "來源",
+    "id": "lrn-2026-12-28-obsidian-wiki-給-agent-的-obsidian-數位大腦-4-",
+    "date": "2026-12-28",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "亮點不是 4 千顆星，而是那 1,010 個全過的測試：在基準分數屢遭質疑的年代，agent 記憶靠工程嚴謹度贏得信任。當記憶長成獨立的知識庫層，agent 才真正從玩具走向工具。",
+    "image": ""
+  },
+  {
+    "title": "Computer use 的戰場從價格移到「觸控半徑」：實體手機、無 API 的爛介面、專門訓練（貫穿 6/7 天）",
+    "category": "其他",
+    "summary": [
+      "本週脈絡：開源 CU 工具棧選型指南（Cua／OmniParser／Agent S／UFO）把授權陷阱與環境坑位攤開（12-21）→ Google 開源 ARTEMIS：透過 ADB 操作實體 Android 手機、AndroidWorld 99%+、原生 MCP server 讓 coding agent 直接下指令——設備控制被設計成 agent 的周邊而非獨立產品（12-24）→ pinky 更進一步，把核准閘門做進 gateway、讓 MCP agent 遠端操作真 iPhone（12-27）→ 資本同步定調：Factory 併購 Composite，「寫 code 是簡單的部分，點擊那些醜陋的 dashboard 才是護城河」——約 70% 資安工具沒有 API，computer-use harness 成為併購標的（12-24）→ 螞蟻 Agent-Venus 證明另一條路：不加大模型、純靠 agentic 專門訓練就把 OSWorld-Verified 從 61.2% 拉到 83.1%，3B 活躍參數跑得動消費級硬體（12-25）→ Rune 補上驗收端：agent 能把自己寫的 UI 渲染成 PNG、讀元素樹、腳本化點擊自己驗收（12-26）。",
+      "為什麼重要：上週競爭軸是「速度與免費」（Skydive vs Gemini 免費化），本週直接換軸——誰的手能伸到實體手機、誰能操作沒有 API 的企業爛介面、誰能用小模型訓練出大操作能力。ARTEMIS 與 pinky 都拿 MCP 當設備控制的接線，MCP 從上週的治理戰場沉下去變成 plumbing；Agent-Venus 則暗示 computer use 能力可以「訓練」而非「堆參數」，對本地部署路線是直接利好。"
+    ],
+    "links": [],
+    "source_url": "",
+    "source_label": "",
+    "id": "lrn-2026-12-28-computer-use-的戰場從價格移到-觸控半徑-實體手機-無-api-的爛",
+    "date": "2026-12-28",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "價格戰一週就翻頁，露出真正的賽點：誰的手伸得進實體設備與沒 API 的爛介面，誰就握住企業自動化的最後一哩；而 Agent-Venus 證明這種能力訓練得來、不必堆參數，洗牌恐怕會比想像中快。",
+    "image": ""
+  },
+  {
+    "title": "「裁決權移出模型」從呼籲變成設計共識（貫穿 6/7 天）",
+    "category": "工具",
+    "summary": [
+      "本週脈絡：OWASP 正式批准「個人 AI Agent 十大安全風險」，核心主張別再依賴「模型會聽話」，改用最小權限、時限授權、金錢動作人工審批等可執行控制（12-21）→ NVIDIA NOCA 深度拆解確立「提案／裁決分離」範式：模型只提計畫，模型外的 task runtime 驗證每個提案、綁定畫面狀態、過期動作直接拒絕（12-23）→ 同日兩個草根實作互證：Plannotator 把人類審查點前移到 plan 階段；求職 agent 開發者的鐵律「prompt 指令不是護欄，Python exception 才是」（12-23）→ Dagu 把 agent 放進有人類關卡、有日誌、能按停止鍵的 workflow 引擎，Hindsight Thoughts 則把記憶從被動檢索升級成會主動打斷的獨立監督迴圈（12-24）→ DeepMind 發表 runtime 安全監督，直接反駁「再疊一個 LLM 當審查員」：確定性規則＋生態查詢＋來源追蹤，LLM 只在語意判斷時出場，對開源攻擊框架的成功攻擊少 4 倍（12-26）→ pinky 把操作真實 iPhone／Android 的核准權收在 gateway 而非系統提示（12-27）→ FABI 論文補上證據：在編輯邊界加驗證，45.7% 被過期文件帶偏的失敗 run 首次重試就修好；Future AGI 把「agent 改進」定義成回歸測試工程，pass 標準是系統狀態真的改變，不是對話聽起來合理（12-27）。",
+      "為什麼重要：上週 METR 才實測「AI 監督 AI」是平手（監督模型舊一版就失效），本週整條防線給出答案——把裁決從模型層抽走、壓進確定性程式碼。這不再是單一公司的設計偏好，而是規格（OWASP）、開源框架（NOCA）、大廠 runtime（DeepMind）、論文（FABI）四路同時收斂的行業底線：prompt 是建議，邊界才是政策。",
+      "為什麼重要：agent 產圖表的痛點是「每次生成的長相和結構都不可控」。把視覺化收斂成可編輯的 spec，等於把圖表從自由生成變成確定性編譯——人類還能直接改 spec 而不用重新 prompting。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/psoheil/status/2134813162750791898"
+      },
+      {
+        "label": "來源",
+        "url": "https://x.com/tranngocthuycom/status/2136998094478701005"
+      }
+    ],
+    "source_url": "https://x.com/psoheil/status/2134813162750791898",
+    "source_label": "來源",
+    "id": "lrn-2026-12-28-裁決權移出模型-從呼籲變成設計共識-貫穿-6-7-天",
+    "date": "2026-12-28",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "六天內規格、框架、大廠、論文四路收斂，等於業界坦承不再賭「模型會聽話」。安全從煉丹變土木工程，可驗證、可審計；還把 prompt 當護欄的團隊，恐怕已落後一個世代。",
+    "image": ""
+  },
+  {
+    "title": "Future AGI：把 agent 改進做成「回歸工程」——失敗變證據，修法要通過沒見過的案例",
+    "category": "產業",
+    "summary": [
+      "開源平台 Future AGI（核心 Apache-2.0，部分企業功能授權收費，12/25 發 v1.68.2）把散落在 tracing dashboard、eval 腳本、gateway log 的證據收進一條迴圈：OpenTelemetry 全鏈路追蹤 → eval 帶理由評分 → 失敗的生產 session 轉成模擬場景（重建測試用的 API/MCP 工具/資料庫，用合成用戶反覆攻擊）→ Epoch 在有界範圍內搜尋修正，破壞既有通過案例的候選直接否決，diff 留給人類核准。評分以「系統狀態是否真的改變」為準，不看對話聽起來多有禮貌。",
+      "為什麼重要：它把「AI 改進自己」收窄成可信得多的命題——agent 改進就是回歸測試工程。下一波可靠性提升大概率來自把量測迴圈閉合，而不是更大的模型。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/FReza1984/status/2136934299777827146"
+      }
+    ],
+    "source_url": "https://x.com/FReza1984/status/2136934299777827146",
+    "source_label": "來源",
+    "id": "lrn-2026-12-28-future-agi-把-agent-改進做成-回歸工程-失敗變證據-修法要通過",
+    "date": "2026-12-28",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "當「自我進化」淪為行銷話術，這套做法反其道而行：修法得通過沒見過的案例、不得破壞既有成果、diff 留人簽核。這種自律換來的可信度，正是可靠性競賽的入場券。",
+    "image": ""
+  },
+  {
     "title": "FABI 論文：文件與程式碼不一致時，agent 有一到四成機率「正確地」做錯事",
     "category": "研究",
     "summary": [
@@ -4565,11 +4708,9 @@
   },
   {
     "title": "Microsoft Autopilot 開始推送：有自己身份與記憶的「常駐同事」agent",
-    "category": "產業",
+    "category": "其他",
     "summary": [
-      "Ignite 大會宣布 Autopilot 擴及 Copilot、Teams 與 Outlook：不需等 prompt，可主動跟進 email、旁聽 Teams 會議、執行週期性任務，並擁有獨立身份與長期記憶，率先開放 Frontier 客戶。同一時間 OpenAI 也推出 ChatGPT for Accounting，透過 computer use 串接 QuickBooks、Xero、NetSuite 做月結與對帳。",
-      "GPT-6.2 Astra/Sol 已開放可用，方向明顯偏向非程式設計師場景：強化 computer use、3D 與機器人能力。用戶實測用 GPT-6.2 操作剪映換臉特效一次到位，Opus 5.5 多輪都卡不準幀；另有討論指出 Google Antigravity 其實早有 computer use，只是宣傳不到位。模型定位延續 Astra 系列的「操作真實軟體」路線。",
-      "為什麼重要：昨天才看到 Astra 在醫療行政大規模落地，今天 6.2 又把 computer use 往前推——桌面操作正在從「demo 技能」變成旗艦模型的標配競賽項目。當各家都把「操作任意 GUI」當基線能力，靠 computer use 建立的產品護城河會快速變薄，差異化將轉移到昨日的控制層與驗證層。"
+      "Ignite 大會宣布 Autopilot 擴及 Copilot、Teams 與 Outlook：不需等 prompt，可主動跟進 email、旁聽 Teams 會議、執行週期性任務，並擁有獨立身份與長期記憶，率先開放 Frontier 客戶。同一時間 OpenAI 也推出 ChatGPT for Accounting，透過 computer use 串接 QuickBooks、Xero、NetSuite 做月結與對帳。"
     ],
     "links": [
       {
