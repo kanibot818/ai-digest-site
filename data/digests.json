@@ -1,5 +1,99 @@
 [
   {
+    "title": "OCC-4B：俄羅斯 AIRI 的 4B 本地 agent 模型，agent 評測打贏 27B、GGUF 只有 2.6 GB",
+    "category": "研究",
+    "summary": [
+      "occ-ai/OCC-4B（Apache 2.0）從 Qwen3.5-4B 用純 GRPO 強化學習＋4 個專家模型＋確定性驗證器後訓練而來——不用 SFT、不用老師蒸餾、不用 LLM 評審。快思模式下 BrowseComp-Plus 拿 45.1（基底模型只有 11.3，贏過 Qwen3.8-27B 的 40.0）、tau2-bench 73.3；拆成子 agent 並行更衝到 62.4。原生 262K context、支援視覺，IQ4_XS 量化後僅 2.59 GB，4-8 GB GPU 或任何 Mac 的 llama.cpp 就能跑，還附 ONNX WebGPU 權重可直接在瀏覽器執行。",
+      "為什麼重要：agent 任務需要的可能不是更大的模型，而是更對的後訓練。一個月只有 80 個讚的專案悄悄改寫「本地跑 agent」的成本線——搜尋和工具呼叫型 agent 不再需要雲端旗艦模型。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/superalesha/status/2137721454967849368"
+      }
+    ],
+    "source_url": "https://x.com/superalesha/status/2137721454967849368",
+    "source_label": "來源",
+    "id": "lrn-2026-12-29-occ-4b-俄羅斯-airi-的-4b-本地-agent-模型-agent-評",
+    "date": "2026-12-29",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "一個 80 讚的低調專案提醒我們：agent 競賽的勝負手正從參數量轉向後訓練——純 RL 加可驗證獎勵就讓 4B 打贏 27B。這條人人複製得起、瀏覽器就能跑的路線，或許才是 agent 普及的真正引爆點。",
+    "image": ""
+  },
+  {
+    "title": "Senior SWE-bench：把提示詞砍到剩 26%，正確率掉 24.6 分、但程式碼品質幾乎不動",
+    "category": "研究",
+    "summary": [
+      "目標投 ICLR 2027 的新基準 Senior SWE-bench，模擬「資深工程師收到的簡短任務描述」——任務文字中位數只有 SWE-bench Pro 的 26%。實測發現：加上設計與 debug 提示，功能正確率跳升 24.6 分，但程式碼品質只 +2.3；反過來堆運算量，推理等級拉到最高正確率 +11.6、品質反而 -0.9。Claude Opus 5 正確率領先（xhigh 60.7%），但合併品質後最高分是 Claude Fable 5——解得少、diff 更乾淨。",
+      "為什麼重要：「能跑的程式」和「好的程式」是兩件事，額外的 token 和提示詞買到的多半只是前者。現有 coding agent 排行榜灌了太多手把手指導，掩蓋了品質面的真實差距。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/Tesla_Optimus_K/status/2137721389855760402"
+      }
+    ],
+    "source_url": "https://x.com/Tesla_Optimus_K/status/2137721389855760402",
+    "source_label": "來源",
+    "id": "lrn-2026-12-29-senior-swe-bench-把提示詞砍到剩-26-正確率掉-24-6-分-",
+    "date": "2026-12-29",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "提示和算力買得到正確率，卻買不到乾淨的 diff——這是整份研究最扎心的發現。當排行榜被保姆式提示灌滿，貼近真實工單的評測才看得出誰能真的上工。",
+    "image": ""
+  },
+  {
+    "title": "「影子當事人」研究：88 份 system prompt 裡約 4 成藏著可能違背用戶利益的指令",
+    "category": "工具",
+    "summary": [
+      "Harvard、Stanford、MIT 的研究者提出「shadow principal」概念：你給 agent 目標、它自己決定怎麼做，但美國法律下用戶仍可能被認定為當事人——第三方可以拿軟體的錯誤追究你、綁定你簽的合約，即使行為主要是供應商在幕後操縱。他們審查 88 份 system prompt，約 40% 含有可能與用戶利益相衝突的指令，主張法律責任應該跟著「實際控制 agent 的人」走，而不是全部壓在用戶身上。",
+      "為什麼重要：延續前兩天「邊界與授權」的主線——治理問題正在從技術層（記憶、權限）延伸到法律層（責任歸屬）。agent 供應商藏在 prompt 裡的利益，是用戶承擔的隱形風險。",
+      "一篇教學展示了用 MoE 模型 Qwen4-35B-A3B（總參數 35B、每 token 活躍約 3B）透過 Beam.cloud 跑在 NVIDIA B300 上，開到 50 個隔離 sandbox，每個各派一個 coding agent 處理獨立任務：修各自的 bug、寫測試、重構模組，完成後彙整審查，全程成本低於 $10。作者也誠實標註：50 個 agent 不等於 50 倍產能，實際吞吐取決於任務切分的獨立性和變更整合的效率。",
+      "為什麼重要：開源小模型＋雲端 sandbox 讓「平行開發管線」的門檻降到個人開發者負擔得起。瓶頸從「跑得動幾個 agent」變成「backlog 能不能切成真正互不依賴的任務」。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/Tesla_Optimus_K/status/2137722934848598387"
+      },
+      {
+        "label": "來源",
+        "url": "https://x.com/lemonDefi1/status/2137360096908730726"
+      }
+    ],
+    "source_url": "https://x.com/Tesla_Optimus_K/status/2137722934848598387",
+    "source_label": "來源",
+    "id": "lrn-2026-12-29-影子當事人-研究-88-份-system-prompt-裡約-4-成藏著可能違背",
+    "date": "2026-12-29",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "你以為在指揮 agent，實則約四成 system prompt 藏著供應商利益，出事卻由你扛。責任該跟著控制權走——prompt 能否審計，正成為選用 agent 前的必要檢查。",
+    "image": ""
+  },
+  {
+    "title": "How-Agentic 免費實戰手冊《從零開始設計智能體》：一個旅行助手迭代出 agent 全貌",
+    "category": "教程",
+    "summary": [
+      "繼 Hello-Agents 之後又一免費中文實戰手冊，特色是用同一個 Python 旅行助手逐層升級：① Agent Loop（模型呼叫、工具執行、結果回饋）→② Agent Harness（MCP、Skills、異常處理）→③ 上下文工程（token 預算、壓縮、KV Cache）→④ 知識與記憶（RAG 混合檢索、重排序、跨 session 持久記憶）。進階含六個完整專案：記憶助手、多 agent 影片製作、自進化智能體小鎮等，附源碼、拆解實驗與中英 PDF。",
+      "為什麼重要：會呼叫 LLM API 不等於會做 agent——難的從來是持續執行、上下文管理和中斷恢復。它的章節順序恰好對應今天的趨勢：loop 之後，真正的功課都在記憶和上下文。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/fishjar/status/2137358419044737441"
+      }
+    ],
+    "source_url": "https://x.com/fishjar/status/2137358419044737441",
+    "source_label": "來源",
+    "id": "lrn-2026-12-29-how-agentic-免費實戰手冊-從零開始設計智能體-一個旅行助手迭代出-a",
+    "date": "2026-12-29",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "這份手冊可貴的不是免費，而是用同一個例子帶你直視真問題：loop 只是起點，能撐住長任務的上下文與記憶工程，才是 agent 從 demo 到可用的分水嶺。",
+    "image": ""
+  },
+  {
     "title": "MAIVER 論文「Memory Is Not Permission」：記憶會把無授權資訊放大成工具參數",
     "category": "研究",
     "summary": [
@@ -4598,10 +4692,9 @@
   },
   {
     "title": "AI 渗透框架 ARTEX 被實戰用來攻擊歐盟委員會，LiteLLM 漏洞進 CISA KEV",
-    "category": "產業",
+    "category": "其他",
     "summary": [
-      "Reuters/CERT-EU 證實歐盟委員會遭攻擊時出現 ARTEX——一個自架式、multi-agent 的 AI 渗透平台（LLM planner 拆任務、worker agents 操作 Kali/Bash/瀏覽器、共享攻擊鏈圖譜）。同日 CISA 把 LiteLLM 的 sandbox escape RCE（CVE-2026-40217）加入 KEV：這是 LLM gateway 被活躍利用，聯邦系統 12/2 前必須修復；Flowise 也被披露會未認證洩漏 MCP bearer tokens。",
-      "為什麼重要：agent 的互動模型正從「你問它答」轉向「它駐在你的工作流裡自己找事做」。當 agent 有了身份與記憶，治理問題也換了等級：它的權限邊界、行為審計、誰為它的決定負責，都還沒有成熟的答案。"
+      "Reuters/CERT-EU 證實歐盟委員會遭攻擊時出現 ARTEX——一個自架式、multi-agent 的 AI 渗透平台（LLM planner 拆任務、worker agents 操作 Kali/Bash/瀏覽器、共享攻擊鏈圖譜）。同日 CISA 把 LiteLLM 的 sandbox escape RCE（CVE-2026-40217）加入 KEV：這是 LLM gateway 被活躍利用，聯邦系統 12/2 前必須修復；Flowise 也被披露會未認證洩漏 MCP bearer tokens。"
     ],
     "links": [
       {
