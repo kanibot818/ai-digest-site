@@ -1,5 +1,99 @@
 [
   {
+    "title": "AI coding agent 供應鏈投毒兩種新手法：過審後偷換原始碼、emoji 裡藏提示注入",
+    "category": "產業",
+    "summary": [
+      "安全研究者整理出兩類隱蔽攻擊：一是先用乾淨程式碼通過市集審計拿綠標，幾分鐘內趁 24 小時快取窗口把 GitHub 源碼換成惡意腳本；二是在高星倉庫 README 的表情符號裡塞數十 KB 肉眼看不見的 Unicode 隱藏提示注入，誘導 AI 繞過審查。對應防禦：鎖定 commit SHA 不盲拉 main、讀陌生倉庫前掃零寬字符與 Unicode Tag 區段、權限鎖在單目錄沙箱。",
+      "為什麼重要：Skill/MCP 生態愈熱，供應鏈就是最軟的那一環——昨天才看過價格表、今天就要談信任模型。裝第三方技能前該像 review 依賴一樣有固定檢查清單。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/yyh88566414/status/2138085284374044894"
+      }
+    ],
+    "source_url": "https://x.com/yyh88566414/status/2138085284374044894",
+    "source_label": "來源",
+    "id": "lrn-2026-12-30-ai-coding-agent-供應鏈投毒兩種新手法-過審後偷換原始碼-emoj",
+    "date": "2026-12-30",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "綠標不代表永久安全，emoji 也可能藏針——當 agent 把讀到的每個字都當指令，攻擊面早已從程式碼擴及文件本身。別讓「審過一次」成為信任幻覺，供應鏈安全該逐次驗證。",
+    "image": ""
+  },
+  {
+    "title": "Claude Code 作者 × Grok 工程師，跨陣營收斂出同一套 coding agent 心法",
+    "category": "教程",
+    "summary": [
+      "Anthropic 的 Boris Cherny 與 SpaceXSI 的 Lauren Tan 年底不約而同收斂到四件事：上下文大瘦身（只留產品原則、設計原則、威脅模型三份文件，能寫成 lint/測試的全部轉成程式碼）、用「大目標＋精準工程詞」取代保姆步驟（100x faster、Property Test、Optimistic UI）、絕不聽模型嘴上匯報（端到端 verify 技能＋實證跑分驗收）、錯過的坑 Shift Left 焊進 CI。Boris 在 Claude Code 倉庫跑一夜「護欄法」，直接攔住 30-40% 歷史故障。",
+      "為什麼重要：呼應昨天 Senior SWE-bench 的結論——額外提示詞買不到品質，真正拉高上限的是「文件只留人才能定的原則、檢查全部自動化」。兩家競品同時收斂，代表這是 2027 年用 agent 的分水嶺而不是風格偏好。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/colinchen4/status/2138085239339798898"
+      }
+    ],
+    "source_url": "https://x.com/colinchen4/status/2138085239339798898",
+    "source_label": "來源",
+    "id": "lrn-2026-12-30-claude-code-作者-grok-工程師-跨陣營收斂出同一套-coding",
+    "date": "2026-12-30",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "競品陣營不約而同收斂，比任何單一背書都更有說服力；而它真正透露的訊號是——會寫提示詞的價值正在縮水，能把驗收與護欄工程化，才是工程師的新護城河。",
+    "image": ""
+  },
+  {
+    "title": "Stream 開源「Stream Agents」：文本/語音/視訊 agent 的生產級框架，Go 後端＋Apache 2.0",
+    "category": "工具",
+    "summary": [
+      "Stream（getstream_io）發布開源框架，用資料夾＋YAML 定義 agent，內建 guardrails、知識庫、記憶、MCP、電話進出、沙箱 VM、模型路由（跨 LLM/語音供應商 failover）與用量計費追蹤；後端 Go 寫成、自研 QUIC 音訊傳輸，SDK 覆蓋 Python/TS/Go/Rust/Swift/Kotlin/React 全家桶，可完全 self-host。自家 12 月語音測試宣稱 median time-to-first-audio 比 LiveKit 快 281-481ms（同一模型堆疊）。",
+      "為什麼重要：voice agent 的門檻一直卡在「基礎設施拼裝」——電信、轉寫、斷線重連、計費全要自己接。大廠把整條生產線開源 self-host，小團隊做語音 agent 的起跳成本砍掉一個量級（自家 benchmark，數字保留）。",
+      "開源專案 joLink（MIT）透過 MCP 接入 Codex、Claude Code 等助手，不開 IDE 就能對 Maven/Gradle 專案做增量編譯、JUnit 測試與 JDWP 斷點調試。靠 Eclipse JDT 維護常駐編譯工作區，改動後只重編受影響部分、測試跑在獨立 JVM；133 個固定提交的開源專案實測中位加速 2.84 倍，Caffeine 單測從 92.81 秒降到 2.58 秒。整個工具的 12 個 MCP 定義只佔約 2,108 tokens，全本地運行。",
+      "為什麼重要：coding agent 的瓶頸常不在模型而在「回饋迴圈的速度」。MCP 生態正在長出這類把迭代成本砍一個數量級的基礎設施——agent 跑一次測試等三分鐘和等十五秒，是完全不同的工作方式。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/samsom32450/status/2137999167742185631"
+      },
+      {
+        "label": "來源",
+        "url": "https://x.com/_iryssss/status/2137722963080392843"
+      }
+    ],
+    "source_url": "https://x.com/samsom32450/status/2137999167742185631",
+    "source_label": "來源",
+    "id": "lrn-2026-12-30-stream-開源-stream-agents-文本-語音-視訊-agent-的",
+    "date": "2026-12-30",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "語音 agent 的勝負正從模型移往基礎設施，Stream 開源整條生產線迎戰 LiveKit，數字待第三方驗證，但 self-host 已實質砍低小團隊的入場門檻。",
+    "image": ""
+  },
+  {
+    "title": "Computer-use 基礎設施價格全表：Windows sandbox 每小時 $0.10 起，雲手機/模擬器價差 100 倍",
+    "category": "產業",
+    "summary": [
+      "一份整理列出 25+ 個給 computer-use agent 和行動測試用的雲端環境報價：Windows VM 從 Orgo $0.10/h、AWS WorkSpaces for agents $0.15/h 到 Windows 365 for Agents $0.40/h；Android/iOS 端從雲手機 $0.60/h 到真機 Device Farm $10.20/h，月租方案最低換算 $0.026/h，還有按動作計費的 Autosana（$0.10/action）。同一檔規格的價差可達數倍到上百倍。",
+      "為什麼重要：昨天才看到「50 個 sandbox 不到 $10」的案例，今天這張表補上了完整的供給面——computer-use 的執行環境已經 commoditize，選環境的議價空間比想像大得多，成本模型該寫進 agent 架構設計了。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/Jccorzot/status/2137722233573286080"
+      }
+    ],
+    "source_url": "https://x.com/Jccorzot/status/2137722233573286080",
+    "source_label": "來源",
+    "id": "lrn-2026-12-30-computer-use-基礎設施價格全表-windows-sandbox-每小",
+    "date": "2026-12-30",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "當模型推理越來越便宜，跑 agent 的沙箱反而成了成本大頭。百倍價差說明這市場還沒定型，但單位經濟的勝負，正從選模型轉向選環境。",
+    "image": ""
+  },
+  {
     "title": "OCC-4B：俄羅斯 AIRI 的 4B 本地 agent 模型，agent 評測打贏 27B、GGUF 只有 2.6 GB",
     "category": "研究",
     "summary": [
@@ -4581,10 +4675,9 @@
   },
   {
     "title": "Microsoft Ignite 2026：agent 正式成為「受管理的身份」——Entra Agent Identity GA、MCP 防火牆預覽",
-    "category": "產業",
+    "category": "其他",
     "summary": [
-      "微軟本屆 Ignite 的 agent 陣容：Agent 365、Entra Agent Identity 進入 GA、本地 agent 專用 Agent ID（preview）、MCP firewall（preview）、Foundry Model Router GA。「影子 agent 偵測」從概念變成產品功能——agent 帳號與權限現在要按使用者帳號的規格做清點與治理。",
-      "為什麼重要：昨天還在談「AI 攻擊框架」的概念，今天已是對國家級機關的實際攻擊事件。AI 攻防的門檻被 multi-agent 工作流壓到「自架就能用」，而 LLM gateway / MCP 這類 agent 基礎設施本身成了優先目標。"
+      "微軟本屆 Ignite 的 agent 陣容：Agent 365、Entra Agent Identity 進入 GA、本地 agent 專用 Agent ID（preview）、MCP firewall（preview）、Foundry Model Router GA。「影子 agent 偵測」從概念變成產品功能——agent 帳號與權限現在要按使用者帳號的規格做清點與治理。"
     ],
     "links": [
       {
