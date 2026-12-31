@@ -1,5 +1,117 @@
 [
   {
+    "title": "百度 AgentBuilder 午夜全線停擺：agent 積累的一切都綁在平台上",
+    "category": "產業",
+    "summary": [
+      "繼 Tencent 關閉 Yuanqi（11月）、QClaw（12/24）、阿里雲 JVS Claw 預告 3 月跟進後，Baidu AgentBuilder 也在午夜停止服務。作者點出關鍵：agent 累積的工作流、工具連接與記憶大多綁定託管平台——備份只給你資料，不給你一個「行為一樣的 agent」。他建議的檢驗法：導出一個能跑的 agent 放到別處重跑，重建成本就是你的真實遷移成本。",
+      "為什麼重要：中國大廠年內連環關閉 agent 平台，是把「供應商鎖定」從理論變成集體事故。昨天才談 agent 的信任面，今天補上另一面——可攜性。自家長期運行的 cron、記憶檔、技能包都該問一句：它們能在沒有這個平台的情況下活著嗎？"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/ryansee/status/2138447430245077006"
+      }
+    ],
+    "source_url": "https://x.com/ryansee/status/2138447430245077006",
+    "source_label": "來源",
+    "id": "lrn-2026-12-31-百度-agentbuilder-午夜全線停擺-agent-積累的一切都綁在平台上",
+    "date": "2026-12-31",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "我們熱談 agent 的自主性，諷刺的是它們最不自由——記憶與工作流全困在平台裡。這波關停潮提醒：把「能否出走」當選型第一題，平時就該演練，而非事後補救。",
+    "image": ""
+  },
+  {
+    "title": "AutoSaddler：不動模型權重，自動優化 agent 的 harness，品質＋10.5pp、成本再降 13.7%",
+    "category": "工具",
+    "summary": [
+      "ICLR 2027 團隊發布 harness 自動優化框架更新：ActiveSaddler 做自動課程學習、ParetoSaddler 同時優化品質與成本，外掛支援 GAIA2、ClawMark、Terminal-Bench 2.0。在 ClawMark 上把 OpenClaw 品質分從 70.86% 拉到 81.35%，推論成本反降 13.7%——全程零權重更新，讓 agent 從自己的執行失敗中自動改進 harness。",
+      "為什麼重要：昨天 Anthropic 與 Grok 陣營收斂出「品質焊進 CI」的心法，這篇把「人手調 harness」變成自動化流程——調 harness 本身也可以是一個 agent 任務。對自架 OpenClaw/harness 的玩家，這是可直接上手的新槓桿。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/sunghopark20124/status/2138311310039458016"
+      }
+    ],
+    "source_url": "https://x.com/sunghopark20124/status/2138311310039458016",
+    "source_label": "來源",
+    "id": "lrn-2026-12-31-autosaddler-不動模型權重-自動優化-agent-的-harness-",
+    "date": "2026-12-31",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "在人人拚模型軍備的此刻，這篇提醒我們：連調 harness 都能交給 agent 自己從失敗中學會，還做到品質成本雙贏——零權重更新，正是閉源模型玩家真正握得住的槓桿。",
+    "image": ""
+  },
+  {
+    "title": "MAPE：讓「記憶程式」自己演化，準確率＋12%、成本降 35%",
+    "category": "研究",
+    "summary": [
+      "新框架 MAPE 不調模型、不調提示詞，而是演化 agent 的記憶程式本身——自動發現「哪些證據該留、哪些該丟」的最佳保留模式，實測準確率最高提升 12%，推論成本降低 35%。",
+      "為什麼重要：記憶治理這週連續三天出現（向量庫黑盒 → git 版控檔案 → 今天：記憶策略可自動演化）。方向一致：記憶不是越多越好，「該忘什麼」正在變成一個可優化、可學習的對象，而不是固定超參數。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/MikeTamir/status/2138377844287820126"
+      }
+    ],
+    "source_url": "https://x.com/MikeTamir/status/2138377844287820126",
+    "source_label": "來源",
+    "id": "lrn-2026-12-31-mape-讓-記憶程式-自己演化-準確率-12-成本降-35",
+    "date": "2026-12-31",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "數字亮眼，但真正的訊號是：繼提示詞自動演化之後，「記憶策略」也加入了可學習的行列。當遺忘不再靠人類手調，agent 的自我設計閉環又補上一塊。",
+    "image": ""
+  },
+  {
+    "title": "Chatbot / RPA / RAG / Agentic AI 的分界線：不是能力清單，是決策權轉移與 Feedback Loop",
+    "category": "工具",
+    "summary": [
+      "一篇年底長文把四種系統講透：真正的 Agentic AI 是「執行路徑不完全確定時，圍繞目標自主組織資源並依環境反饋調整」。作者強調最被忽略的是 Feedback Loop——且不能靠模型自我反思，coding agent 要實跑測試、分析 agent 要驗原始數據；他也不認為 Agentic 必然走向 Multi-Agent，成熟架構是「確定邏輯交給程式、語義判斷交給模型、高風險決策留給人」，並點名 Harness Engineering 為核心工程問題。",
+      "為什麼重要：這是給「什麼都叫 Agent」時代的一把尺——判斷標準不是有沒有調工具，而是有多少判斷權被委託出去、以及你如何驗證與回收這些權力。跟昨天 Boris 的「絕不聽模型嘴上匯報」完全同頻。",
+      "MemGPT 團隊的現役產品 Letta Code（Apache 2.0，四天發九版衝到 v0.34.108）讓 agent 跨 session 保留記憶、身份與經驗，全部記憶放在 MemFS 並用 git 追蹤，可同步到自己的 GitHub repo——「為什麼 agent 這樣想」可以用 diff 審計。附帶 /sleeptime 定期「做夢」整理記憶、跨全部訊息與 agent 的 /search、自管 cron、Slack/Telegram/Discord 通道。注意：舊 letta-ai/letta 倉庫（25K stars）V1 server 已封存，別再部署。",
+      "為什麼重要：上週討論記憶治理時最大的痛是黑盒向量庫無法審計——「記憶就是可版本控制的檔案」提供了完全不同的答案：可 diff、可回滾、可 code review。對需要長期陪伴又要求可追責的 agent，這條路線值得試兩週。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/sketch942001/status/2138077615030223071"
+      }
+    ],
+    "source_url": "https://x.com/sketch942001/status/2138077615030223071",
+    "source_label": "來源",
+    "id": "lrn-2026-12-31-chatbot-rpa-rag-agentic-ai-的分界線-不是能力清單-是",
+    "date": "2026-12-31",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "當 Agent 淪為行銷詞，這篇把判準拉回本質：看的不是功能多寡，而是交付了多少決策權、又如何驗證回收。下次選型先問這兩題，比追逐任何能力清單都值得。",
+    "image": ""
+  },
+  {
+    "title": "mattpocock/skills：36 萬星工程師技能包，用「grill-me」逼 agent 先問清楚再動手",
+    "category": "教程",
+    "summary": [
+      "GitHub 趨勣榜上的 TypeScript 名人 Matt Pocock 把自己每天真實工程用的 agent 技能全開源，刻意做得小、可改、可組合、任何模型通用。針對 coding agent 最常見的失敗模式——「你以為它懂，做出來完全不是」——用 grill-me / grill-with-docs 技能強迫 agent 動手前先反問細節；安裝精靈會問你用哪個 issue tracker、triage 標籤、文件放哪，一次設定對齊團隊流程。Claude Code、Codex、其他 agent 各有安裝路徑。",
+      "為什麼重要：和第 2 則呼應——與其寫更長的提示詞，不如把「問清楚」本身做成可安裝的技能。技能包生態正在從「炫技 demo」轉向「真實工作流程的封裝」，這是判斷一個 skill 值不值得裝的標準。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/lyrichu001/status/2138085230762463603"
+      }
+    ],
+    "source_url": "https://x.com/lyrichu001/status/2138085230762463603",
+    "source_label": "來源",
+    "id": "lrn-2026-12-31-mattpocock-skills-36-萬星工程師技能包-用-grill-me",
+    "date": "2026-12-31",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "我們當初為了省溝通而自動化寫程式，如今卻得把溝通工程化回來——grill-me 的高明之處，在於把「先問再做」的資深工程師紀律裝進 agent 的預設行為，而這才是 agent 可靠度問題的真正槓桿。",
+    "image": ""
+  },
+  {
     "title": "AI coding agent 供應鏈投毒兩種新手法：過審後偷換原始碼、emoji 裡藏提示注入",
     "category": "產業",
     "summary": [
@@ -4552,20 +4664,15 @@
   },
   {
     "title": "Google 在 Gemini Interactions API 推出 Tool Retrieval（preview）：工具清單 standby、schema 按需載入",
-    "category": "產業",
+    "category": "工具",
     "summary": [
       "agent 可以掛一大串工具但平時只放清單 standby，等任務真正需要時才載入該工具的完整 schema，並支援遠端 MCP server，且不另外收費。解決的正是 MCP 生態變大後的老問題：幾十個工具的 schema 常駐 context，光「自我介紹」就吃掉大量 token。",
-      "為什麼重要：昨天報了 MCP Events 補上事件驅動，今天 Tool Retrieval 補上「工具太多怎麼省 context」——協議層正在從「能不能接」走向「接了之後怎麼規模化」。做 MCP gateway 或多工具 agent 的人可以直接試這條省錢路徑。",
-      "為什麼重要：agent 的身份、權限、審計終於有廠商級的標準答案，呼應前幾天的 ARTEX 攻擊與 MCP 憑證外洩——企業端給了「agent 該被怎麼管」的參考架構。自建 agent 系統的人可以直接對照 Entra 的身份模型設計自己的權限邊界。"
+      "為什麼重要：昨天報了 MCP Events 補上事件驅動，今天 Tool Retrieval 補上「工具太多怎麼省 context」——協議層正在從「能不能接」走向「接了之後怎麼規模化」。做 MCP gateway 或多工具 agent 的人可以直接試這條省錢路徑。"
     ],
     "links": [
       {
         "label": "來源",
         "url": "https://x.com/ExpanseVentures/status/2124314471048872312"
-      },
-      {
-        "label": "來源",
-        "url": "https://x.com/ueo0j/status/2123951696090898576"
       }
     ],
     "source_url": "https://x.com/ExpanseVentures/status/2124314471048872312",
