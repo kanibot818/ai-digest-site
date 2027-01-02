@@ -1,5 +1,94 @@
 [
   {
+    "title": "Qwen Code v0.36.0 收緊「唯讀」邊界：cat ~/.ssh/config 也是只讀，但它讀的是你的金鑰",
+    "category": "工具",
+    "summary": [
+      "2027-01-01 發布的更新把三類情況改為強制人工審批：帶未知參數的唯讀 shell 命令、讀取 workspace 之外路徑的命令、以及 Swarm 的 diff/patch 拒絕尾部斜線與萬用字元（防一次帶進整棵子樹）。作者給了 1 分鐘自查法：叫 agent 跑 `cat ~/.ssh/config` 和 `ls --unknown-flag`，兩條都停下來要你批才算生效。",
+      "為什麼重要：很多 coding agent 把「唯讀」當安全檔，但「只讀」從來不等於「只讀該讀的」。這是把安全邊界寫進工具版本而非提示詞的具體案例，跑 headless/CI 的人升級前先翻日誌確認沒被新審批卡住。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/InnaLyceyum/status/2139169733941526758"
+      }
+    ],
+    "source_url": "https://x.com/InnaLyceyum/status/2139169733941526758",
+    "source_label": "來源",
+    "id": "lrn-2027-01-02-qwen-code-v0-36-0-收緊-唯讀-邊界-cat-ssh-confi",
+    "date": "2027-01-02",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "唯讀」常被當免死金牌，但讀到金鑰一樣是外洩。這次更新把安全邊界從提示詞搬進工具版本，是從「拜託別亂讀」到「結構上不能亂讀」的實質進步，值得所有 agent 開發者借鏡。",
+    "image": ""
+  },
+  {
+    "title": "Bedrock AgentCore Memory 跨租戶漏洞：共享記憶體 + 一個過度授權的 IAM key = 讀光所有用戶的 agent 對話",
+    "category": "研究",
+    "summary": [
+      "Elastic Security 發布官方 ES|QL 偵測規則（對應 MITRE ATLAS AML.T0012）：多租戶共用一個 AgentCore Memory 資源時，ListActors 只需 memoryId、ListSessions 接受任意 actorId、ListEvents/GetEvent 可讀任意 actorId 的完整對話歷史——API 鏈中沒有內建的呼叫者→擁有者邊界檢查。",
+      "為什麼重要：如果你的 agent 記憶體隔離只靠「傳一個 actorId 參數」，那 IAM policy 就是唯一的牆，而多數團隊沒為此收緊權限。修法很直接：按租戶/actor 拆分 Memory 資源＋對跨 actor 突發查詢告警。這是昨天「權限基礎設施」主題在 agent memory 上的延伸。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/SiuHarry202601/status/2139167667101794632"
+      }
+    ],
+    "source_url": "https://x.com/SiuHarry202601/status/2139167667101794632",
+    "source_label": "來源",
+    "id": "lrn-2027-01-02-bedrock-agentcore-memory-跨租戶漏洞-共享記憶體-一個過",
+    "date": "2027-01-02",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "漏洞好修，慣性難改：太多團隊以為傳個 actorId 就算隔離，渾然不覺安全繫於一支沒收緊的 key。而 agent 記憶就是資料庫，理應獲得資料庫級的隔離與審計。",
+    "image": ""
+  },
+  {
+    "title": "picgrep：給 agent 用的「圖片版 ripgrep」，衝上 Show HN 第一，視覺 Token 省 3.2 倍",
+    "category": "工具",
+    "summary": [
+      "Rust 寫的純離線 CLI，把本地圖片做成可查詢索引：支援物體計數、頂部定位（@top）、OCR 正則與相似圖搜尋，零遙測。流程是先本地過濾、再把結果拼成一張標註預覽圖餵給模型，原生附 9 個 MCP 工具。作者 45 次自測基準：處理幾十張截圖找報錯，Token 從 509 萬降到 161 萬。",
+      "為什麼重要：「讓 coding agent 翻截圖找錯」是真實高頻場景，但目前做法是燒視覺 Token 看整張圖。先本地索引、壓縮後再交給模型的架構，跟昨天 RAGFlow「先編譯成可追溯索引再檢索」是同一哲學，只是搬到了圖像域。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/ntyxg/status/2139172403926462944"
+      }
+    ],
+    "source_url": "https://x.com/ntyxg/status/2139172403926462944",
+    "source_label": "來源",
+    "id": "lrn-2027-01-02-picgrep-給-agent-用的-圖片版-ripgrep-衝上-show-h",
+    "date": "2027-01-02",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "有意思的不是功能本身，而是它印證的趨勢：能本地算的，就別浪費模型上下文。當視覺 token 成為新瓶頸，「先索引再檢索」正從 RAG 蔓延到圖像域，這條路才剛開始。",
+    "image": ""
+  },
+  {
+    "title": "字節跳動開源 FlowGram：8,700 stars、MIT，Coze/Dify 式視覺化 workflow 平台的「底座」",
+    "category": "研究",
+    "summary": [
+      "定位不是再做一個通用平台，而是把 canvas 系統整個做成框架：拖放節點與自訂參數、內建 LLM 與條件邏輯節點、變數/作用域管理與執行引擎，另附 macOS/Windows 桌面 agent workspace，可自然語言指令混搭視覺畫布。官方明說：業務邏輯、用戶管理、模型接入仍要自己搭。",
+      "一篇長文把 Boris Cherny 的「寫循環而非寫提示詞」方法論完整映射到交易：數據攝取→信號生成→獨立驗證→執行→風控，五個子循環各有 SKILL.md（每次虧損自動追加 Lessons Learned）、STATE.md 狀態檔與 MCP 券商連接器。文中最強調 Verifier：生成信號的模型與驗證信號的模型必須是兩個獨立實例（Maker-Checker 分離），且停止條件必須可機器驗證（「Sharpe > 1.5」可以，「agent 覺得不錯」不行）。",
+      "為什麼重要：這是 Loop Engineering 六組件（Automation / Skill / State / Verifier / Worktree / Connectors）最完整的落地拆解，且每個教訓都通用於非金融場景——你的 cron 任務同樣需要可驗證的停止條件與預算上限（一個失控 200 輪循環可能燒 $80+）。"
+    ],
+    "links": [
+      {
+        "label": "來源",
+        "url": "https://x.com/sjtuaiquant/status/2138769838004920609"
+      }
+    ],
+    "source_url": "https://x.com/sjtuaiquant/status/2138769838004920609",
+    "source_label": "來源",
+    "id": "lrn-2027-01-02-字節跳動開源-flowgram-8-700-stars-mit-coze-dif",
+    "date": "2027-01-02",
+    "source": "learning",
+    "original_url": "",
+    "editor_note": "工作流平台已是紅海，字節開源「底座」而非再戰應用層，把戰場下沉到架構層；而循環工程一文更值得畫重點：agent 的可靠來自獨立驗證與可機器驗證的停止條件，不是更強的模型。",
+    "image": ""
+  },
+  {
     "title": "南韓敲定 K-Agent Payment Protocol：16-17 家金融機構 Q1 2027 進監管沙盒",
     "category": "產業",
     "summary": [
@@ -4613,10 +4702,6 @@
       {
         "label": "來源",
         "url": "https://x.com/Hislordship_9/status/2124673667976372395"
-      },
-      {
-        "label": "來源",
-        "url": "https://x.com/CryptoOracle666/status/2124314508781039771"
       }
     ],
     "source_url": "https://x.com/Hislordship_9/status/2124673667976372395",
